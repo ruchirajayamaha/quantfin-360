@@ -1,0 +1,39 @@
+# QUANTFIN 360 - Stage 04 reference analytics configuration.
+# Canonical definitions: docs/analytics/METRIC_DEFINITIONS.md. Python (this stage) and DAX
+# (Stage 09) must implement the same formulas so that DAX can be validated against Python.
+
+annualization_days: 252          # sessions per year (returns, volatility, CAGR, Sharpe, Sortino)
+benchmark: SPY
+rolling_windows: [63, 252]       # sessions (~3 months, ~1 year); value requires a full window
+var_confidence_levels: [0.95, 0.99]
+
+# Reference windows (validation scenarios). Inclusive session dates; returns are those dated
+# inside the window (the first return uses the previous session's close as base).
+windows:
+  - {code: FULL,       start: "2012-01-03", end: "2026-11-30", label: "Full history (incl. warm-up)"}
+  - {code: REPORTING,  start: "2015-01-02", end: "2026-11-30", label: "Reporting period"}
+  - {code: Y2020,      start: "2020-01-02", end: "2020-12-31", label: "Calendar 2020"}
+  - {code: Y2022,      start: "2022-01-03", end: "2022-12-30", label: "Calendar 2022"}
+  - {code: LAST3Y,     start: "2023-12-01", end: "2026-11-30", label: "Last 3 years"}
+  - {code: COVID,      start: "2020-02-20", end: "2020-03-23", label: "COVID crash"}
+
+# Fixed-weight reference portfolios (measurement benchmarks, not optimised; optimisation is Stage 05).
+# Rebalanced to target weights every session: r_p,t = sum_i w_i * r_i,t.
+reference_portfolios:
+  - code: EW9
+    name: Equal weight (9 ETFs)
+    rebalancing: daily
+    weights: equal               # exactly 1/9 per ETF (computed, not rounded)
+  - code: B6040
+    name: 60/40 (SPY / IEF)
+    rebalancing: daily
+    weights: {SPY: 0.60, IEF: 0.40}
+
+factor_regression:
+  model: FF5 + MOM             # excess return on mkt_rf, smb, hml, rmw, cma, mom
+  frequencies: [daily, monthly]
+  windows: [FULL, REPORTING]   # factor data end 2026-10; windows are cut to factor coverage
+  hac: newey_west              # lags = floor(4 * (T/100)^(2/9))
+
+risk_contribution:
+  windows: [FULL, REPORTING, LAST3Y]

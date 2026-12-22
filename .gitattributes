@@ -1,0 +1,6 @@
+# Normalise text line endings; keep Power BI binary artefacts untouched
+* text=auto
+*.pbix binary
+*.abf binary
+*.parquet binary
+*.png binary

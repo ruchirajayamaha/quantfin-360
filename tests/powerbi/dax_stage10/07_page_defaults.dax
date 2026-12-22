@@ -1,0 +1,18 @@
+// The KPI cards of pages 1, 2, 3 and 6 with the default slicer choices
+EVALUATE
+VAR Window = TREATAS ( { "Reporting period" }, 'Analysis Window'[Window] )
+VAR OnePage = SELECTCOLUMNS ( { "SPY", "60/40 (reference)", "60/40" }, "Name", [Value] )
+RETURN
+    GENERATE (
+        OnePage,
+        CALCULATETABLE (
+            ROW (
+                "total_return", [Total Return], "cagr", [CAGR], "vol", [Annualized Volatility], "sharpe", [Sharpe Ratio],
+                "mdd", [Maximum Drawdown], "var95", [Historical VaR 95%], "es95", [Expected Shortfall 95%],
+                "beta", [Beta vs Benchmark], "turnover", [Annualized Turnover], "cost", [Annual Cost Drag],
+                "header", [Header Info], "comparison", [Header Info (Comparison)]
+            ),
+            Window,
+            TREATAS ( { [Name] }, Series[Short Name] )
+        )
+    )

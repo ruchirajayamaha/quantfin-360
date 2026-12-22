@@ -1,0 +1,8 @@
+// Asset slicer splits portfolio measures and leaves series performance unchanged
+EVALUATE
+SUMMARIZECOLUMNS (
+    Series[Series Code], Asset[Asset Class],
+    TREATAS ( { "EW9", "B6040", "SRP", "SPY" }, Series[Series Code] ),
+    "weight", [Portfolio Weight], "component", [Asset Risk Contribution], "return_contribution", [Asset Return Contribution],
+    "total_return", [Total Return], "volatility", [Annualized Volatility]
+)

@@ -1,0 +1,4 @@
+// Breaches by year, including years with zero breaches
+EVALUATE
+SUMMARIZECOLUMNS ( 'Date'[Year], Series[Series Code], TREATAS ( { "ETF", "Reference portfolio" }, Series[Series Type] ),
+    "breaches_95", [VaR Breaches 95%], "rate_95", [VaR Breach Rate 95%], "p_95", [Kupiec p-Value 95%], "breaches_99", [VaR Breaches 99%], "rate_99", [VaR Breach Rate 99%], "p_99", [Kupiec p-Value 99%] )

@@ -1,0 +1,4 @@
+// Forecast errors per series and model
+EVALUATE
+SUMMARIZECOLUMNS ( Series[Series Code], 'Forecast Model'[Model Code], TREATAS ( { "ETF", "Reference portfolio" }, Series[Series Type] ),
+    "n_mae", [Forecast MAE], "rmse", [Forecast RMSE], "bias", [Forecast Bias], "forecast", [Forecast Volatility], "realized", [Realized Volatility (Next 21D)], "status", [Forecast Status] )

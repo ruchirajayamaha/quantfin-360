@@ -1,0 +1,9 @@
+// Page 6 key finding for every strategy (page filter: six strategies and SPY)
+EVALUATE
+GENERATE (
+    SELECTCOLUMNS ( FILTER ( ALL ( Series[Short Name], Series[Series Type] ), Series[Series Type] = "Strategy" ), "Name", Series[Short Name] ),
+    CALCULATETABLE (
+        ROW ( "insight", [Insight Strategy], "sharpe", [Sharpe Ratio], "value", [Growth of $10,000], "benchmark_value", [Benchmark Growth of $10,000] ),
+        Series[Series Code] IN { "SPY", "S6040", "SEW", "SIV", "SMV", "SMS", "SRP" }, TREATAS ( { [Name] }, Series[Short Name] ), TREATAS ( { "Reporting period" }, 'Analysis Window'[Window] )
+    )
+)

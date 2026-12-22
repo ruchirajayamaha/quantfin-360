@@ -1,0 +1,79 @@
+{
+  "source": "issuer_ishares",
+  "snapshot_id": "20261215T065519Z",
+  "raw_dir": "data/raw/issuer_ishares/20261215T065519Z",
+  "started_at_utc": "2026-12-15T06:55:19+00:00",
+  "completed_at_utc": "2026-12-15T06:55:19+00:00",
+  "request": {
+    "method": "read from issuer product pages in a browser (embedded distribution table)",
+    "pages": {
+      "TLT": "https://www.ishares.com/us/products/239454/ishares-20-year-treasury-bond-etf",
+      "IEF": "https://www.ishares.com/us/products/239456/ishares-710-year-treasury-bond-etf",
+      "IWM": "https://www.ishares.com/us/products/239710/ishares-russell-2000-etf",
+      "EFA": "https://www.ishares.com/us/products/239623/ishares-msci-eafe-etf",
+      "EEM": "https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf"
+    },
+    "window": "ex-dates 2011-12-01..2026-11-30",
+    "captured_at_utc": "2026-12-15T06:55:12Z"
+  },
+  "software": {
+    "python": "3.12.14",
+    "pandas": "3.1.2"
+  },
+  "notes": [
+    "Columns kept: ex-date and total distribution. In this window every distribution was ordinary income (no capital gains, no return of capital).",
+    "Reference data for validation/corrections; not redistributed."
+  ],
+  "files": [
+    {
+      "path": "EEM_distributions.csv",
+      "bytes": 696,
+      "sha256": "58a28814fc56e5b480b154642fee9915fd926884fa457bebe6919df8c1eef408",
+      "ticker": "EEM",
+      "url": "https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf",
+      "rows": 32,
+      "first_date": "2011-12-20",
+      "last_date": "2026-06-15"
+    },
+    {
+      "path": "EFA_distributions.csv",
+      "bytes": 673,
+      "sha256": "02a144b6acd4d0891e000de93b15488f64d7e0824330a68d44027532e5ed4192",
+      "ticker": "EFA",
+      "url": "https://www.ishares.com/us/products/239623/ishares-msci-eafe-etf",
+      "rows": 31,
+      "first_date": "2011-12-20",
+      "last_date": "2026-06-15"
+    },
+    {
+      "path": "IEF_distributions.csv",
+      "bytes": 3794,
+      "sha256": "2e3ee1c23214e77c07f362f6515d9847967eb9889d033831b955be5f0696957f",
+      "ticker": "IEF",
+      "url": "https://www.ishares.com/us/products/239456/ishares-710-year-treasury-bond-etf",
+      "rows": 180,
+      "first_date": "2011-12-01",
+      "last_date": "2026-11-02"
+    },
+    {
+      "path": "IWM_distributions.csv",
+      "bytes": 1280,
+      "sha256": "3478f7983bea7074116999fba53afe45cc85e2395be42e107eefaca4498311fa",
+      "ticker": "IWM",
+      "url": "https://www.ishares.com/us/products/239710/ishares-russell-2000-etf",
+      "rows": 60,
+      "first_date": "2011-12-22",
+      "last_date": "2026-09-15"
+    },
+    {
+      "path": "TLT_distributions.csv",
+      "bytes": 3788,
+      "sha256": "60cd4d7a35b6e1d38623ef7f9f4f95085457fde853c13ed7c01895510827f053",
+      "ticker": "TLT",
+      "url": "https://www.ishares.com/us/products/239454/ishares-20-year-treasury-bond-etf",
+      "rows": 180,
+      "first_date": "2011-12-01",
+      "last_date": "2026-11-02"
+    }
+  ]
+}

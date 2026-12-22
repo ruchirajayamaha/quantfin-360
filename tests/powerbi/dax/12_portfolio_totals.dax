@@ -1,0 +1,7 @@
+// All assets together: weights = 100%, contributions = portfolio figures
+EVALUATE
+SUMMARIZECOLUMNS (
+    Series[Series Code],
+    "weight", [Portfolio Weight], "target", [Strategy Target Weight], "component", [Asset Risk Contribution], "share", [Asset Risk Share],
+    "return_contribution", [Asset Return Contribution], "average_return", [Average Annual Return], "volatility", [Annualized Volatility], "risk_share", [Strategy Expected Risk Share]
+)

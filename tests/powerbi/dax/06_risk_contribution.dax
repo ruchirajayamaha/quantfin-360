@@ -1,0 +1,7 @@
+// Stage 04 reference: risk contributions by window; weights; return contributions
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Analysis Window'[Window Code], Series[Series Code], Asset[Ticker],
+    TREATAS ( { "EW9", "B6040" }, Series[Series Code] ),
+    "weight", [Portfolio Weight], "component", [Asset Risk Contribution], "share", [Asset Risk Share], "return_contribution", [Asset Return Contribution]
+)

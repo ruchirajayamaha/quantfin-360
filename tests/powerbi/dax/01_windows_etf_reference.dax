@@ -1,0 +1,25 @@
+// Stage 04 reference: 11 series x 6 analysis windows
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Analysis Window'[Window Code], Series[Series Code],
+    TREATAS ( { "ETF", "Reference portfolio" }, Series[Series Type] ),
+    "n_returns", [Trading Sessions],
+    "total_return", [Total Return],
+    "cagr", [CAGR],
+    "arithmetic_mean_annualized", [Average Annual Return],
+    "ann_volatility", [Annualized Volatility],
+    "sharpe", [Sharpe Ratio],
+    "sortino", [Sortino Ratio],
+    "max_drawdown", [Maximum Drawdown],
+    "var_95", [Historical VaR 95%],
+    "es_95", [Expected Shortfall 95%],
+    "var_99", [Historical VaR 99%],
+    "es_99", [Expected Shortfall 99%],
+    "beta", [Beta vs Benchmark],
+    "correlation", [Correlation with Benchmark],
+    "active_return", [Excess Return vs Benchmark],
+    "excess_cagr", [Excess CAGR vs Benchmark],
+    "tracking_error", [Tracking Error],
+    "information_ratio", [Information Ratio],
+    "benchmark_return", [Benchmark Return]
+)

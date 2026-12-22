@@ -1,0 +1,4 @@
+// Weights by asset
+EVALUATE
+SUMMARIZECOLUMNS ( 'Frontier Portfolio'[Frontier Window Code], 'Frontier Portfolio'[Point Order], Asset[Ticker],
+    "weight", [Frontier Weight] )

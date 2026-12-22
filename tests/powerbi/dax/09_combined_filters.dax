@@ -1,0 +1,28 @@
+// Window + stress + date slicer together = intersection of all three
+EVALUATE
+SUMMARIZECOLUMNS (
+    Series[Series Code],
+    TREATAS ( { "SPY", "GLD", "EW9" }, Series[Series Code] ),
+    TREATAS ( { "REPORTING" }, 'Analysis Window'[Window Code] ), TREATAS ( { "EQ5" }, 'Stress Period'[Stress Code] ),
+    TREATAS ( { 4, 5, 6 }, 'Date'[Month Number] ),
+    "n_returns", [Trading Sessions],
+    "total_return", [Total Return],
+    "cagr", [CAGR],
+    "arithmetic_mean_annualized", [Average Annual Return],
+    "ann_volatility", [Annualized Volatility],
+    "sharpe", [Sharpe Ratio],
+    "sortino", [Sortino Ratio],
+    "max_drawdown", [Maximum Drawdown],
+    "var_95", [Historical VaR 95%],
+    "es_95", [Expected Shortfall 95%],
+    "var_99", [Historical VaR 99%],
+    "es_99", [Expected Shortfall 99%],
+    "beta", [Beta vs Benchmark],
+    "correlation", [Correlation with Benchmark],
+    "active_return", [Excess Return vs Benchmark],
+    "excess_cagr", [Excess CAGR vs Benchmark],
+    "tracking_error", [Tracking Error],
+    "information_ratio", [Information Ratio],
+    "benchmark_return", [Benchmark Return],
+    "period", [Period Shown]
+)

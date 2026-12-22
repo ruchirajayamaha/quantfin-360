@@ -1,0 +1,9 @@
+// Macro table on page 1, for the latest date
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Macro Series'[Series ID],
+    'Macro Series'[Indicator],
+    "value", [Macro Value],
+    "change", [Macro Change (1Y)],
+    "observed", [Macro Observation]
+)

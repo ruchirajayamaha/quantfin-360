@@ -1,0 +1,11 @@
+// Macro table on page 1, for an earlier period: only values already published then
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS (
+        'Macro Series'[Series ID],
+        "value", [Macro Value],
+        "change", [Macro Change (1Y)],
+        "observed", [Macro Observation]
+    ),
+    'Date'[Year] <= 2020
+)

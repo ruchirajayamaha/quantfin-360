@@ -1,0 +1,28 @@
+// Stage 05 reference: 6 strategies + SPY, no date filter (common inception must apply by itself)
+EVALUATE
+SUMMARIZECOLUMNS (
+    Series[Series Code],
+    TREATAS ( { "S6040", "SEW", "SIV", "SMV", "SMS", "SRP", "SPY" }, Series[Series Code] ),
+    "n_returns", [Trading Sessions],
+    "total_return", [Total Return],
+    "cagr", [CAGR],
+    "arithmetic_mean_annualized", [Average Annual Return],
+    "ann_volatility", [Annualized Volatility],
+    "sharpe", [Sharpe Ratio],
+    "sortino", [Sortino Ratio],
+    "max_drawdown", [Maximum Drawdown],
+    "var_95", [Historical VaR 95%],
+    "es_95", [Expected Shortfall 95%],
+    "var_99", [Historical VaR 99%],
+    "es_99", [Expected Shortfall 99%],
+    "beta", [Beta vs Benchmark],
+    "correlation", [Correlation with Benchmark],
+    "active_return", [Excess Return vs Benchmark],
+    "excess_cagr", [Excess CAGR vs Benchmark],
+    "tracking_error", [Tracking Error],
+    "information_ratio", [Information Ratio],
+    "benchmark_return", [Benchmark Return],
+    "annual_turnover", [Annualized Turnover],
+    "annual_cost_drag", [Annual Cost Drag],
+    "period", [Period Shown]
+)

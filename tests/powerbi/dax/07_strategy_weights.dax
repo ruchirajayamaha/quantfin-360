@@ -1,0 +1,7 @@
+// Month-end holdings and target weights, every December
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Date'[Year-Month], Series[Series Code], Asset[Ticker],
+    TREATAS ( { "Strategy" }, Series[Series Type] ), TREATAS ( { 12 }, 'Date'[Month Number] ),
+    "weight", [Portfolio Weight], "target", [Strategy Target Weight], "risk_share", [Strategy Expected Risk Share]
+)

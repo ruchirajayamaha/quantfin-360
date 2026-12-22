@@ -1,0 +1,3 @@
+// Page 6 stress tooltip and short labels
+EVALUATE
+SUMMARIZECOLUMNS ( 'Stress Period'[Stress Code], 'Stress Period'[Episode], "info", [Stress Info] )

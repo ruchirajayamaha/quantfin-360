@@ -1,0 +1,8 @@
+// Heatmap on page 1, for every analysis window
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Analysis Window'[Window Code],
+    'Correlation Matrix'[Row Ticker],
+    'Correlation Matrix'[Column Ticker],
+    "corr", [Pairwise Correlation]
+)

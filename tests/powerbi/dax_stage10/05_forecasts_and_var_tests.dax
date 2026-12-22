@@ -1,0 +1,15 @@
+// Page 4: fixed-model forecasts and the test results in words
+EVALUATE
+SUMMARIZECOLUMNS (
+    Series[Series Code],
+    'Forecast Model'[Model Code],
+    "ewma", [EWMA Forecast],
+    "baseline", [Baseline Forecast],
+    "selected", [Forecast Volatility],
+    "p95", [Kupiec p-Value 95%],
+    "p99", [Kupiec p-Value 99%],
+    "rate95", [VaR Breach Rate 95%],
+    "rate99", [VaR Breach Rate 99%],
+    "test95", [VaR Test Result 95%],
+    "test99", [VaR Test Result 99%]
+)

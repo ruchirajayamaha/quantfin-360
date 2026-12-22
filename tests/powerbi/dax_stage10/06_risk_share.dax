@@ -1,0 +1,9 @@
+// Page 3: risk share by asset for both kinds of portfolio
+EVALUATE
+SUMMARIZECOLUMNS (
+    Series[Series Code],
+    Asset[Ticker],
+    "shown", [Risk Share Shown],
+    "realized", [Asset Risk Share],
+    "expected", [Strategy Expected Risk Share]
+)

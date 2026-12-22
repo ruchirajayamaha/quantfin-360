@@ -1,0 +1,6 @@
+// Analysis window and stress period slicers act on forecasts and VaR
+EVALUATE
+UNION (
+    CALCULATETABLE ( ROW ( "case", "LAST3Y", "n_mae", [Forecast MAE], "rmse", [Forecast RMSE], "bias", [Forecast Bias], "forecast", [Forecast Volatility], "realized", [Realized Volatility (Next 21D)], "status", [Forecast Status], "breaches_95", [VaR Breaches 95%], "rate_95", [VaR Breach Rate 95%], "p_95", [Kupiec p-Value 95%], "breaches_99", [VaR Breaches 99%], "rate_99", [VaR Breach Rate 99%], "p_99", [Kupiec p-Value 99%] ), TREATAS ( { "SPY" }, Series[Series Code] ), TREATAS ( { "EWMA94" }, 'Forecast Model'[Model Code] ), TREATAS ( { "LAST3Y" }, 'Analysis Window'[Window Code] ) ),
+    CALCULATETABLE ( ROW ( "case", "EQ4", "n_mae", [Forecast MAE], "rmse", [Forecast RMSE], "bias", [Forecast Bias], "forecast", [Forecast Volatility], "realized", [Realized Volatility (Next 21D)], "status", [Forecast Status], "breaches_95", [VaR Breaches 95%], "rate_95", [VaR Breach Rate 95%], "p_95", [Kupiec p-Value 95%], "breaches_99", [VaR Breaches 99%], "rate_99", [VaR Breach Rate 99%], "p_99", [Kupiec p-Value 99%] ), TREATAS ( { "SPY" }, Series[Series Code] ), TREATAS ( { "EWMA94" }, 'Forecast Model'[Model Code] ), TREATAS ( { "EQ4" }, 'Stress Period'[Stress Code] ) )
+)

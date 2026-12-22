@@ -1,0 +1,11 @@
+// Same for strategies + SPY (common inception 2015-01-05)
+EVALUATE
+SUMMARIZECOLUMNS (
+    Series[Series Code], 'Date'[Year-Quarter],
+    TREATAS ( { "S6040", "SEW", "SIV", "SMV", "SMS", "SRP", "SPY" }, Series[Series Code] ),
+    "mtd", [MTD Return], "qtd", [QTD Return], "ytd", [YTD Return],
+    "rolling_return_252", [Rolling Return (252D)],
+    "rolling_vol_63", [Rolling Volatility (63D)], "rolling_vol_252", [Rolling Volatility (252D)],
+    "rolling_beta_63", [Rolling Beta (63D)], "rolling_beta_252", [Rolling Beta (252D)],
+    "cumulative_return", [Cumulative Return], "growth", [Growth of $10,000]
+)

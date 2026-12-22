@@ -1,0 +1,9 @@
+// Page 1 key finding for every ETF (page filter ETF, slicer = that ETF, reporting period)
+EVALUATE
+GENERATE (
+    SELECTCOLUMNS ( FILTER ( ALL ( Series[Short Name], Series[Series Type] ), Series[Series Type] = "ETF" ), "Name", Series[Short Name] ),
+    CALCULATETABLE (
+        ROW ( "insight", [Insight ETF], "value", [Growth of $10,000], "total_return", [Total Return] ),
+        Series[Series Type] = "ETF", TREATAS ( { [Name] }, Series[Short Name] ), TREATAS ( { "Reporting period" }, 'Analysis Window'[Window] )
+    )
+)

@@ -1,0 +1,4 @@
+// Frontier chart points
+EVALUATE
+SUMMARIZECOLUMNS ( 'Frontier Portfolio'[Frontier Window Code], 'Frontier Portfolio'[Point Order], 'Frontier Portfolio'[Point Name], 'Frontier Portfolio'[Basis],
+    "ret", [Frontier Average Return], "vol", [Frontier Volatility], "sharpe", [Frontier Sharpe Ratio], "total_weight", [Frontier Weight] )

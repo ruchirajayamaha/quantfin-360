@@ -1,0 +1,45 @@
+# ---- Python / virtual environments ----
+.venv/
+.tools/
+.uv-cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---- Secrets & local config ----
+.env
+*.env
+!.env.example
+
+# ---- Licensed / derived financial datasets (not redistributed) ----
+data/raw/*
+data/staging/*
+data/curated/*
+data/warehouse/*
+data/powerbi/*
+data/analytics/*
+data/backtest/*
+data/backtest_archive/*
+data/predictive/*
+!data/**/.gitkeep
+*.duckdb
+*.duckdb.wal
+
+# ---- Power BI binaries, data caches & machine-specific settings ----
+*.pbix
+*.pbit
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/*.Report/.pbi/localSettings.json
+
+# ---- Downloaded JSON schema validation cache ----
+.schema-cache/
+
+# ---- OS / editor noise ----
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

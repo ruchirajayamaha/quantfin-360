@@ -1,0 +1,51 @@
+# QUANTFIN 360 - Stage 05 strategy definitions.
+# Shared assumptions (rebalance frequency, 36-month estimation window, execution lag, 10 bp one-way
+# transaction cost, long-only, weight bounds) are NOT repeated here: they are read from
+# config/project.yaml -> backtest, unchanged. Specification: docs/backtest/BACKTEST_SPEC.md.
+
+strategies:
+  - code: S6040
+    name: 60/40 (SPY / IEF)
+    family: Static
+    method: fixed
+    weights: {SPY: 0.60, IEF: 0.40}
+    apply_weight_cap: false        # fixed, named portfolio; 60% SPY by definition
+  - code: SEW
+    name: Equal weight
+    family: Static
+    method: fixed
+    weights: equal                 # exactly 1/9 per ETF
+    apply_weight_cap: false        # 1/9 < cap anyway
+  - code: SIV
+    name: Inverse volatility
+    family: Heuristic
+    method: inverse_volatility     # w_i proportional to 1 / sigma_i (Ledoit-Wolf covariance diagonal)
+    apply_weight_cap: true
+  - code: SMV
+    name: Minimum variance
+    family: Optimised
+    method: minimum_variance       # min w'Sw
+    apply_weight_cap: true
+  - code: SMS
+    name: Maximum Sharpe (shrinkage)
+    family: Optimised
+    method: maximum_sharpe         # max (w'mu)/sqrt(w'Sw); mu Bayes-Stein, S Ledoit-Wolf
+    apply_weight_cap: true
+  - code: SRP
+    name: Risk parity (equal risk contribution)
+    family: Optimised
+    method: risk_parity            # equal ex-ante risk contribution (capped if needed)
+    apply_weight_cap: true
+
+estimation:
+  covariance: ledoit_wolf          # sklearn LedoitWolf on daily returns of the estimation window
+  expected_returns: bayes_stein    # Jorion (1986) shrinkage of mean daily excess returns toward the GMV mean
+  optimizer: scipy_slsqp           # ftol 1e-12, maxiter 1000, start = equal weights (deterministic)
+
+benchmark_series: [SPY]            # buy-and-hold total return, no costs (comparison only)
+
+stress:
+  # Stress periods are identified objectively from the data (no hand-picked dates):
+  # non-overlapping peak-to-trough drawdown episodes inside the backtest period.
+  - {code: EQ, series: SPY, threshold: -0.10, label: "Equity drawdown (SPY peak to trough, beyond -10%)"}
+  - {code: RT, series: IEF, threshold: -0.10, label: "Rate shock (IEF peak to trough, beyond -10%)"}

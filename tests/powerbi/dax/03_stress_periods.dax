@@ -1,0 +1,7 @@
+// Stage 05 reference: 8 stress episodes x 7 series
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Stress Period'[Stress Code], Series[Series Code],
+    TREATAS ( { "S6040", "SEW", "SIV", "SMV", "SMS", "SRP", "SPY" }, Series[Series Code] ),
+    "n_sessions", [Trading Sessions], "total_return", [Total Return], "max_drawdown", [Maximum Drawdown]
+)

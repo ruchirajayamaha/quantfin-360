@@ -1,0 +1,6 @@
+// Page 3 key finding for every series
+EVALUATE
+GENERATE (
+    SELECTCOLUMNS ( ALL ( Series[Short Name] ), "Name", Series[Short Name] ),
+    CALCULATETABLE ( ROW ( "insight", [Insight Risk] ), TREATAS ( { [Name] }, Series[Short Name] ), TREATAS ( { "Reporting period" }, 'Analysis Window'[Window] ) )
+)

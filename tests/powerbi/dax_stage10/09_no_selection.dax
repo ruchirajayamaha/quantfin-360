@@ -1,0 +1,7 @@
+// Nothing selected: texts must ask for a selection and numbers must stay blank
+EVALUATE
+ROW (
+    "header", [Header Info], "coverage", [Data Coverage], "period", [Comparison Period], "table_note", [Risk Table Note],
+    "frontier", [Frontier Info], "name", [Selected Name], "drawdown", [Drawdown], "benchmark", [Benchmark Growth of $10,000],
+    "corr", [Pairwise Correlation], "macro", [Macro Value], "macro_change", [Macro Change (1Y)], "share", [Risk Share Shown], "test", [VaR Test Result 95%]
+)

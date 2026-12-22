@@ -1,0 +1,24 @@
+# QUANTFIN 360 - compact Stage 06: predictive analytics and efficient frontier.
+# All choices were fixed before any result was calculated. Explanation: docs/predictive/PREDICTIVE_METHODS.md.
+
+evaluation:
+  first_origin: "2015-01-02"     # last day of information for the first forecast; targets start 2015-01-05
+  end: "2026-11-30"
+
+volatility_forecast:
+  horizon: 21                    # sessions; target = realised volatility of sessions t+1 .. t+21
+  origin_step: 21                # non-overlapping targets
+  models:
+    - {code: EWMA94, name: "EWMA (lambda 0.94)", lambda: 0.94, seed_sessions: 63}
+    - {code: HIST63, name: "Historical (63 days)", window: 63}      # baseline = Rolling Volatility (63D)
+
+var_backtest:
+  window: 252                    # historical simulation on the 252 returns up to t, tested on t+1
+  confidence_levels: [0.95, 0.99]
+
+frontier:
+  points: 25
+  windows: [REPORTING, LAST3Y]   # dates in config/analytics.yaml
+  expected_returns: sample_mean  # arithmetic mean daily return x 252 of the window (in-sample)
+  covariance: ledoit_wolf
+  # long-only and the 40% cap are read from config/project.yaml -> backtest

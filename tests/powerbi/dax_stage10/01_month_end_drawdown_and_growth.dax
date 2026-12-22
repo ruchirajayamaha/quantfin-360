@@ -1,0 +1,13 @@
+// Charts on pages 2, 3 and 6: month-end drawdown and growth of every strategy and SPY
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS (
+        Series[Series Code],
+        'Date'[Month End],
+        "drawdown", [Drawdown],
+        "growth", [Growth of $10,000],
+        "benchmark", [Benchmark Growth of $10,000]
+    ),
+    Series[Series Code] IN { "SPY", "S6040", "SEW", "SIV", "SMV", "SMS", "SRP" }
+)
+ORDER BY Series[Series Code], 'Date'[Month End]

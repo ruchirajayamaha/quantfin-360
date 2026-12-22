@@ -1,0 +1,4 @@
+// Every single forecast of one series
+EVALUATE
+SUMMARIZECOLUMNS ( 'Date'[Date], 'Forecast Model'[Model Code], TREATAS ( { "TLT" }, Series[Series Code] ),
+    "forecast", [Forecast Volatility], "realized", [Realized Volatility (Next 21D)] )

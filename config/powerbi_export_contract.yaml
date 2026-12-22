@@ -1,0 +1,655 @@
+description: Frozen column contract for the Power BI CSV exports (data/powerbi). Changing
+  a column here requires updating the Power Query layer. 'exports' are always required;
+  'analytics_exports', 'backtest_exports' and 'predictive_exports' are required whenever
+  the analytics (Stage 04), backtest (Stage 05) or predictive (Stage 06) layer is
+  built.
+exports:
+  audit_data_correction:
+  - name: correction_id
+    type: VARCHAR
+  - name: ticker
+    type: VARCHAR
+  - name: date
+    type: DATE
+  - name: field
+    type: VARCHAR
+  - name: vendor_value
+    type: DOUBLE
+  - name: corrected_value
+    type: DOUBLE
+  - name: evidence_source
+    type: VARCHAR
+  - name: evidence_url
+    type: VARCHAR
+  - name: evidence_snapshot
+    type: VARCHAR
+  - name: verified_on
+    type: DATE
+  audit_source_snapshot:
+  - name: source
+    type: VARCHAR
+  - name: snapshot_id
+    type: VARCHAR
+  - name: completed_at
+    type: VARCHAR
+  - name: file_count
+    type: INTEGER
+  - name: total_bytes
+    type: BIGINT
+  - name: is_pinned
+    type: BOOLEAN
+  - name: raw_dir
+    type: VARCHAR
+  dim_asset:
+  - name: asset_key
+    type: SMALLINT
+  - name: ticker
+    type: VARCHAR
+  - name: asset_name
+    type: VARCHAR
+  - name: asset_class
+    type: VARCHAR
+  - name: sub_class
+    type: VARCHAR
+  - name: is_benchmark
+    type: BOOLEAN
+  - name: exchange
+    type: VARCHAR
+  - name: currency
+    type: VARCHAR
+  - name: first_trade_date
+    type: DATE
+  - name: sort_order
+    type: SMALLINT
+  dim_date:
+  - name: date
+    type: DATE
+  - name: date_key
+    type: INTEGER
+  - name: year
+    type: SMALLINT
+  - name: quarter
+    type: TINYINT
+  - name: month
+    type: TINYINT
+  - name: month_name
+    type: VARCHAR
+  - name: year_month
+    type: VARCHAR
+  - name: year_quarter
+    type: VARCHAR
+  - name: month_start_date
+    type: DATE
+  - name: month_end_date
+    type: DATE
+  - name: iso_week
+    type: TINYINT
+  - name: day_of_week
+    type: TINYINT
+  - name: day_name
+    type: VARCHAR
+  - name: is_trading_day
+    type: BOOLEAN
+  - name: trading_day_index
+    type: INTEGER
+  - name: previous_trading_date
+    type: DATE
+  - name: is_month_end_trading_day
+    type: BOOLEAN
+  - name: is_reporting_period
+    type: BOOLEAN
+  - name: period_label
+    type: VARCHAR
+  dim_macro_series:
+  - name: macro_series_key
+    type: SMALLINT
+  - name: series_id
+    type: VARCHAR
+  - name: title
+    type: VARCHAR
+  - name: series_group
+    type: VARCHAR
+  - name: frequency
+    type: VARCHAR
+  - name: frequency_code
+    type: VARCHAR
+  - name: units
+    type: VARCHAR
+  - name: seasonal_adjustment
+    type: VARCHAR
+  - name: availability_rule
+    type: VARCHAR
+  - name: typical_publication_lag_days
+    type: DOUBLE
+  - name: is_ex_post
+    type: BOOLEAN
+  - name: uses_vintage
+    type: BOOLEAN
+  - name: missing_values_reported
+    type: INTEGER
+  - name: why_included
+    type: VARCHAR
+  - name: fred_last_updated
+    type: VARCHAR
+  - name: source_url
+    type: VARCHAR
+  - name: notes
+    type: VARCHAR
+  dq_check:
+  - name: dataset
+    type: VARCHAR
+  - name: check_id
+    type: VARCHAR
+  - name: description
+    type: VARCHAR
+  - name: status
+    type: VARCHAR
+  - name: metric
+    type: VARCHAR
+  - name: detail
+    type: VARCHAR
+  - name: run_at_utc
+    type: VARCHAR
+  dq_coverage:
+  - name: dataset
+    type: VARCHAR
+  - name: item
+    type: VARCHAR
+  - name: frequency
+    type: VARCHAR
+  - name: first_date
+    type: DATE
+  - name: last_date
+    type: DATE
+  - name: row_count
+    type: BIGINT
+  dq_dividend_crosscheck:
+  - name: reference
+    type: VARCHAR
+  - name: ticker
+    type: VARCHAR
+  - name: ex_date
+    type: DATE
+  - name: dividend_per_share
+    type: DOUBLE
+  - name: total_distribution
+    type: DOUBLE
+  - name: abs_difference
+    type: DOUBLE
+  - name: status
+    type: VARCHAR
+  - name: corrected
+    type: BOOLEAN
+  dq_missing:
+  - name: dataset
+    type: VARCHAR
+  - name: item
+    type: VARCHAR
+  - name: expected
+    type: DOUBLE
+  - name: present
+    type: BIGINT
+  - name: missing_in_coverage
+    type: BIGINT
+  - name: not_yet_published
+    type: DOUBLE
+  - name: null_values
+    type: BIGINT
+  - name: treatment
+    type: VARCHAR
+  fact_dividend:
+  - name: ex_date
+    type: DATE
+  - name: asset_key
+    type: SMALLINT
+  - name: dividend_per_share
+    type: DOUBLE
+  - name: dividend_source
+    type: VARCHAR
+  - name: prior_close
+    type: DOUBLE
+  - name: dividend_yield_on_ex
+    type: DOUBLE
+  fact_factor_daily:
+  - name: date
+    type: DATE
+  - name: mkt_rf
+    type: DOUBLE
+  - name: smb
+    type: DOUBLE
+  - name: hml
+    type: DOUBLE
+  - name: rmw
+    type: DOUBLE
+  - name: cma
+    type: DOUBLE
+  - name: mom
+    type: DOUBLE
+  - name: rf
+    type: DOUBLE
+  - name: smb_ff3
+    type: DOUBLE
+  - name: hml_ff3
+    type: DOUBLE
+  fact_factor_monthly:
+  - name: month_end_date
+    type: DATE
+  - name: year_month
+    type: VARCHAR
+  - name: mkt_rf
+    type: DOUBLE
+  - name: smb
+    type: DOUBLE
+  - name: hml
+    type: DOUBLE
+  - name: rmw
+    type: DOUBLE
+  - name: cma
+    type: DOUBLE
+  - name: mom
+    type: DOUBLE
+  - name: rf
+    type: DOUBLE
+  - name: smb_ff3
+    type: DOUBLE
+  - name: hml_ff3
+    type: DOUBLE
+  fact_macro_daily_pit:
+  - name: date
+    type: DATE
+  - name: macro_series_key
+    type: SMALLINT
+  - name: observation_date
+    type: DATE
+  - name: period_end
+    type: DATE
+  - name: available_date
+    type: DATE
+  - name: value_pit
+    type: DOUBLE
+  - name: value_vintage
+    type: VARCHAR
+  - name: value_latest
+    type: DOUBLE
+  - name: availability_basis
+    type: VARCHAR
+  - name: days_since_observation
+    type: INTEGER
+  fact_macro_monthly_pit:
+  - name: date
+    type: DATE
+  - name: macro_series_key
+    type: SMALLINT
+  - name: observation_date
+    type: DATE
+  - name: period_end
+    type: DATE
+  - name: available_date
+    type: DATE
+  - name: value_pit
+    type: DOUBLE
+  - name: value_vintage
+    type: VARCHAR
+  - name: value_latest
+    type: DOUBLE
+  - name: availability_basis
+    type: VARCHAR
+  - name: days_since_observation
+    type: INTEGER
+  fact_macro_observation:
+  - name: macro_series_key
+    type: SMALLINT
+  - name: observation_date
+    type: DATE
+  - name: period_end
+    type: DATE
+  - name: value_latest
+    type: DOUBLE
+  - name: first_release_value
+    type: DOUBLE
+  - name: first_release_date
+    type: DATE
+  - name: available_date
+    type: DATE
+  - name: availability_basis
+    type: VARCHAR
+  fact_price_daily:
+  - name: date
+    type: DATE
+  - name: asset_key
+    type: SMALLINT
+  - name: open
+    type: DOUBLE
+  - name: high
+    type: DOUBLE
+  - name: low
+    type: DOUBLE
+  - name: close
+    type: DOUBLE
+  - name: adj_close
+    type: DOUBLE
+  - name: adj_factor
+    type: DOUBLE
+  - name: volume
+    type: BIGINT
+  - name: dividend
+    type: DOUBLE
+  - name: dividend_vendor
+    type: DOUBLE
+  - name: dividend_source
+    type: VARCHAR
+  - name: split_ratio
+    type: DOUBLE
+  - name: capital_gain
+    type: DOUBLE
+  fact_return_daily:
+  - name: date
+    type: DATE
+  - name: asset_key
+    type: SMALLINT
+  - name: price_return
+    type: DOUBLE
+  - name: total_return
+    type: DOUBLE
+  - name: total_return_vendor
+    type: DOUBLE
+  - name: is_corrected
+    type: BOOLEAN
+  fact_return_monthly:
+  - name: month_end_date
+    type: DATE
+  - name: asset_key
+    type: SMALLINT
+  - name: year_month
+    type: VARCHAR
+  - name: trading_days
+    type: SMALLINT
+  - name: price_return
+    type: DOUBLE
+  - name: total_return
+    type: DOUBLE
+  fact_risk_free_daily:
+  - name: date
+    type: DATE
+  - name: dtb3_percent
+    type: DOUBLE
+  - name: dtb3_observation_date
+    type: DATE
+  - name: rf_daily
+    type: DOUBLE
+  - name: rf_daily_french
+    type: DOUBLE
+analytics_exports:
+  dim_analysis_window:
+  - name: window_code
+    type: VARCHAR
+  - name: start_date
+    type: DATE
+  - name: end_date
+    type: DATE
+  - name: label
+    type: VARCHAR
+  - name: n_sessions
+    type: INTEGER
+  dim_portfolio:
+  - name: portfolio_key
+    type: SMALLINT
+  - name: portfolio_code
+    type: VARCHAR
+  - name: portfolio_name
+    type: VARCHAR
+  - name: portfolio_type
+    type: VARCHAR
+  - name: rebalancing
+    type: VARCHAR
+  fact_correlation_matrix:
+  - name: window_code
+    type: VARCHAR
+  - name: asset_key_1
+    type: SMALLINT
+  - name: asset_key_2
+    type: SMALLINT
+  - name: correlation
+    type: DOUBLE
+  fact_factor_regression_coef:
+  - name: asset_key
+    type: SMALLINT
+  - name: frequency
+    type: VARCHAR
+  - name: window_code
+    type: VARCHAR
+  - name: term
+    type: VARCHAR
+  - name: coefficient
+    type: DOUBLE
+  - name: std_error
+    type: DOUBLE
+  - name: t_stat
+    type: DOUBLE
+  - name: p_value
+    type: DOUBLE
+  fact_factor_regression_fit:
+  - name: asset_key
+    type: SMALLINT
+  - name: frequency
+    type: VARCHAR
+  - name: window_code
+    type: VARCHAR
+  - name: start_date
+    type: DATE
+  - name: end_date
+    type: DATE
+  - name: n_obs
+    type: INTEGER
+  - name: r_squared
+    type: DOUBLE
+  - name: adj_r_squared
+    type: DOUBLE
+  - name: alpha_annualized
+    type: DOUBLE
+  - name: alpha_t_stat
+    type: DOUBLE
+  - name: nw_lags
+    type: INTEGER
+  fact_portfolio_return_daily:
+  - name: date
+    type: DATE
+  - name: portfolio_key
+    type: SMALLINT
+  - name: portfolio_return
+    type: DOUBLE
+  fact_portfolio_weight:
+  - name: portfolio_key
+    type: SMALLINT
+  - name: asset_key
+    type: SMALLINT
+  - name: weight
+    type: DOUBLE
+  fact_risk_contribution:
+  - name: portfolio_key
+    type: SMALLINT
+  - name: window_code
+    type: VARCHAR
+  - name: asset_key
+    type: SMALLINT
+  - name: weight
+    type: DOUBLE
+  - name: marginal_contribution
+    type: DOUBLE
+  - name: component_contribution
+    type: DOUBLE
+  - name: pct_contribution
+    type: DOUBLE
+  - name: portfolio_volatility
+    type: DOUBLE
+backtest_exports:
+  dim_strategy:
+  - name: strategy_key
+    type: SMALLINT
+  - name: strategy_code
+    type: VARCHAR
+  - name: strategy_name
+    type: VARCHAR
+  - name: family
+    type: VARCHAR
+  - name: method
+    type: VARCHAR
+  - name: rebalancing
+    type: VARCHAR
+  - name: estimation_window_months
+    type: SMALLINT
+  - name: execution_lag_sessions
+    type: SMALLINT
+  - name: transaction_cost_bps
+    type: DOUBLE
+  - name: max_weight
+    type: DOUBLE
+  - name: covariance
+    type: VARCHAR
+  - name: expected_returns
+    type: VARCHAR
+  dim_stress_period:
+  - name: stress_code
+    type: VARCHAR
+  - name: stress_type
+    type: VARCHAR
+  - name: label
+    type: VARCHAR
+  - name: series
+    type: VARCHAR
+  - name: peak_date
+    type: DATE
+  - name: trough_date
+    type: DATE
+  - name: recovery_date
+    type: DATE
+  - name: depth
+    type: DOUBLE
+  fact_strategy_rebalance:
+  - name: strategy_key
+    type: SMALLINT
+  - name: signal_date
+    type: DATE
+  - name: execution_date
+    type: DATE
+  - name: est_window_start
+    type: DATE
+  - name: est_window_end
+    type: DATE
+  - name: n_obs
+    type: INTEGER
+  - name: turnover
+    type: DOUBLE
+  - name: cost
+    type: DOUBLE
+  - name: optimizer_success
+    type: BOOLEAN
+  - name: optimizer_message
+    type: VARCHAR
+  - name: fallback_used
+    type: BOOLEAN
+  - name: cap_binding
+    type: BOOLEAN
+  - name: lw_shrinkage
+    type: DOUBLE
+  - name: bayes_stein_phi
+    type: DOUBLE
+  - name: ex_ante_volatility
+    type: DOUBLE
+  fact_strategy_return_daily:
+  - name: date
+    type: DATE
+  - name: strategy_key
+    type: SMALLINT
+  - name: gross_return
+    type: DOUBLE
+  - name: turnover
+    type: DOUBLE
+  - name: cost
+    type: DOUBLE
+  - name: net_return
+    type: DOUBLE
+  fact_strategy_target_weight:
+  - name: strategy_key
+    type: SMALLINT
+  - name: signal_date
+    type: DATE
+  - name: asset_key
+    type: SMALLINT
+  - name: target_weight
+    type: DOUBLE
+  - name: ex_ante_risk_contribution
+    type: DOUBLE
+  fact_strategy_weight_month_end:
+  - name: date
+    type: DATE
+  - name: strategy_key
+    type: SMALLINT
+  - name: asset_key
+    type: SMALLINT
+  - name: weight
+    type: DOUBLE
+predictive_exports:
+  dim_forecast_model:
+  - name: model_code
+    type: VARCHAR
+  - name: model_name
+    type: VARCHAR
+  - name: sort_order
+    type: SMALLINT
+  dim_frontier_portfolio:
+  - name: point_key
+    type: SMALLINT
+  - name: window_code
+    type: VARCHAR
+  - name: window_label
+    type: VARCHAR
+  - name: basis
+    type: VARCHAR
+  - name: point_type
+    type: VARCHAR
+  - name: point_name
+    type: VARCHAR
+  - name: point_order
+    type: SMALLINT
+  - name: expected_return
+    type: DOUBLE
+  - name: volatility
+    type: DOUBLE
+  - name: sharpe_ratio
+    type: DOUBLE
+  fact_frontier_weight:
+  - name: point_key
+    type: SMALLINT
+  - name: asset_key
+    type: SMALLINT
+  - name: weight
+    type: DOUBLE
+  fact_var_backtest:
+  - name: date
+    type: DATE
+  - name: series_key
+    type: SMALLINT
+  - name: var_95
+    type: DOUBLE
+  - name: breach_95
+    type: BOOLEAN
+  - name: var_99
+    type: DOUBLE
+  - name: breach_99
+    type: BOOLEAN
+  fact_volatility_forecast:
+  - name: series_key
+    type: SMALLINT
+  - name: model_code
+    type: VARCHAR
+  - name: origin_date
+    type: DATE
+  - name: target_start
+    type: DATE
+  - name: target_end
+    type: DATE
+  - name: forecast_volatility
+    type: DOUBLE
+  - name: realised_volatility
+    type: DOUBLE

@@ -1,0 +1,7 @@
+// Cumulative return restarts at the beginning of the selected year
+EVALUATE
+SUMMARIZECOLUMNS (
+    Series[Series Code], 'Date'[Year-Month],
+    TREATAS ( { "SPY", "TLT" }, Series[Series Code] ), TREATAS ( { 2022 }, 'Date'[Year] ),
+    "cumulative_return", [Cumulative Return], "total_return", [Total Return], "mtd", [MTD Return]
+)

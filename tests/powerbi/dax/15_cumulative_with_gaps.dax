@@ -1,0 +1,8 @@
+// A chart limited to month-end days must still compound every session in between
+EVALUATE
+SUMMARIZECOLUMNS (
+    Series[Series Code], 'Date'[Date],
+    TREATAS ( { "SPY", "TLT" }, Series[Series Code] ), TREATAS ( { 2022 }, 'Date'[Year] ),
+    TREATAS ( { TRUE () }, 'Date'[Is Month-End Trading Day] ),
+    "cumulative_return", [Cumulative Return]
+)

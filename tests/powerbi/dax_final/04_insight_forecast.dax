@@ -1,0 +1,14 @@
+// Page 4 key finding and error cards in points, both models
+EVALUATE
+GENERATE (
+    SELECTCOLUMNS ( FILTER ( ALL ( Series[Short Name], Series[Series Type] ), Series[Series Type] <> "Strategy" ), "Name", Series[Short Name] ),
+    CALCULATETABLE (
+        ROW ( "insight", [Insight Forecast],
+              "mae_ewma", CALCULATE ( [Forecast MAE], 'Forecast Model'[Model Code] = "EWMA94" ),
+              "mae_pts_ewma", CALCULATE ( [Forecast MAE (pts)], 'Forecast Model'[Model Code] = "EWMA94" ),
+              "rmse_pts_ewma", CALCULATE ( [Forecast RMSE (pts)], 'Forecast Model'[Model Code] = "EWMA94" ),
+              "rmse_ewma", CALCULATE ( [Forecast RMSE], 'Forecast Model'[Model Code] = "EWMA94" ),
+              "mae_hist", CALCULATE ( [Forecast MAE], 'Forecast Model'[Model Code] = "HIST63" ) ),
+        Series[Series Type] IN { "ETF", "Reference portfolio" }, TREATAS ( { [Name] }, Series[Short Name] ), TREATAS ( { "Reporting period" }, 'Analysis Window'[Window] )
+    )
+)

@@ -1,0 +1,48 @@
+[project]
+name = "quantfin"
+version = "0.1.0"
+description = "QUANTFIN 360 - portfolio analytics, asset allocation and risk intelligence"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "statsmodels>=0.14",
+    "scikit-learn>=1.5",
+    "yfinance>=0.2.54",
+    "duckdb>=1.1",
+    "pyarrow>=16",
+    "pyyaml>=6",
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+    "matplotlib>=3.8",
+    "exchange-calendars>=4.5",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ipykernel>=6.29",
+    "nbformat>=5.10",
+    "nbclient>=0.10",
+    "jsonschema>=4.23",
+]
+
+[build-system]
+requires = ["uv_build>=0.8,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "network: test needs internet access to an external data source",
+]
+addopts = "-ra"
+# Negative-control tests copy the warehouse (~40 MB each). Keep temp dirs only for failed tests,
+# and only from the latest run, so copies do not accumulate on a small disk.
+tmp_path_retention_policy = "failed"
+tmp_path_retention_count = 1

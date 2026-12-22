@@ -1,0 +1,7 @@
+// Titles and notes for every series
+EVALUATE
+ADDCOLUMNS (
+    SUMMARIZE ( Series, Series[Series Code], Series[Short Name] ),
+    "name", [Selected Name], "type", [Portfolio Type Note], "contribution", [Return Contribution Note], "risk", [Risk Share Note],
+    "t_growth", [Title Growth], "t_risk", [Title Risk], "t_forecast", [Title Forecast]
+)

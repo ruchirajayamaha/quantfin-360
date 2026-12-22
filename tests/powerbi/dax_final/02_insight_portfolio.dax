@@ -1,0 +1,10 @@
+// Page 2 key finding for every reference portfolio and strategy
+EVALUATE
+GENERATE (
+    SELECTCOLUMNS ( FILTER ( ALL ( Series[Short Name], Series[Series Type] ), Series[Series Type] <> "ETF" ), "Name", Series[Short Name] ),
+    CALCULATETABLE (
+        ROW ( "insight", [Insight Portfolio], "value", [Growth of $10,000], "benchmark_value", [Benchmark Growth of $10,000],
+              "volatility", [Annualized Volatility], "excess_pp", [Excess Return (pp)], "excess", [Excess Return vs Benchmark] ),
+        Series[Series Type] IN { "Reference portfolio", "Strategy" }, TREATAS ( { [Name] }, Series[Short Name] ), TREATAS ( { "Reporting period" }, 'Analysis Window'[Window] )
+    )
+)

@@ -1,0 +1,3 @@
+// Page 5 key finding for both estimation windows
+EVALUATE
+SUMMARIZECOLUMNS ( 'Frontier Portfolio'[Estimation Window], "insight", [Insight Frontier] )

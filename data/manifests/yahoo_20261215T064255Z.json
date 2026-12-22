@@ -1,0 +1,273 @@
+{
+  "source": "yahoo",
+  "snapshot_id": "20261215T064255Z",
+  "raw_dir": "data/raw/yahoo/20261215T064255Z",
+  "started_at_utc": "2026-12-15T06:42:55+00:00",
+  "completed_at_utc": "2026-12-15T06:43:25+00:00",
+  "request": {
+    "tickers": [
+      "SPY",
+      "QQQ",
+      "IWM",
+      "EFA",
+      "EEM",
+      "TLT",
+      "IEF",
+      "GLD",
+      "VNQ"
+    ],
+    "start": "2011-12-01",
+    "end_exclusive": "2026-12-01",
+    "interval": "1d",
+    "auto_adjust": false,
+    "actions": true,
+    "repair": false
+  },
+  "software": {
+    "python": "3.12.14",
+    "yfinance": "1.8.0",
+    "pandas": "3.1.2",
+    "requests": "2.34.2",
+    "curl_cffi": "0.17.1"
+  },
+  "notes": [
+    "Unofficial Yahoo Finance endpoint via yfinance; personal-use terms; not redistributed.",
+    "'Close' is split-adjusted; 'Adj Close' is split- and dividend-adjusted by Yahoo."
+  ],
+  "files": [
+    {
+      "path": "metadata/EEM.json",
+      "bytes": 259,
+      "sha256": "aac36491da7a062c6d7ec59daea7c1822c8dc240ae17218ee9ab309a7b0336e9",
+      "ticker": "EEM"
+    },
+    {
+      "path": "metadata/EFA.json",
+      "bytes": 259,
+      "sha256": "66e74d71189a73dce045ed20c0db867f3326d530b3caa62a0fd034fb4fe2d98c",
+      "ticker": "EFA"
+    },
+    {
+      "path": "metadata/GLD.json",
+      "bytes": 259,
+      "sha256": "f7fbd4385d81b094ea88cd69c3674027497e30949f1b68ac7795fb22532ad124",
+      "ticker": "GLD"
+    },
+    {
+      "path": "metadata/IEF.json",
+      "bytes": 259,
+      "sha256": "c15dd2d5dc28f5d97185955c9280db33005c7b51200eefd13c67fd4197f197f8",
+      "ticker": "IEF"
+    },
+    {
+      "path": "metadata/IWM.json",
+      "bytes": 259,
+      "sha256": "b209740726044c5e335c9aaf94b3e772dde15b1246e142c303838ee802d42f93",
+      "ticker": "IWM"
+    },
+    {
+      "path": "metadata/QQQ.json",
+      "bytes": 259,
+      "sha256": "0521f9180aca150215e3e1fa27ce141ed40f130f107f579d28b9bc9f17f1b54f",
+      "ticker": "QQQ"
+    },
+    {
+      "path": "metadata/SPY.json",
+      "bytes": 259,
+      "sha256": "dae20712c404e4ebcdf696b32e9391fab0c88fefcaccf33eec2d63b964c96465",
+      "ticker": "SPY"
+    },
+    {
+      "path": "metadata/TLT.json",
+      "bytes": 259,
+      "sha256": "6f6d5c71cbcb46117913b8c496be51bd9896a114b54145877028c74d0b5dc83e",
+      "ticker": "TLT"
+    },
+    {
+      "path": "metadata/VNQ.json",
+      "bytes": 259,
+      "sha256": "7c89f99e18997475529189dadfea6dc629f0cd956b65a34c9d1cc2fa50db289a",
+      "ticker": "VNQ"
+    },
+    {
+      "path": "prices/EEM.csv",
+      "bytes": 380183,
+      "sha256": "1a16d61b99708a44712f20856777f67cc3cd88625041ded29e3cbbfa6c2ab6d7",
+      "ticker": "EEM",
+      "rows": 3770,
+      "first_date": "2011-12-01",
+      "last_date": "2026-11-30",
+      "columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ]
+    },
+    {
+      "path": "prices/EFA.csv",
+      "bytes": 379696,
+      "sha256": "0ac4866233a82cddd3f9b910b66ca62d9a719593890f40ef7424b5d8eabadc6e",
+      "ticker": "EFA",
+      "rows": 3770,
+      "first_date": "2011-12-01",
+      "last_date": "2026-11-30",
+      "columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ]
+    },
+    {
+      "path": "prices/GLD.csv",
+      "bytes": 376839,
+      "sha256": "209050807bf3e07fa680178a4782f1da55469dc1c23c82b330cac47880816680",
+      "ticker": "GLD",
+      "rows": 3770,
+      "first_date": "2011-12-01",
+      "last_date": "2026-11-30",
+      "columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ]
+    },
+    {
+      "path": "prices/IEF.csv",
+      "bytes": 376657,
+      "sha256": "364ce764ea1821b1428b348241cdbad78cedea5ccc64f46a906c0cc8ce99c7ac",
+      "ticker": "IEF",
+      "rows": 3770,
+      "first_date": "2011-12-01",
+      "last_date": "2026-11-30",
+      "columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ]
+    },
+    {
+      "path": "prices/IWM.csv",
+      "bytes": 380382,
+      "sha256": "4d626a39e1d957e289eadc8792894ef87849fba04f4fb3c7dd5e583dc9aeb885",
+      "ticker": "IWM",
+      "rows": 3770,
+      "first_date": "2011-12-01",
+      "last_date": "2026-11-30",
+      "columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ]
+    },
+    {
+      "path": "prices/QQQ.csv",
+      "bytes": 379747,
+      "sha256": "1e1a18f32915075bde376d75eee91fac3bb7e256938ea4bb12d95dc07fdebf8f",
+      "ticker": "QQQ",
+      "rows": 3770,
+      "first_date": "2011-12-01",
+      "last_date": "2026-11-30",
+      "columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ]
+    },
+    {
+      "path": "prices/SPY.csv",
+      "bytes": 380824,
+      "sha256": "ba8dbd389b3a47ee71e1bf6e51318d62977a90109f09b210f35b7ebaf2ada2f5",
+      "ticker": "SPY",
+      "rows": 3770,
+      "first_date": "2011-12-01",
+      "last_date": "2026-11-30",
+      "columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ]
+    },
+    {
+      "path": "prices/TLT.csv",
+      "bytes": 379165,
+      "sha256": "79fbf159808d66ce2cd1805e9a9c2eb59c1ee6d6e26f7b8f67106d0f9bfede1c",
+      "ticker": "TLT",
+      "rows": 3770,
+      "first_date": "2011-12-01",
+      "last_date": "2026-11-30",
+      "columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ]
+    },
+    {
+      "path": "prices/VNQ.csv",
+      "bytes": 375843,
+      "sha256": "308127e8084009a0b56fb34e2e15ca95d25bc462b5b96dcdcb01d84284578aca",
+      "ticker": "VNQ",
+      "rows": 3770,
+      "first_date": "2011-12-01",
+      "last_date": "2026-11-30",
+      "columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ]
+    }
+  ]
+}

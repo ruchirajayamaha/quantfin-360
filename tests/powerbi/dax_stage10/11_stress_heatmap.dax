@@ -1,0 +1,6 @@
+// Heatmap on page 6
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS ( Series[Series Code], 'Stress Period'[Stress Code], 'Stress Period'[Episode], "return", [Total Return] ),
+    Series[Series Code] IN { "SPY", "S6040", "SEW", "SIV", "SMV", "SMS", "SRP" }
+)

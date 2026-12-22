@@ -1,0 +1,45 @@
+# QUANTFIN 360 - documented corrections to vendor data
+# Raw snapshots are never edited. Each correction below is applied in the clean layer,
+# must cite independent evidence, and is listed in the data-quality report.
+# Policy: only corrections confirmed by the authoritative source (the fund issuer) are allowed.
+
+corrections:
+  - id: C-001
+    source: yahoo
+    ticker: TLT
+    date: "2012-11-01"
+    field: dividend
+    vendor_value: 0.0          # Yahoo has no distribution for this ex-date
+    corrected_value: 0.269553  # USD per share
+    evidence:
+      issuer: iShares (BlackRock) product page, distribution history
+      url: https://www.ishares.com/us/products/239454/ishares-20-year-treasury-bond-etf
+      issuer_snapshot: issuer_ishares/20261215T065519Z
+      details: "Ex-date 2012-11-01, record date 2012-11-05, payable 2012-11-07, total distribution 0.269553 (all income)"
+    detected_by: >
+      Distribution-frequency check (TLT pays monthly; November 2012 had no ex-date) and the
+      issuer cross-check (475 of 476 iShares distributions in the window matched Yahoo).
+    impact: >
+      Without the correction TLT's total return on 2012-11-01 (and for November 2012) is
+      understated by about 0.22%. Yahoo's adjusted close also omits this distribution.
+    verified_on: "2026-12-15"
+
+  - id: C-002
+    source: yahoo
+    ticker: QQQ
+    date: "2020-09-21"
+    field: dividend
+    vendor_value: 0.0
+    corrected_value: 0.38824
+    evidence:
+      issuer: Nasdaq (QQQ's listing exchange) dividend history; Invesco's site did not expose a history
+      url: https://www.nasdaq.com/market-activity/etf/qqq/dividend-history
+      issuer_snapshot: reference_nasdaq/20261215T065908Z
+      details: "Ex-date 2020-09-21, cash 0.38824, record 2020-09-22, payable 2020-10-30"
+    detected_by: >
+      Distribution-frequency check (QQQ pays quarterly; 2020 had three ex-dates) and the Nasdaq
+      cross-check (57 of 58 Nasdaq records in the window matched Yahoo).
+    impact: >
+      Without the correction QQQ's total return on 2020-09-21 (and for September 2020) is
+      understated by about 0.14%. Yahoo's adjusted close also omits this distribution.
+    verified_on: "2026-12-15"

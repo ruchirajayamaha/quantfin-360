@@ -1,0 +1,8 @@
+// Single days, including a weekend (blank) and the first strategy return
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Date'[Date], Series[Series Code],
+    TREATAS ( { "S6040", "SEW", "SIV", "SMV", "SMS", "SRP", "SPY" }, Series[Series Code] ),
+    DATESBETWEEN ( 'Date'[Date], DATE ( 2015, 1, 1 ), DATE ( 2015, 1, 12 ) ),
+    "daily_return", [Daily Return], "benchmark_return", [Benchmark Return], "volatility", [Annualized Volatility], "max_drawdown", [Maximum Drawdown]
+)

@@ -1,0 +1,2412 @@
+{
+  "source": "fred",
+  "snapshot_id": "20261215T094625Z",
+  "raw_dir": "data/raw/fred/20261215T094625Z",
+  "started_at_utc": "2026-12-15T09:46:25+00:00",
+  "completed_at_utc": "2026-12-15T09:55:04+00:00",
+  "request": {
+    "api": "https://api.stlouisfed.org/fred",
+    "observation_start": "2010-01-01",
+    "series": [
+      "DGS3MO",
+      "DGS2",
+      "DGS10",
+      "DGS30",
+      "DTB3",
+      "DFF",
+      "T10Y2Y",
+      "T10Y3M",
+      "T10YIE",
+      "VIXCLS",
+      "BAA10Y",
+      "DTWEXBGS",
+      "DCOILWTICO",
+      "NFCI",
+      "ICSA",
+      "CPIAUCSL",
+      "CPILFESL",
+      "UNRATE",
+      "PAYEMS",
+      "INDPRO",
+      "GDPC1",
+      "USREC"
+    ]
+  },
+  "software": {
+    "python": "3.12.14",
+    "requests": "2.34.2",
+    "pandas": "3.1.2"
+  },
+  "notes": [
+    "FRED/ALFRED, Federal Reserve Bank of St. Louis. API key not stored.",
+    "Missing values are reported by FRED as '.' and are kept as missing."
+  ],
+  "files": [
+    {
+      "path": "first_release/BAA10Y_2010.json",
+      "bytes": 194,
+      "sha256": "0a0f96b2c60cbc8b780463642ec1c5b3b70ec847cf83cf067ee523cf2fc3c3c1",
+      "series_id": "BAA10Y",
+      "kind": "first_release",
+      "rows": 0,
+      "first_date": null,
+      "last_date": null
+    },
+    {
+      "path": "first_release/BAA10Y_2011.json",
+      "bytes": 194,
+      "sha256": "f6f50ab8e680d54ac7d6d6fd6e5b63efb1d8fdaea84bf72a1483b1d18cdbc9e9",
+      "series_id": "BAA10Y",
+      "kind": "first_release",
+      "rows": 0,
+      "first_date": null,
+      "last_date": null
+    },
+    {
+      "path": "first_release/BAA10Y_2012.json",
+      "bytes": 194,
+      "sha256": "8cad240ee92341a553647084d4651739deb130dbe6abfc54f7ef25e05425de43",
+      "series_id": "BAA10Y",
+      "kind": "first_release",
+      "rows": 0,
+      "first_date": null,
+      "last_date": null
+    },
+    {
+      "path": "first_release/BAA10Y_2013.json",
+      "bytes": 476,
+      "sha256": "4fc50c03166bd8055b75de15934c8348c727ae27473a73572b03bd291845e89e",
+      "series_id": "BAA10Y",
+      "kind": "first_release",
+      "rows": 0,
+      "first_date": null,
+      "last_date": null
+    },
+    {
+      "path": "first_release/BAA10Y_2014.json",
+      "bytes": 35203,
+      "sha256": "05f59e30af5bb25ca451ebe5b27730f46c0779387ebddbeec1b62d4f46dab0e0",
+      "series_id": "BAA10Y",
+      "kind": "first_release",
+      "rows": 243,
+      "first_date": "2014-01-27",
+      "last_date": "2014-12-31"
+    },
+    {
+      "path": "first_release/BAA10Y_2015.json",
+      "bytes": 37771,
+      "sha256": "c4b6650e11be373ba84245e4eb6a5cfff0a23c02d15f63372b5f5c07d914280e",
+      "series_id": "BAA10Y",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2015-01-01",
+      "last_date": "2015-12-31"
+    },
+    {
+      "path": "first_release/BAA10Y_2016.json",
+      "bytes": 37771,
+      "sha256": "6bcaa4007e686b5bd1eb07614adbdab4ef3e0c344cf335f949282d1fc0dde04e",
+      "series_id": "BAA10Y",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2016-01-01",
+      "last_date": "2016-12-30"
+    },
+    {
+      "path": "first_release/BAA10Y_2017.json",
+      "bytes": 37619,
+      "sha256": "f72d4261c6c2f6a9c2270f677714509c1d06d40f9e9689bc2bef851065576cb5",
+      "series_id": "BAA10Y",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2017-01-02",
+      "last_date": "2017-12-29"
+    },
+    {
+      "path": "first_release/BAA10Y_2018.json",
+      "bytes": 37740,
+      "sha256": "f8fb72c18897d225c3e14123f9967c680986e9f52903f215ecbf3f29b0cf2fe7",
+      "series_id": "BAA10Y",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2018-01-01",
+      "last_date": "2018-12-31"
+    },
+    {
+      "path": "first_release/BAA10Y_2019.json",
+      "bytes": 37753,
+      "sha256": "ac6aa5de1bc5e5f855c05cc322b4a881c8e0ca4c9f8c58652edc19467d8a8d38",
+      "series_id": "BAA10Y",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2019-01-01",
+      "last_date": "2019-12-31"
+    },
+    {
+      "path": "first_release/BAA10Y_2020.json",
+      "bytes": 37895,
+      "sha256": "37f3f2ee2c2def9bf00b4992ab8477f8c0bae87679956ed07e91d35e31c9209d",
+      "series_id": "BAA10Y",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2020-01-01",
+      "last_date": "2020-12-31"
+    },
+    {
+      "path": "first_release/BAA10Y_2021.json",
+      "bytes": 37753,
+      "sha256": "4e1c17eab8683d4c095c5b14307d647c7ee476cdbb61b49c3d7fdd133e47b583",
+      "series_id": "BAA10Y",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2021-01-01",
+      "last_date": "2021-12-31"
+    },
+    {
+      "path": "first_release/BAA10Y_2022.json",
+      "bytes": 37608,
+      "sha256": "8de29f1f889a8a7575ee09ca8411ffc050f3eecdeafeb01313a2fd68275b4f40",
+      "series_id": "BAA10Y",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2022-01-03",
+      "last_date": "2022-12-30"
+    },
+    {
+      "path": "first_release/BAA10Y_2023.json",
+      "bytes": 37603,
+      "sha256": "e7a483bf51d88863311891ad32abd91cd6a8e0652069c3ea3d99ef1fa6a714be",
+      "series_id": "BAA10Y",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2023-01-02",
+      "last_date": "2023-12-29"
+    },
+    {
+      "path": "first_release/BAA10Y_2024.json",
+      "bytes": 37890,
+      "sha256": "6d7b7943fe8b6fdef41fb04487d8a00c55688329298a8b3327ac098966e5a0bb",
+      "series_id": "BAA10Y",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2024-01-01",
+      "last_date": "2024-12-31"
+    },
+    {
+      "path": "first_release/BAA10Y_2025.json",
+      "bytes": 37744,
+      "sha256": "8aab2f6d7de1b2267598a44944ea102301d66d6acd16308e76a7d92c6fa6c81f",
+      "series_id": "BAA10Y",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2025-01-01",
+      "last_date": "2025-12-31"
+    },
+    {
+      "path": "first_release/BAA10Y_2026.json",
+      "bytes": 35748,
+      "sha256": "35ccdc3c5e248c5069287d334471fa0b9ece49fc4ce0b98575b9df74c93ddfa4",
+      "series_id": "BAA10Y",
+      "kind": "first_release",
+      "rows": 247,
+      "first_date": "2026-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "first_release/CPIAUCSL.json",
+      "bytes": 29979,
+      "sha256": "71c20dc6986aa3552d1f5f6fcfe8b9db04ca477b4a7ed81e0968fdef554ad233",
+      "series_id": "CPIAUCSL",
+      "kind": "first_release",
+      "rows": 203,
+      "first_date": "2010-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "path": "first_release/CPILFESL.json",
+      "bytes": 29977,
+      "sha256": "8a63f6c9ff55da64de44bb8b028541f1fa79861d8feb30ecbb9f3c9272b61616",
+      "series_id": "CPILFESL",
+      "kind": "first_release",
+      "rows": 203,
+      "first_date": "2010-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "path": "first_release/DCOILWTICO.json",
+      "bytes": 585805,
+      "sha256": "23ed05b28e95d8d7c31732351fe2e0c7896def838ab54e016831d085468f7b7c",
+      "series_id": "DCOILWTICO",
+      "kind": "first_release",
+      "rows": 4068,
+      "first_date": "2011-04-06",
+      "last_date": "2026-12-08"
+    },
+    {
+      "path": "first_release/DFF_2010.json",
+      "bytes": 52676,
+      "sha256": "23bdc6fcbd262812550655fc22f3accb05fe71b88e0587c1546afecd5b097680",
+      "series_id": "DFF",
+      "kind": "first_release",
+      "rows": 365,
+      "first_date": "2010-01-01",
+      "last_date": "2010-12-31"
+    },
+    {
+      "path": "first_release/DFF_2011.json",
+      "bytes": 52676,
+      "sha256": "c4fe3e1befa8a2c9240093bc1a8ec207dbadfd74517473c4b2ca2930e16bfc78",
+      "series_id": "DFF",
+      "kind": "first_release",
+      "rows": 365,
+      "first_date": "2011-01-01",
+      "last_date": "2011-12-31"
+    },
+    {
+      "path": "first_release/DFF_2012.json",
+      "bytes": 52819,
+      "sha256": "d3ae1214e4b89fec4ee2608043435bd825c7c84cc5ce151ec42688faf6c65029",
+      "series_id": "DFF",
+      "kind": "first_release",
+      "rows": 366,
+      "first_date": "2012-01-01",
+      "last_date": "2012-12-31"
+    },
+    {
+      "path": "first_release/DFF_2013.json",
+      "bytes": 52676,
+      "sha256": "5715e978ced4fe00107e7d4848c6a3c032b8eca826208cba973bc329ccd75858",
+      "series_id": "DFF",
+      "kind": "first_release",
+      "rows": 365,
+      "first_date": "2013-01-01",
+      "last_date": "2013-12-31"
+    },
+    {
+      "path": "first_release/DFF_2014.json",
+      "bytes": 52676,
+      "sha256": "c698886a84d55b043920fd5ff17666378f57ddea899dd7f6024037ce8bf791bf",
+      "series_id": "DFF",
+      "kind": "first_release",
+      "rows": 365,
+      "first_date": "2014-01-01",
+      "last_date": "2014-12-31"
+    },
+    {
+      "path": "first_release/DFF_2015.json",
+      "bytes": 52676,
+      "sha256": "7814692b4612f04ef7d4c9a662c525b0647fa6fda9ab2c28af15ef8b0231040c",
+      "series_id": "DFF",
+      "kind": "first_release",
+      "rows": 365,
+      "first_date": "2015-01-01",
+      "last_date": "2015-12-31"
+    },
+    {
+      "path": "first_release/DFF_2016.json",
+      "bytes": 52819,
+      "sha256": "06b5568cec13dc53f660284a73734f4e7bc1696e2840c8ab281b9e739b3feff6",
+      "series_id": "DFF",
+      "kind": "first_release",
+      "rows": 366,
+      "first_date": "2016-01-01",
+      "last_date": "2016-12-31"
+    },
+    {
+      "path": "first_release/DFF_2017.json",
+      "bytes": 52676,
+      "sha256": "ffb755785a2343682ef535d195bbe6b6aad44934b263be1b1dbf631abf9815c2",
+      "series_id": "DFF",
+      "kind": "first_release",
+      "rows": 365,
+      "first_date": "2017-01-01",
+      "last_date": "2017-12-31"
+    },
+    {
+      "path": "first_release/DFF_2018.json",
+      "bytes": 52676,
+      "sha256": "df44893698b13035488e0d7d8edcbaeccf3a54f8cf4f871e3668a247a1f78e2a",
+      "series_id": "DFF",
+      "kind": "first_release",
+      "rows": 365,
+      "first_date": "2018-01-01",
+      "last_date": "2018-12-31"
+    },
+    {
+      "path": "first_release/DFF_2019.json",
+      "bytes": 52676,
+      "sha256": "b12d80fb1729c73613e99f0808314254fe824b60492cd1b2ee9eac6f9aecd601",
+      "series_id": "DFF",
+      "kind": "first_release",
+      "rows": 365,
+      "first_date": "2019-01-01",
+      "last_date": "2019-12-31"
+    },
+    {
+      "path": "first_release/DFF_2020.json",
+      "bytes": 52819,
+      "sha256": "ebbcdf8b6c345dcf4d5daedca0e6b5300c1788fde9d59fb0471bfc087766f7c4",
+      "series_id": "DFF",
+      "kind": "first_release",
+      "rows": 366,
+      "first_date": "2020-01-01",
+      "last_date": "2020-12-31"
+    },
+    {
+      "path": "first_release/DFF_2021.json",
+      "bytes": 52676,
+      "sha256": "62b1f7c54f00a3d4167816d8ebaaa87413d4edc878c496d1ed8bd151102f8dd7",
+      "series_id": "DFF",
+      "kind": "first_release",
+      "rows": 365,
+      "first_date": "2021-01-01",
+      "last_date": "2021-12-31"
+    },
+    {
+      "path": "first_release/DFF_2022.json",
+      "bytes": 52676,
+      "sha256": "b16887a72902ff9af757096bbe47cd2b6162ef50bf1d852e14982b39cd347d5d",
+      "series_id": "DFF",
+      "kind": "first_release",
+      "rows": 365,
+      "first_date": "2022-01-01",
+      "last_date": "2022-12-31"
+    },
+    {
+      "path": "first_release/DFF_2023.json",
+      "bytes": 52676,
+      "sha256": "4b6d39f168785f4b70efb12b09d24b560b552dfb283c43549fff60d279d6a787",
+      "series_id": "DFF",
+      "kind": "first_release",
+      "rows": 365,
+      "first_date": "2023-01-01",
+      "last_date": "2023-12-31"
+    },
+    {
+      "path": "first_release/DFF_2024.json",
+      "bytes": 52819,
+      "sha256": "b56dd9552efeb00b0f019aaa381b835390e8807fa0e282e2b2ac1203c99656ad",
+      "series_id": "DFF",
+      "kind": "first_release",
+      "rows": 366,
+      "first_date": "2024-01-01",
+      "last_date": "2024-12-31"
+    },
+    {
+      "path": "first_release/DFF_2025.json",
+      "bytes": 52668,
+      "sha256": "0828de7442a0344db52ad593f9156e9266e77df45220fe59456a8e5fba55825d",
+      "series_id": "DFF",
+      "kind": "first_release",
+      "rows": 365,
+      "first_date": "2025-01-01",
+      "last_date": "2025-12-31"
+    },
+    {
+      "path": "first_release/DFF_2026.json",
+      "bytes": 49816,
+      "sha256": "94c0fa044ee5bf5bf18b10130014fc1b92c5442fff4f25f7f14eac39a8fabc33",
+      "series_id": "DFF",
+      "kind": "first_release",
+      "rows": 345,
+      "first_date": "2026-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "first_release/DGS10_2010.json",
+      "bytes": 37774,
+      "sha256": "a59fb958ce58d2071ede33240c5e916d3407fa53e394bf3b18ce8f43b3d3d3bd",
+      "series_id": "DGS10",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2010-01-01",
+      "last_date": "2010-12-31"
+    },
+    {
+      "path": "first_release/DGS10_2011.json",
+      "bytes": 37631,
+      "sha256": "5535fb928d1e4758e5ab5ed11be6731da7861b172b667303551d7c6dfb0f380c",
+      "series_id": "DGS10",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2011-01-03",
+      "last_date": "2011-12-30"
+    },
+    {
+      "path": "first_release/DGS10_2012.json",
+      "bytes": 37771,
+      "sha256": "97081cdf3d73888e94a917f55f2ce709e9f816bf02e1220f8521ffa993bc3b05",
+      "series_id": "DGS10",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2012-01-02",
+      "last_date": "2012-12-31"
+    },
+    {
+      "path": "first_release/DGS10_2013.json",
+      "bytes": 37771,
+      "sha256": "682c6c7d4f8394cad6b158c5d57ee2ee11cb404a0175f0c12af33ea2589a8c40",
+      "series_id": "DGS10",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2013-01-01",
+      "last_date": "2013-12-31"
+    },
+    {
+      "path": "first_release/DGS10_2014.json",
+      "bytes": 37771,
+      "sha256": "60dcf8dede7b32d65956b91bcd33918c6eebfd9137e192d7247aeec6f763b1e1",
+      "series_id": "DGS10",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2014-01-01",
+      "last_date": "2014-12-31"
+    },
+    {
+      "path": "first_release/DGS10_2015.json",
+      "bytes": 37774,
+      "sha256": "7c7bd43fe915c8269e39a9ea1d71d57adc37c8f9007e345afecea8b2c62f7dbd",
+      "series_id": "DGS10",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2015-01-01",
+      "last_date": "2015-12-31"
+    },
+    {
+      "path": "first_release/DGS10_2016.json",
+      "bytes": 37771,
+      "sha256": "5f830a501bf13e526af0b4f1da81c029eb279592e0a65c74650f38e7f4d5617a",
+      "series_id": "DGS10",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2016-01-01",
+      "last_date": "2016-12-30"
+    },
+    {
+      "path": "first_release/DGS10_2017.json",
+      "bytes": 37631,
+      "sha256": "fe0e3d0bbb02955c1b9b17fe444721af8d1717d0f7c0132b57a8512ee8f902dc",
+      "series_id": "DGS10",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2017-01-02",
+      "last_date": "2017-12-29"
+    },
+    {
+      "path": "first_release/DGS10_2018.json",
+      "bytes": 37768,
+      "sha256": "69d786ed2f35d8b0de7bb99943bf31155b428a4bdc4529d68e8d67278cdfdb6e",
+      "series_id": "DGS10",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2018-01-01",
+      "last_date": "2018-12-31"
+    },
+    {
+      "path": "first_release/DGS10_2019.json",
+      "bytes": 37771,
+      "sha256": "9a31d6b9c328045186684b2d79fb56d816d3c60aad35bdc043d93b1634933753",
+      "series_id": "DGS10",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2019-01-01",
+      "last_date": "2019-12-31"
+    },
+    {
+      "path": "first_release/DGS10_2020.json",
+      "bytes": 37911,
+      "sha256": "978e7cecded1ea9aaf138d035efaa5ba0bfbb803d75dba70d3dfeb560051d74e",
+      "series_id": "DGS10",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2020-01-01",
+      "last_date": "2020-12-31"
+    },
+    {
+      "path": "first_release/DGS10_2021.json",
+      "bytes": 37774,
+      "sha256": "94aa1319f33573090dddeeb82876f1d0d726af082992c32f7dd5e90cc350292f",
+      "series_id": "DGS10",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2021-01-01",
+      "last_date": "2021-12-31"
+    },
+    {
+      "path": "first_release/DGS10_2022.json",
+      "bytes": 37628,
+      "sha256": "81820a10d89fb6ce0c5a0a8f85102e0f0efd8616387c15f7855025b54b8c286c",
+      "series_id": "DGS10",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2022-01-03",
+      "last_date": "2022-12-30"
+    },
+    {
+      "path": "first_release/DGS10_2023.json",
+      "bytes": 37631,
+      "sha256": "8f585bf26fed9bfd2487e49326820fe9f097be6bfdd9fc69b4cd01ba860f0211",
+      "series_id": "DGS10",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2023-01-02",
+      "last_date": "2023-12-29"
+    },
+    {
+      "path": "first_release/DGS10_2024.json",
+      "bytes": 37885,
+      "sha256": "2803403a8ae130debf3b4ef9d42485f2e23a99d9626ea42674082e54d181e15e",
+      "series_id": "DGS10",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2024-01-01",
+      "last_date": "2024-12-31"
+    },
+    {
+      "path": "first_release/DGS10_2025.json",
+      "bytes": 37744,
+      "sha256": "cdebc3af9121df454074b0e847375f0c677187920f73b5c939f3598ee3657023",
+      "series_id": "DGS10",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2025-01-01",
+      "last_date": "2025-12-31"
+    },
+    {
+      "path": "first_release/DGS10_2026.json",
+      "bytes": 35744,
+      "sha256": "ac7a233bc336a9ea48374db243c7dd89f52bda77c855cb95f48942d81932f099",
+      "series_id": "DGS10",
+      "kind": "first_release",
+      "rows": 247,
+      "first_date": "2026-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "first_release/DGS2_2010.json",
+      "bytes": 37774,
+      "sha256": "e16acc581425908e875f0fa9ce61dd316c7605f68b16eb59ee5ec361f82cf817",
+      "series_id": "DGS2",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2010-01-01",
+      "last_date": "2010-12-31"
+    },
+    {
+      "path": "first_release/DGS2_2011.json",
+      "bytes": 37631,
+      "sha256": "56921ee2ab0b9f21016d84ef9f947fb2417d5a9cb76e329bc187b3765aa731de",
+      "series_id": "DGS2",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2011-01-03",
+      "last_date": "2011-12-30"
+    },
+    {
+      "path": "first_release/DGS2_2012.json",
+      "bytes": 37771,
+      "sha256": "f4f1017af87e4d71cc8b4be9257effcaceb15110a3ae655383ba8368842eab7b",
+      "series_id": "DGS2",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2012-01-02",
+      "last_date": "2012-12-31"
+    },
+    {
+      "path": "first_release/DGS2_2013.json",
+      "bytes": 37768,
+      "sha256": "b2d85b7d2ba444549b1b8d94aa45ece213285029ef6b9302af63d4b1ce6c3a9b",
+      "series_id": "DGS2",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2013-01-01",
+      "last_date": "2013-12-31"
+    },
+    {
+      "path": "first_release/DGS2_2014.json",
+      "bytes": 37771,
+      "sha256": "307f2f3aee524b75b09d31c4b07fb5f69e7a40530dab22515d3f4ca151cd2372",
+      "series_id": "DGS2",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2014-01-01",
+      "last_date": "2014-12-31"
+    },
+    {
+      "path": "first_release/DGS2_2015.json",
+      "bytes": 37774,
+      "sha256": "14ffa624f3d0dc7b8785c09384c2493513a2e347d2b4d4edeea8965744ac0a17",
+      "series_id": "DGS2",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2015-01-01",
+      "last_date": "2015-12-31"
+    },
+    {
+      "path": "first_release/DGS2_2016.json",
+      "bytes": 37771,
+      "sha256": "5a21b8ec48ec0b528a2109652ae1c1af4774f6cc2bdc5c15b1fff94e1e657e70",
+      "series_id": "DGS2",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2016-01-01",
+      "last_date": "2016-12-30"
+    },
+    {
+      "path": "first_release/DGS2_2017.json",
+      "bytes": 37631,
+      "sha256": "821d3533fa81b533fdb5188c218fe3e596e04d4704a2f97efa2d51b53532cbda",
+      "series_id": "DGS2",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2017-01-02",
+      "last_date": "2017-12-29"
+    },
+    {
+      "path": "first_release/DGS2_2018.json",
+      "bytes": 37768,
+      "sha256": "7a4df8caeb84d2930c138def48fe53d673dbdbe4b7342c48ee330c8e0a64ef88",
+      "series_id": "DGS2",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2018-01-01",
+      "last_date": "2018-12-31"
+    },
+    {
+      "path": "first_release/DGS2_2019.json",
+      "bytes": 37771,
+      "sha256": "5b74abfac6e075ddbb0f15c5afa1c102879b94d75ff764f3e7b3a1a0514ae0c2",
+      "series_id": "DGS2",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2019-01-01",
+      "last_date": "2019-12-31"
+    },
+    {
+      "path": "first_release/DGS2_2020.json",
+      "bytes": 37911,
+      "sha256": "4c54e7a205972222c8bc3ec7d1b91a057635a7024daf87d50b447754c90d708f",
+      "series_id": "DGS2",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2020-01-01",
+      "last_date": "2020-12-31"
+    },
+    {
+      "path": "first_release/DGS2_2021.json",
+      "bytes": 37774,
+      "sha256": "43efb104b4fdbd87cd97cdba940655fff8a3d3aea643aba5ceb19e3dc97e5f82",
+      "series_id": "DGS2",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2021-01-01",
+      "last_date": "2021-12-31"
+    },
+    {
+      "path": "first_release/DGS2_2022.json",
+      "bytes": 37628,
+      "sha256": "b225bdacc820efb1071db173a0b37fc53266104b67849c96422f863ecedbe912",
+      "series_id": "DGS2",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2022-01-03",
+      "last_date": "2022-12-30"
+    },
+    {
+      "path": "first_release/DGS2_2023.json",
+      "bytes": 37631,
+      "sha256": "4b4463f8aca7a68e9531c585c36b96d196d904ed19fd7dd000798e82bc07794e",
+      "series_id": "DGS2",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2023-01-02",
+      "last_date": "2023-12-29"
+    },
+    {
+      "path": "first_release/DGS2_2024.json",
+      "bytes": 37892,
+      "sha256": "ae8bb10377e90d97f1b349f1f0f0ba70397ab5774edc7dd787050323c7ac1095",
+      "series_id": "DGS2",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2024-01-01",
+      "last_date": "2024-12-31"
+    },
+    {
+      "path": "first_release/DGS2_2025.json",
+      "bytes": 37745,
+      "sha256": "aafd01dd4197fd410c16429a7ea64512ccaa18cefe6dfd9e062b524f0627e4d8",
+      "series_id": "DGS2",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2025-01-01",
+      "last_date": "2025-12-31"
+    },
+    {
+      "path": "first_release/DGS2_2026.json",
+      "bytes": 35753,
+      "sha256": "cd2685ff5de0ddfdac5ed611128c08ac01cb928a6eb1d9678e98fa231299d0ed",
+      "series_id": "DGS2",
+      "kind": "first_release",
+      "rows": 247,
+      "first_date": "2026-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "first_release/DGS30_2010.json",
+      "bytes": 37774,
+      "sha256": "43bc711bdfa1ed43862015f489513a90c68c28966136c0e4107c0a092d1527ff",
+      "series_id": "DGS30",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2010-01-01",
+      "last_date": "2010-12-31"
+    },
+    {
+      "path": "first_release/DGS30_2011.json",
+      "bytes": 37631,
+      "sha256": "b8758970ca2927e26f00e8e3b5b82b0f1fc3229bee1cef5513304b555012f31f",
+      "series_id": "DGS30",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2011-01-03",
+      "last_date": "2011-12-30"
+    },
+    {
+      "path": "first_release/DGS30_2012.json",
+      "bytes": 37771,
+      "sha256": "e00f99e6deb8b16659c02e5a6b1b9745d2036cffa8ee082a31fb9f6194ae270c",
+      "series_id": "DGS30",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2012-01-02",
+      "last_date": "2012-12-31"
+    },
+    {
+      "path": "first_release/DGS30_2013.json",
+      "bytes": 37768,
+      "sha256": "ac8e91841ec75dd1b1b37796f0e856576ae26155f7b153632f568afcafd8ed12",
+      "series_id": "DGS30",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2013-01-01",
+      "last_date": "2013-12-31"
+    },
+    {
+      "path": "first_release/DGS30_2014.json",
+      "bytes": 37771,
+      "sha256": "d15d880e290efcb6c7e2dc2a59e9ae6a9d1e77b6cbf74fd5ccd7f52fa84a3f79",
+      "series_id": "DGS30",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2014-01-01",
+      "last_date": "2014-12-31"
+    },
+    {
+      "path": "first_release/DGS30_2015.json",
+      "bytes": 37774,
+      "sha256": "517cff6ea26fb14f65033c483201a19df44fc322d28b5ba0dae9eed17dcdfd39",
+      "series_id": "DGS30",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2015-01-01",
+      "last_date": "2015-12-31"
+    },
+    {
+      "path": "first_release/DGS30_2016.json",
+      "bytes": 37771,
+      "sha256": "b000fbd9d16c14f5c8ef675108678c5c830cb8208ee3d4238b844ea158dc36a0",
+      "series_id": "DGS30",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2016-01-01",
+      "last_date": "2016-12-30"
+    },
+    {
+      "path": "first_release/DGS30_2017.json",
+      "bytes": 37345,
+      "sha256": "a9c11b9b8986d34e900c1b621938a387977269b1c48e73517cc6e42ac62795be",
+      "series_id": "DGS30",
+      "kind": "first_release",
+      "rows": 258,
+      "first_date": "2017-01-02",
+      "last_date": "2017-12-29"
+    },
+    {
+      "path": "first_release/DGS30_2018.json",
+      "bytes": 37768,
+      "sha256": "a746847356498d8c1dca77ad3b41208896b188aa53d7e47a206b9ee689824315",
+      "series_id": "DGS30",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2018-01-01",
+      "last_date": "2018-12-31"
+    },
+    {
+      "path": "first_release/DGS30_2019.json",
+      "bytes": 37771,
+      "sha256": "be75ba40ca6bdecd90cb8782de2c0a3a39f1061486a4533a9c0f7d1ca82fe756",
+      "series_id": "DGS30",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2019-01-01",
+      "last_date": "2019-12-31"
+    },
+    {
+      "path": "first_release/DGS30_2020.json",
+      "bytes": 37911,
+      "sha256": "4602d342b11cff3ced1e5efe4a7b46bd0ed6d850dfc6a91ec7a843cf6b36f2f3",
+      "series_id": "DGS30",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2020-01-01",
+      "last_date": "2020-12-31"
+    },
+    {
+      "path": "first_release/DGS30_2021.json",
+      "bytes": 37774,
+      "sha256": "1af79f265ca0fe1d4a9d512b2f731db871b7a435b5bfe6522ab62d9336a75248",
+      "series_id": "DGS30",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2021-01-01",
+      "last_date": "2021-12-31"
+    },
+    {
+      "path": "first_release/DGS30_2022.json",
+      "bytes": 37628,
+      "sha256": "7d8d162d7eb8f7c2eb1d1c7ee8c878b87f32f3c5318efa2b1fcb1fea33f1b7a5",
+      "series_id": "DGS30",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2022-01-03",
+      "last_date": "2022-12-30"
+    },
+    {
+      "path": "first_release/DGS30_2023.json",
+      "bytes": 37631,
+      "sha256": "ab8848bec4dcd872640b76213c7064570746aa75f87cceacc6e236570601c7d5",
+      "series_id": "DGS30",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2023-01-02",
+      "last_date": "2023-12-29"
+    },
+    {
+      "path": "first_release/DGS30_2024.json",
+      "bytes": 37888,
+      "sha256": "3c8d6b6b5d48b081a1deea306417a7a12ebc95bbec8ba5b0ee64b4b1c1af6ebc",
+      "series_id": "DGS30",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2024-01-01",
+      "last_date": "2024-12-31"
+    },
+    {
+      "path": "first_release/DGS30_2025.json",
+      "bytes": 37751,
+      "sha256": "0a74d371fb8c0e1296aa86ae8c13349f15f6a20488d5da7d133e2c957dfe9e77",
+      "series_id": "DGS30",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2025-01-01",
+      "last_date": "2025-12-31"
+    },
+    {
+      "path": "first_release/DGS30_2026.json",
+      "bytes": 35747,
+      "sha256": "a9cc6dc908cf71457317b9020753d925f048b912fef0919746e016d7f65a28a1",
+      "series_id": "DGS30",
+      "kind": "first_release",
+      "rows": 247,
+      "first_date": "2026-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "first_release/DGS3MO_2010.json",
+      "bytes": 37774,
+      "sha256": "bdc51b269c3704457c7494c3352310a9daab5988f2ad98f4adc2d66ea5a7c8bb",
+      "series_id": "DGS3MO",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2010-01-01",
+      "last_date": "2010-12-31"
+    },
+    {
+      "path": "first_release/DGS3MO_2011.json",
+      "bytes": 37631,
+      "sha256": "0255cdc76ec5ffa6a2fbf30368f7c5c07369631be9959d8c78e258cf7db4495a",
+      "series_id": "DGS3MO",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2011-01-03",
+      "last_date": "2011-12-30"
+    },
+    {
+      "path": "first_release/DGS3MO_2012.json",
+      "bytes": 37771,
+      "sha256": "f6ce8df60abb8bc8cd8fef37de15b75d6b7161e16b2a31bd506bc8daa203c917",
+      "series_id": "DGS3MO",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2012-01-02",
+      "last_date": "2012-12-31"
+    },
+    {
+      "path": "first_release/DGS3MO_2013.json",
+      "bytes": 37768,
+      "sha256": "1cc826773c1d1dcc51b01bc8dec11f82b7244f51da206ea0720ee7c8bc06685d",
+      "series_id": "DGS3MO",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2013-01-01",
+      "last_date": "2013-12-31"
+    },
+    {
+      "path": "first_release/DGS3MO_2014.json",
+      "bytes": 37771,
+      "sha256": "ec77450d9a5cf36aa96635864ef73dd28ab7e947d68c4aa35e659c540636da7d",
+      "series_id": "DGS3MO",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2014-01-01",
+      "last_date": "2014-12-31"
+    },
+    {
+      "path": "first_release/DGS3MO_2015.json",
+      "bytes": 37774,
+      "sha256": "506648b8af556d0f7ab584fc3f5ad499cc3a5945e18d136e28debc0252265f68",
+      "series_id": "DGS3MO",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2015-01-01",
+      "last_date": "2015-12-31"
+    },
+    {
+      "path": "first_release/DGS3MO_2016.json",
+      "bytes": 37771,
+      "sha256": "7265761519ab3fd09fb808cd0669f5b8ba8283a6cc905d3b3eb706677c4eb48e",
+      "series_id": "DGS3MO",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2016-01-01",
+      "last_date": "2016-12-30"
+    },
+    {
+      "path": "first_release/DGS3MO_2017.json",
+      "bytes": 37345,
+      "sha256": "122969a219127e0199b8555650a7936954d6e397764276a6106cd408ac54ce8a",
+      "series_id": "DGS3MO",
+      "kind": "first_release",
+      "rows": 258,
+      "first_date": "2017-01-02",
+      "last_date": "2017-12-29"
+    },
+    {
+      "path": "first_release/DGS3MO_2018.json",
+      "bytes": 37768,
+      "sha256": "0595ffe89141edefb163f343dbbaed155643047891950285d38fd8bd492492d1",
+      "series_id": "DGS3MO",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2018-01-01",
+      "last_date": "2018-12-31"
+    },
+    {
+      "path": "first_release/DGS3MO_2019.json",
+      "bytes": 37771,
+      "sha256": "0e8f1f470617a50cb6adf7f5dbd974e352ada1350967fb59cf5f449a8e4a82f5",
+      "series_id": "DGS3MO",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2019-01-01",
+      "last_date": "2019-12-31"
+    },
+    {
+      "path": "first_release/DGS3MO_2020.json",
+      "bytes": 37911,
+      "sha256": "b0bf9b3d9e8d855eca43e2e2854f78a7b8aff30e4c448f635cd858fae94790c2",
+      "series_id": "DGS3MO",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2020-01-01",
+      "last_date": "2020-12-31"
+    },
+    {
+      "path": "first_release/DGS3MO_2021.json",
+      "bytes": 37774,
+      "sha256": "1f9cebb0af2ea732bd6d603bd474eafdad5a2ec6728a154bcb2d1af2472e16db",
+      "series_id": "DGS3MO",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2021-01-01",
+      "last_date": "2021-12-31"
+    },
+    {
+      "path": "first_release/DGS3MO_2022.json",
+      "bytes": 37628,
+      "sha256": "6ea1f3d3fc89beefa12f27fdd7e43186c48d4b3a54aa2cbff627a5fde3da2d09",
+      "series_id": "DGS3MO",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2022-01-03",
+      "last_date": "2022-12-30"
+    },
+    {
+      "path": "first_release/DGS3MO_2023.json",
+      "bytes": 37631,
+      "sha256": "69fedbb7b3ef0a4952708a6deee2cd69d2fa37bf332b62a892da6b1d29aa77a2",
+      "series_id": "DGS3MO",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2023-01-02",
+      "last_date": "2023-12-29"
+    },
+    {
+      "path": "first_release/DGS3MO_2024.json",
+      "bytes": 37896,
+      "sha256": "e7c2fa9f47488aa6ec0d9c385f6ec8303d15830bf09007bb400d100965e1285d",
+      "series_id": "DGS3MO",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2024-01-01",
+      "last_date": "2024-12-31"
+    },
+    {
+      "path": "first_release/DGS3MO_2025.json",
+      "bytes": 37750,
+      "sha256": "7b7319dd4d337d179216344d2e30cbf0494f733a842adffdeb896527e9721adb",
+      "series_id": "DGS3MO",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2025-01-01",
+      "last_date": "2025-12-31"
+    },
+    {
+      "path": "first_release/DGS3MO_2026.json",
+      "bytes": 35748,
+      "sha256": "2432c2b81a5e1109dbb9375ba042dc4df6c8cb4e3a2263e9fa2f29583976a9ad",
+      "series_id": "DGS3MO",
+      "kind": "first_release",
+      "rows": 247,
+      "first_date": "2026-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "first_release/DTB3_2010.json",
+      "bytes": 37774,
+      "sha256": "bdc51b269c3704457c7494c3352310a9daab5988f2ad98f4adc2d66ea5a7c8bb",
+      "series_id": "DTB3",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2010-01-01",
+      "last_date": "2010-12-31"
+    },
+    {
+      "path": "first_release/DTB3_2011.json",
+      "bytes": 37631,
+      "sha256": "e6c4b9d9c86f083207d881c26a95feea8c3ef2b2da43ed3575b2b4769e25c41c",
+      "series_id": "DTB3",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2011-01-03",
+      "last_date": "2011-12-30"
+    },
+    {
+      "path": "first_release/DTB3_2012.json",
+      "bytes": 37771,
+      "sha256": "f6ce8df60abb8bc8cd8fef37de15b75d6b7161e16b2a31bd506bc8daa203c917",
+      "series_id": "DTB3",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2012-01-02",
+      "last_date": "2012-12-31"
+    },
+    {
+      "path": "first_release/DTB3_2013.json",
+      "bytes": 37771,
+      "sha256": "5d69aac36dd631a3b586ff1543cc52e876c43869b017003fd431e6336f4b6fdf",
+      "series_id": "DTB3",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2013-01-01",
+      "last_date": "2013-12-31"
+    },
+    {
+      "path": "first_release/DTB3_2014.json",
+      "bytes": 37771,
+      "sha256": "68f601c04ef902e7afc221e240bfa5740617016c1c8c60d53a4ecb4a8f5a8f87",
+      "series_id": "DTB3",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2014-01-01",
+      "last_date": "2014-12-31"
+    },
+    {
+      "path": "first_release/DTB3_2015.json",
+      "bytes": 37780,
+      "sha256": "11701c80269875821e69cdad472f19b60c7609e9b7ec2919bc1bbf74628bf813",
+      "series_id": "DTB3",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2015-01-01",
+      "last_date": "2015-12-31"
+    },
+    {
+      "path": "first_release/DTB3_2016.json",
+      "bytes": 37771,
+      "sha256": "02e621747d457b491a8815cf6a10393ba660825b4836299dfbce49be66fc88d2",
+      "series_id": "DTB3",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2016-01-01",
+      "last_date": "2016-12-30"
+    },
+    {
+      "path": "first_release/DTB3_2017.json",
+      "bytes": 37345,
+      "sha256": "b0660992f1dbc322a4d73ff35b669ef69e84d2fb9d1fe270a638d104d7fe5a91",
+      "series_id": "DTB3",
+      "kind": "first_release",
+      "rows": 258,
+      "first_date": "2017-01-02",
+      "last_date": "2017-12-29"
+    },
+    {
+      "path": "first_release/DTB3_2018.json",
+      "bytes": 37768,
+      "sha256": "09819ce46298708f2b2dbc1dce4f834e05056e84788a76de861b48919169036d",
+      "series_id": "DTB3",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2018-01-01",
+      "last_date": "2018-12-31"
+    },
+    {
+      "path": "first_release/DTB3_2019.json",
+      "bytes": 37771,
+      "sha256": "40d71e06a1ea6fb25b1841f76836d2ff2fe22d68640fd0454ab6cf8594cac94e",
+      "series_id": "DTB3",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2019-01-01",
+      "last_date": "2019-12-31"
+    },
+    {
+      "path": "first_release/DTB3_2020.json",
+      "bytes": 37913,
+      "sha256": "68e3135599bd5fe0dc7e04f23453f6f6a7fc6ccae8cd37cce97786dd218ac87f",
+      "series_id": "DTB3",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2020-01-01",
+      "last_date": "2020-12-31"
+    },
+    {
+      "path": "first_release/DTB3_2021.json",
+      "bytes": 37774,
+      "sha256": "5fe888a99b225dad62d28861f3e951f38bf9dee236391f0575c741c3008ac69c",
+      "series_id": "DTB3",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2021-01-01",
+      "last_date": "2021-12-31"
+    },
+    {
+      "path": "first_release/DTB3_2022.json",
+      "bytes": 37628,
+      "sha256": "b9d5ad94e33a130f7c6a3cd2ee115de293c8a99b27f6d7e6fd1689d85a65c851",
+      "series_id": "DTB3",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2022-01-03",
+      "last_date": "2022-12-30"
+    },
+    {
+      "path": "first_release/DTB3_2023.json",
+      "bytes": 37631,
+      "sha256": "6979eba459a35fe14b7bbc83e497bd4eed6ec3b41ff2a5202c4cad74a75bd027",
+      "series_id": "DTB3",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2023-01-02",
+      "last_date": "2023-12-29"
+    },
+    {
+      "path": "first_release/DTB3_2024.json",
+      "bytes": 37898,
+      "sha256": "b6b6d664b30b45ac73e78d20a4e22af366c9bf7a5be64aab583442dfa55a71be",
+      "series_id": "DTB3",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2024-01-01",
+      "last_date": "2024-12-31"
+    },
+    {
+      "path": "first_release/DTB3_2025.json",
+      "bytes": 37726,
+      "sha256": "7ae00f571a18efb4d4cd4473c4a177994476c6b76c5d156417fd454d320b637e",
+      "series_id": "DTB3",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2025-01-01",
+      "last_date": "2025-12-31"
+    },
+    {
+      "path": "first_release/DTB3_2026.json",
+      "bytes": 35719,
+      "sha256": "d7dad555d9bcaa9814839d12df73cedcbf5527b7eb8f601ed254b539dfffddfb",
+      "series_id": "DTB3",
+      "kind": "first_release",
+      "rows": 247,
+      "first_date": "2026-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "first_release/DTWEXBGS.json",
+      "bytes": 300888,
+      "sha256": "0600c264aa4fbc208e334bf075fb11c1484bba3b6a18c83f0985281df29fa673",
+      "series_id": "DTWEXBGS",
+      "kind": "first_release",
+      "rows": 2050,
+      "first_date": "2019-02-04",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "first_release/GDPC1.json",
+      "bytes": 10198,
+      "sha256": "86ec783b14e9e0f0ca52cf4474dd1de1919a13fdc2e92afc4e91d5aa56ece7dc",
+      "series_id": "GDPC1",
+      "kind": "first_release",
+      "rows": 67,
+      "first_date": "2010-01-01",
+      "last_date": "2026-07-01"
+    },
+    {
+      "path": "first_release/ICSA.json",
+      "bytes": 128551,
+      "sha256": "486b1e518857493ed817871780da2511c0afd3a6c0e4fb07d215a97a91ea319c",
+      "series_id": "ICSA",
+      "kind": "first_release",
+      "rows": 884,
+      "first_date": "2010-01-02",
+      "last_date": "2026-12-05"
+    },
+    {
+      "path": "first_release/INDPRO.json",
+      "bytes": 29993,
+      "sha256": "3a4b04f507870a5426209cdd7973df7ab61d39e03644ea32c4eba8dc3e344009",
+      "series_id": "INDPRO",
+      "kind": "first_release",
+      "rows": 202,
+      "first_date": "2010-01-01",
+      "last_date": "2026-10-01"
+    },
+    {
+      "path": "first_release/NFCI.json",
+      "bytes": 118102,
+      "sha256": "8d413aaec9f2933cb86349ca9f77156d32ca157d284e5650f70896964ee68005",
+      "series_id": "NFCI",
+      "kind": "first_release",
+      "rows": 811,
+      "first_date": "2011-05-27",
+      "last_date": "2026-12-04"
+    },
+    {
+      "path": "first_release/PAYEMS.json",
+      "bytes": 29782,
+      "sha256": "4d2b01349ebfe0f2d8abc0f858e74550d3ef9857e22fae15d5a21634b2c768dc",
+      "series_id": "PAYEMS",
+      "kind": "first_release",
+      "rows": 203,
+      "first_date": "2010-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "path": "first_release/T10Y2Y_2010.json",
+      "bytes": 194,
+      "sha256": "0a0f96b2c60cbc8b780463642ec1c5b3b70ec847cf83cf067ee523cf2fc3c3c1",
+      "series_id": "T10Y2Y",
+      "kind": "first_release",
+      "rows": 0,
+      "first_date": null,
+      "last_date": null
+    },
+    {
+      "path": "first_release/T10Y2Y_2011.json",
+      "bytes": 194,
+      "sha256": "f6f50ab8e680d54ac7d6d6fd6e5b63efb1d8fdaea84bf72a1483b1d18cdbc9e9",
+      "series_id": "T10Y2Y",
+      "kind": "first_release",
+      "rows": 0,
+      "first_date": null,
+      "last_date": null
+    },
+    {
+      "path": "first_release/T10Y2Y_2012.json",
+      "bytes": 194,
+      "sha256": "8cad240ee92341a553647084d4651739deb130dbe6abfc54f7ef25e05425de43",
+      "series_id": "T10Y2Y",
+      "kind": "first_release",
+      "rows": 0,
+      "first_date": null,
+      "last_date": null
+    },
+    {
+      "path": "first_release/T10Y2Y_2013.json",
+      "bytes": 476,
+      "sha256": "4fc50c03166bd8055b75de15934c8348c727ae27473a73572b03bd291845e89e",
+      "series_id": "T10Y2Y",
+      "kind": "first_release",
+      "rows": 0,
+      "first_date": null,
+      "last_date": null
+    },
+    {
+      "path": "first_release/T10Y2Y_2014.json",
+      "bytes": 35203,
+      "sha256": "8b0befbcdd4385d117f9177746a3bf8ea2309d45e2d8d220a4dc4f3bfac9cae6",
+      "series_id": "T10Y2Y",
+      "kind": "first_release",
+      "rows": 243,
+      "first_date": "2014-01-27",
+      "last_date": "2014-12-31"
+    },
+    {
+      "path": "first_release/T10Y2Y_2015.json",
+      "bytes": 37774,
+      "sha256": "44b2309f871cd8fb0814efd93431148d6aae4ca31925664473174f09802b5605",
+      "series_id": "T10Y2Y",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2015-01-01",
+      "last_date": "2015-12-31"
+    },
+    {
+      "path": "first_release/T10Y2Y_2016.json",
+      "bytes": 37771,
+      "sha256": "37618c7e6f61431d9212e8047a9250e23c8f254053907525dccd568369966c57",
+      "series_id": "T10Y2Y",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2016-01-01",
+      "last_date": "2016-12-30"
+    },
+    {
+      "path": "first_release/T10Y2Y_2017.json",
+      "bytes": 37620,
+      "sha256": "3724d0af3464995ab629b71f44d000a467955628060940efda979549e254de1d",
+      "series_id": "T10Y2Y",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2017-01-02",
+      "last_date": "2017-12-29"
+    },
+    {
+      "path": "first_release/T10Y2Y_2018.json",
+      "bytes": 37750,
+      "sha256": "5ec1de00479641dd6f1b9f63d2cbaee4b66788b30c8fb2babc4e0fdc376b7465",
+      "series_id": "T10Y2Y",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2018-01-01",
+      "last_date": "2018-12-31"
+    },
+    {
+      "path": "first_release/T10Y2Y_2019.json",
+      "bytes": 37755,
+      "sha256": "1ea4670461d271cd81a8a5cb20fd8f8c17d8d5db43baac8ac10bd5459e2c5e69",
+      "series_id": "T10Y2Y",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2019-01-01",
+      "last_date": "2019-12-31"
+    },
+    {
+      "path": "first_release/T10Y2Y_2020.json",
+      "bytes": 37896,
+      "sha256": "0f371758da79b6cbdcf49e0e55a914c8be0a599129320ba74e6c81ea718df744",
+      "series_id": "T10Y2Y",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2020-01-01",
+      "last_date": "2020-12-31"
+    },
+    {
+      "path": "first_release/T10Y2Y_2021.json",
+      "bytes": 37750,
+      "sha256": "81b2d13d18ff61f06e80c23cdee33f62cee5265fc80c5c7fdcc23010f21ae71a",
+      "series_id": "T10Y2Y",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2021-01-01",
+      "last_date": "2021-12-31"
+    },
+    {
+      "path": "first_release/T10Y2Y_2022.json",
+      "bytes": 37731,
+      "sha256": "5344dc062bdd171bdeb30b150ef85de46b1100fa084ecc636028d14245fceb6d",
+      "series_id": "T10Y2Y",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2022-01-03",
+      "last_date": "2022-12-30"
+    },
+    {
+      "path": "first_release/T10Y2Y_2023.json",
+      "bytes": 37862,
+      "sha256": "509c4d4282aa4d705bd3a7e3f7b5af2709a8da7baecb16b7d366aac734ba8bd5",
+      "series_id": "T10Y2Y",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2023-01-02",
+      "last_date": "2023-12-29"
+    },
+    {
+      "path": "first_release/T10Y2Y_2024.json",
+      "bytes": 38058,
+      "sha256": "df17c03cb9c953ee056ea58f68bb573c056b780e1338fad859b73a5672eef4c4",
+      "series_id": "T10Y2Y",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2024-01-01",
+      "last_date": "2024-12-31"
+    },
+    {
+      "path": "first_release/T10Y2Y_2025.json",
+      "bytes": 37751,
+      "sha256": "44909ea585037cbce01604f18ea139e4f0c9335ca8132872c72cd0a61348a053",
+      "series_id": "T10Y2Y",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2025-01-01",
+      "last_date": "2025-12-31"
+    },
+    {
+      "path": "first_release/T10Y2Y_2026.json",
+      "bytes": 35886,
+      "sha256": "b74910b9de2812c3d44e6954836e2045dfd5ae6a230fd9d7e890e4c8cdd70d02",
+      "series_id": "T10Y2Y",
+      "kind": "first_release",
+      "rows": 248,
+      "first_date": "2026-01-01",
+      "last_date": "2026-12-14"
+    },
+    {
+      "path": "first_release/T10Y3M_2010.json",
+      "bytes": 194,
+      "sha256": "0a0f96b2c60cbc8b780463642ec1c5b3b70ec847cf83cf067ee523cf2fc3c3c1",
+      "series_id": "T10Y3M",
+      "kind": "first_release",
+      "rows": 0,
+      "first_date": null,
+      "last_date": null
+    },
+    {
+      "path": "first_release/T10Y3M_2011.json",
+      "bytes": 194,
+      "sha256": "f6f50ab8e680d54ac7d6d6fd6e5b63efb1d8fdaea84bf72a1483b1d18cdbc9e9",
+      "series_id": "T10Y3M",
+      "kind": "first_release",
+      "rows": 0,
+      "first_date": null,
+      "last_date": null
+    },
+    {
+      "path": "first_release/T10Y3M_2012.json",
+      "bytes": 194,
+      "sha256": "8cad240ee92341a553647084d4651739deb130dbe6abfc54f7ef25e05425de43",
+      "series_id": "T10Y3M",
+      "kind": "first_release",
+      "rows": 0,
+      "first_date": null,
+      "last_date": null
+    },
+    {
+      "path": "first_release/T10Y3M_2013.json",
+      "bytes": 476,
+      "sha256": "4fc50c03166bd8055b75de15934c8348c727ae27473a73572b03bd291845e89e",
+      "series_id": "T10Y3M",
+      "kind": "first_release",
+      "rows": 0,
+      "first_date": null,
+      "last_date": null
+    },
+    {
+      "path": "first_release/T10Y3M_2014.json",
+      "bytes": 35203,
+      "sha256": "f7c6743812fc82172e02d45fb6d9d535dbd5ae69079648dfc90089fc3c226ae0",
+      "series_id": "T10Y3M",
+      "kind": "first_release",
+      "rows": 243,
+      "first_date": "2014-01-27",
+      "last_date": "2014-12-31"
+    },
+    {
+      "path": "first_release/T10Y3M_2015.json",
+      "bytes": 37774,
+      "sha256": "3718de3133d5f56c2996aa671a88f37353dc4364c48fc0321c9c5baeec25eab2",
+      "series_id": "T10Y3M",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2015-01-01",
+      "last_date": "2015-12-31"
+    },
+    {
+      "path": "first_release/T10Y3M_2016.json",
+      "bytes": 37771,
+      "sha256": "c2b7ff9ac117538ab70cb74a3f93327b4ef645ad8922fdab2962cd80aaaf2711",
+      "series_id": "T10Y3M",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2016-01-01",
+      "last_date": "2016-12-30"
+    },
+    {
+      "path": "first_release/T10Y3M_2017.json",
+      "bytes": 37619,
+      "sha256": "3ef9914e169bc765bdc28db18552418d06355804b02401f35f198f882fdf353d",
+      "series_id": "T10Y3M",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2017-01-02",
+      "last_date": "2017-12-29"
+    },
+    {
+      "path": "first_release/T10Y3M_2018.json",
+      "bytes": 37742,
+      "sha256": "bded979ec4a0dfa88d925a9ed5756f66512f312705a7d2f5395c1b2643c09399",
+      "series_id": "T10Y3M",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2018-01-01",
+      "last_date": "2018-12-31"
+    },
+    {
+      "path": "first_release/T10Y3M_2019.json",
+      "bytes": 37850,
+      "sha256": "dd36520ca7c615373d2938bc26b648bc77920e3277eb09bb68e55f1208bf0e18",
+      "series_id": "T10Y3M",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2019-01-01",
+      "last_date": "2019-12-31"
+    },
+    {
+      "path": "first_release/T10Y3M_2020.json",
+      "bytes": 37906,
+      "sha256": "ae565cc9f08aa4a05e33b009d2c672d55cd5ac93e8b0869fd6edf07a73b71766",
+      "series_id": "T10Y3M",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2020-01-01",
+      "last_date": "2020-12-31"
+    },
+    {
+      "path": "first_release/T10Y3M_2021.json",
+      "bytes": 37737,
+      "sha256": "472980b162c0a15ba2689d47c5095831b3f4feebceaeb3bd5a42e72a11a72942",
+      "series_id": "T10Y3M",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2021-01-01",
+      "last_date": "2021-12-31"
+    },
+    {
+      "path": "first_release/T10Y3M_2022.json",
+      "bytes": 37647,
+      "sha256": "274ddf2daaba77b01b703aa07e27336c12c103b9056a16a31b343b8cdcacd9fc",
+      "series_id": "T10Y3M",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2022-01-03",
+      "last_date": "2022-12-30"
+    },
+    {
+      "path": "first_release/T10Y3M_2023.json",
+      "bytes": 37865,
+      "sha256": "c1e19bd3532546d5464daadd879518a2117f9a019a4e3a27c4df47d7a7ca7011",
+      "series_id": "T10Y3M",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2023-01-02",
+      "last_date": "2023-12-29"
+    },
+    {
+      "path": "first_release/T10Y3M_2024.json",
+      "bytes": 38126,
+      "sha256": "288f2dc82cd6918355a8efa37205b7df604b5938576f0b711c699c5f8ed8846e",
+      "series_id": "T10Y3M",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2024-01-01",
+      "last_date": "2024-12-31"
+    },
+    {
+      "path": "first_release/T10Y3M_2025.json",
+      "bytes": 37834,
+      "sha256": "e0f3169cfbd3f9a60358dca593bd705a06ade157f2ed4aea237d322c3d172851",
+      "series_id": "T10Y3M",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2025-01-01",
+      "last_date": "2025-12-31"
+    },
+    {
+      "path": "first_release/T10Y3M_2026.json",
+      "bytes": 35896,
+      "sha256": "90d0f6261e5eba62f39a41cc4f5a82269303698ae537763ba01cb9edc01370b7",
+      "series_id": "T10Y3M",
+      "kind": "first_release",
+      "rows": 248,
+      "first_date": "2026-01-01",
+      "last_date": "2026-12-14"
+    },
+    {
+      "path": "first_release/T10YIE_2010.json",
+      "bytes": 194,
+      "sha256": "0a0f96b2c60cbc8b780463642ec1c5b3b70ec847cf83cf067ee523cf2fc3c3c1",
+      "series_id": "T10YIE",
+      "kind": "first_release",
+      "rows": 0,
+      "first_date": null,
+      "last_date": null
+    },
+    {
+      "path": "first_release/T10YIE_2011.json",
+      "bytes": 194,
+      "sha256": "f6f50ab8e680d54ac7d6d6fd6e5b63efb1d8fdaea84bf72a1483b1d18cdbc9e9",
+      "series_id": "T10YIE",
+      "kind": "first_release",
+      "rows": 0,
+      "first_date": null,
+      "last_date": null
+    },
+    {
+      "path": "first_release/T10YIE_2012.json",
+      "bytes": 194,
+      "sha256": "8cad240ee92341a553647084d4651739deb130dbe6abfc54f7ef25e05425de43",
+      "series_id": "T10YIE",
+      "kind": "first_release",
+      "rows": 0,
+      "first_date": null,
+      "last_date": null
+    },
+    {
+      "path": "first_release/T10YIE_2013.json",
+      "bytes": 476,
+      "sha256": "4fc50c03166bd8055b75de15934c8348c727ae27473a73572b03bd291845e89e",
+      "series_id": "T10YIE",
+      "kind": "first_release",
+      "rows": 0,
+      "first_date": null,
+      "last_date": null
+    },
+    {
+      "path": "first_release/T10YIE_2014.json",
+      "bytes": 35203,
+      "sha256": "ec556de87dbfe3ed01b5c42f2ddfa8e413fdc1353da5adcd9db2c5fb84c7dd22",
+      "series_id": "T10YIE",
+      "kind": "first_release",
+      "rows": 243,
+      "first_date": "2014-01-27",
+      "last_date": "2014-12-31"
+    },
+    {
+      "path": "first_release/T10YIE_2015.json",
+      "bytes": 37774,
+      "sha256": "5355089365e9eaabf9a591b957170598c4adf10b4436bc5c456f053915ba7821",
+      "series_id": "T10YIE",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2015-01-01",
+      "last_date": "2015-12-31"
+    },
+    {
+      "path": "first_release/T10YIE_2016.json",
+      "bytes": 37771,
+      "sha256": "ff6b9f2c96bbeecc43324b74db550604429cb008ac386dc934597a30c843e0ed",
+      "series_id": "T10YIE",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2016-01-01",
+      "last_date": "2016-12-30"
+    },
+    {
+      "path": "first_release/T10YIE_2017.json",
+      "bytes": 37627,
+      "sha256": "fdf28a1f9a03cf5730f65459536019422b5351ca58700b3cf400cbba33b44be0",
+      "series_id": "T10YIE",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2017-01-02",
+      "last_date": "2017-12-29"
+    },
+    {
+      "path": "first_release/T10YIE_2018.json",
+      "bytes": 37742,
+      "sha256": "bedad8457bcc9d220ace455e2bccfc656b968d95c5464d40179619a8eb3b789f",
+      "series_id": "T10YIE",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2018-01-01",
+      "last_date": "2018-12-31"
+    },
+    {
+      "path": "first_release/T10YIE_2019.json",
+      "bytes": 37744,
+      "sha256": "e9ee623db4fb91b2774c7c12f50b140ff5809cc25e618aa5e0755e754cc8abb3",
+      "series_id": "T10YIE",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2019-01-01",
+      "last_date": "2019-12-31"
+    },
+    {
+      "path": "first_release/T10YIE_2020.json",
+      "bytes": 37894,
+      "sha256": "fb21f5ba12d6c98a52d0abcb3bc2c89c3b29f850e4ba55d5aaeb6bdbd2b914ba",
+      "series_id": "T10YIE",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2020-01-01",
+      "last_date": "2020-12-31"
+    },
+    {
+      "path": "first_release/T10YIE_2021.json",
+      "bytes": 37750,
+      "sha256": "e0a58ae2c1c1845301b14e01b596a18465fc35285e0861d4d72ca1bc5c36cbc2",
+      "series_id": "T10YIE",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2021-01-01",
+      "last_date": "2021-12-31"
+    },
+    {
+      "path": "first_release/T10YIE_2022.json",
+      "bytes": 37606,
+      "sha256": "01f811c35b3b677b2a4d8de29fdf78c1f1b19a3841632a45f07d921476de2196",
+      "series_id": "T10YIE",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2022-01-03",
+      "last_date": "2022-12-30"
+    },
+    {
+      "path": "first_release/T10YIE_2023.json",
+      "bytes": 37614,
+      "sha256": "a4145f1f32df13c50f75575370520f4572425878f840d5a813fd472879426255",
+      "series_id": "T10YIE",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2023-01-02",
+      "last_date": "2023-12-29"
+    },
+    {
+      "path": "first_release/T10YIE_2024.json",
+      "bytes": 37882,
+      "sha256": "64b3874c085e3b9122ee32e8ee44f8e9b9a878432a0be564ce21033298b19243",
+      "series_id": "T10YIE",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2024-01-01",
+      "last_date": "2024-12-31"
+    },
+    {
+      "path": "first_release/T10YIE_2025.json",
+      "bytes": 37748,
+      "sha256": "912f9156181270f78dc6017cbd21607c21a0c1af3b9abcf27dd00d5e14cade0e",
+      "series_id": "T10YIE",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2025-01-01",
+      "last_date": "2025-12-31"
+    },
+    {
+      "path": "first_release/T10YIE_2026.json",
+      "bytes": 35900,
+      "sha256": "88e344643d50c51a116c4589bb6950135fbcad7fe2454835b16a9a9c375fab02",
+      "series_id": "T10YIE",
+      "kind": "first_release",
+      "rows": 248,
+      "first_date": "2026-01-01",
+      "last_date": "2026-12-14"
+    },
+    {
+      "path": "first_release/UNRATE.json",
+      "bytes": 29173,
+      "sha256": "a69ca34450bfe80932b0cda32e309f49c764c5f94e5b546649215744460699f3",
+      "series_id": "UNRATE",
+      "kind": "first_release",
+      "rows": 203,
+      "first_date": "2010-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "path": "first_release/VIXCLS_2010.json",
+      "bytes": 4512,
+      "sha256": "267038ec50c8debff1afd025560d995310543266af57851d6790909dcec49576",
+      "series_id": "VIXCLS",
+      "kind": "first_release",
+      "rows": 28,
+      "first_date": "2010-11-22",
+      "last_date": "2010-12-31"
+    },
+    {
+      "path": "first_release/VIXCLS_2011.json",
+      "bytes": 36769,
+      "sha256": "34429d6c6572cb308bd23ea375a6fa29f92dddca715dc5824c7f380466db5d40",
+      "series_id": "VIXCLS",
+      "kind": "first_release",
+      "rows": 252,
+      "first_date": "2011-01-03",
+      "last_date": "2011-12-30"
+    },
+    {
+      "path": "first_release/VIXCLS_2012.json",
+      "bytes": 36481,
+      "sha256": "4f1cf2dcf2cf79c6ad212a17b763fbd496defa890f7608efd3a6e0b88dc47980",
+      "series_id": "VIXCLS",
+      "kind": "first_release",
+      "rows": 250,
+      "first_date": "2012-01-03",
+      "last_date": "2012-12-31"
+    },
+    {
+      "path": "first_release/VIXCLS_2013.json",
+      "bytes": 36769,
+      "sha256": "41cf86245b8dabef4a3171783bee036ab3885d7b681e27bcee88c7be3df3ca19",
+      "series_id": "VIXCLS",
+      "kind": "first_release",
+      "rows": 252,
+      "first_date": "2013-01-02",
+      "last_date": "2013-12-31"
+    },
+    {
+      "path": "first_release/VIXCLS_2014.json",
+      "bytes": 37749,
+      "sha256": "d4046224ec5ab9aabeae7b3d1a1188e9cb08aaa84ca3aeb587d0c85fbd8a0e70",
+      "series_id": "VIXCLS",
+      "kind": "first_release",
+      "rows": 259,
+      "first_date": "2014-01-02",
+      "last_date": "2014-12-31"
+    },
+    {
+      "path": "first_release/VIXCLS_2015.json",
+      "bytes": 38029,
+      "sha256": "9359611294d63450fc26eaa9241cedc09b9e669ce6b48a2e8ebf9bb4d1bb70cc",
+      "series_id": "VIXCLS",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2015-01-01",
+      "last_date": "2015-12-31"
+    },
+    {
+      "path": "first_release/VIXCLS_2016.json",
+      "bytes": 38029,
+      "sha256": "2f989ca0f30657f4e6bd70a14d01e06afcbaba4b8d7082bc2413a13fe93106f3",
+      "series_id": "VIXCLS",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2016-01-01",
+      "last_date": "2016-12-30"
+    },
+    {
+      "path": "first_release/VIXCLS_2017.json",
+      "bytes": 37824,
+      "sha256": "9624f5203de3bd3ff9a396aa03784bf4684ab2f66446993068973624693b38f7",
+      "series_id": "VIXCLS",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2017-01-02",
+      "last_date": "2017-12-29"
+    },
+    {
+      "path": "first_release/VIXCLS_2018.json",
+      "bytes": 37996,
+      "sha256": "a88e17afff1e8e9141a5dd7c2fe6fd9518fead16393a011dbe5876dce95388bb",
+      "series_id": "VIXCLS",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2018-01-01",
+      "last_date": "2018-12-31"
+    },
+    {
+      "path": "first_release/VIXCLS_2019.json",
+      "bytes": 37998,
+      "sha256": "76d76d379bb5e9a2d4fc729695a06acb6960d3fc9b581d94965e272ed9ff05e5",
+      "series_id": "VIXCLS",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2019-01-01",
+      "last_date": "2019-12-31"
+    },
+    {
+      "path": "first_release/VIXCLS_2020.json",
+      "bytes": 38152,
+      "sha256": "b0c8cf8b58789995a142057841ff22f6676b167a27a0815c01b1e0c448f1fe89",
+      "series_id": "VIXCLS",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2020-01-01",
+      "last_date": "2020-12-31"
+    },
+    {
+      "path": "first_release/VIXCLS_2021.json",
+      "bytes": 38002,
+      "sha256": "a8194aaf4d1d35c487fb8008ec9fb5a27a180c52e59f402595b807dc0e4b145f",
+      "series_id": "VIXCLS",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2021-01-01",
+      "last_date": "2021-12-31"
+    },
+    {
+      "path": "first_release/VIXCLS_2022.json",
+      "bytes": 37878,
+      "sha256": "a77294ed83eaf84f14b9e74defc5abb771d9177a2448f8d1f8f8efc394712906",
+      "series_id": "VIXCLS",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2022-01-03",
+      "last_date": "2022-12-30"
+    },
+    {
+      "path": "first_release/VIXCLS_2023.json",
+      "bytes": 37876,
+      "sha256": "c1dab3337c74223b5c89031df67a55ea95488e269e1251865ac48c884581b243",
+      "series_id": "VIXCLS",
+      "kind": "first_release",
+      "rows": 260,
+      "first_date": "2023-01-02",
+      "last_date": "2023-12-29"
+    },
+    {
+      "path": "first_release/VIXCLS_2024.json",
+      "bytes": 38168,
+      "sha256": "4b94913ba26fc924be12591320b29c32bba7f7eadd43ab89acf93db9c1c22cc1",
+      "series_id": "VIXCLS",
+      "kind": "first_release",
+      "rows": 262,
+      "first_date": "2024-01-01",
+      "last_date": "2024-12-31"
+    },
+    {
+      "path": "first_release/VIXCLS_2025.json",
+      "bytes": 38021,
+      "sha256": "2284c800092889a41dddd07f436128ff296449f140610563aa7a4e61497d3169",
+      "series_id": "VIXCLS",
+      "kind": "first_release",
+      "rows": 261,
+      "first_date": "2025-01-01",
+      "last_date": "2025-12-31"
+    },
+    {
+      "path": "first_release/VIXCLS_2026.json",
+      "bytes": 36017,
+      "sha256": "3fecc4313eadfc1f8aeeef12ab01fd0c0c92b0af8103a8c0223d89c1b95e05e5",
+      "series_id": "VIXCLS",
+      "kind": "first_release",
+      "rows": 247,
+      "first_date": "2026-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "latest/BAA10Y.json",
+      "bytes": 631787,
+      "sha256": "3a2673898e3999d012a627994bc412cbc564c5fae9754d319763d3d353cdd081",
+      "series_id": "BAA10Y",
+      "kind": "latest",
+      "rows": 4421,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "latest/CPIAUCSL.json",
+      "bytes": 29979,
+      "sha256": "eb972cba1a4dccdf233986ba5084e3a2d9d959c14f9979726ee4ae07c9cf8ec6",
+      "series_id": "CPIAUCSL",
+      "kind": "latest",
+      "rows": 203,
+      "first_date": "2010-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "path": "latest/CPILFESL.json",
+      "bytes": 29977,
+      "sha256": "3ebda79401366aa1a3ad0271147655fdf924536f90cf5ab39aa3d6c053665271",
+      "series_id": "CPILFESL",
+      "kind": "latest",
+      "rows": 203,
+      "first_date": "2010-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "path": "latest/DCOILWTICO.json",
+      "bytes": 635863,
+      "sha256": "11de35ecf6bdb54650881304cac8500270fd6ababd7f8231761dd6687ec432cb",
+      "series_id": "DCOILWTICO",
+      "kind": "latest",
+      "rows": 4418,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-08"
+    },
+    {
+      "path": "latest/DFF.json",
+      "bytes": 885367,
+      "sha256": "aee35a4bb49374eac44b43e9f4b5b10a2a488ddceb4201f3f94f26ed4153fcfc",
+      "series_id": "DFF",
+      "kind": "latest",
+      "rows": 6189,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "latest/DGS10.json",
+      "bytes": 631924,
+      "sha256": "15a0053e5b8b2f21a3abb65cf71ff1af849e058c96a6016545eef132b1710980",
+      "series_id": "DGS10",
+      "kind": "latest",
+      "rows": 4421,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "latest/DGS2.json",
+      "bytes": 631941,
+      "sha256": "3929066cebe7800de58f646afd68e3a4f2b81fb0bc6fb095d969f5801fb54b51",
+      "series_id": "DGS2",
+      "kind": "latest",
+      "rows": 4421,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "latest/DGS30.json",
+      "bytes": 631937,
+      "sha256": "97a4b9a295033d4283c6ee3fa6d55f41d65c4c240aa83666d0448b6b6c128a92",
+      "series_id": "DGS30",
+      "kind": "latest",
+      "rows": 4421,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "latest/DGS3MO.json",
+      "bytes": 631945,
+      "sha256": "54ce37a7581fb9e8662455384ac3b0c44bddf7db3cac950812b273f05cfec33d",
+      "series_id": "DGS3MO",
+      "kind": "latest",
+      "rows": 4421,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "latest/DTB3.json",
+      "bytes": 631902,
+      "sha256": "d9c6f637d169ea2daed56fdd081fb0f44dc03a6c57e3c2ac9b08f2f64fefa6b0",
+      "series_id": "DTB3",
+      "kind": "latest",
+      "rows": 4421,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "latest/DTWEXBGS.json",
+      "bytes": 647124,
+      "sha256": "d7eef93100276e1b52bc04380d5809bb96544046bf1c3242143df723f68f868a",
+      "series_id": "DTWEXBGS",
+      "kind": "latest",
+      "rows": 4421,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "latest/GDPC1.json",
+      "bytes": 10252,
+      "sha256": "863c7ee19c75604ae5bb8ecd66bd20d21e6011c692f41a2cd2b04d9c681c8663",
+      "series_id": "GDPC1",
+      "kind": "latest",
+      "rows": 67,
+      "first_date": "2010-01-01",
+      "last_date": "2026-07-01"
+    },
+    {
+      "path": "latest/ICSA.json",
+      "bytes": 128549,
+      "sha256": "7e252aa44e8bb53d75f600c2f54cc1c48b56de381bc4dec1084b193140d19871",
+      "series_id": "ICSA",
+      "kind": "latest",
+      "rows": 884,
+      "first_date": "2010-01-02",
+      "last_date": "2026-12-05"
+    },
+    {
+      "path": "latest/INDPRO.json",
+      "bytes": 29900,
+      "sha256": "b2a825a0588c40b7461eabb90c8d0101862c2e42924a7f13e3c01ca064f5961d",
+      "series_id": "INDPRO",
+      "kind": "latest",
+      "rows": 202,
+      "first_date": "2010-01-01",
+      "last_date": "2026-10-01"
+    },
+    {
+      "path": "latest/NFCI.json",
+      "bytes": 128435,
+      "sha256": "2c2f7351e1cf10288b14ffbf50dcb6c283170792dd70347a22c01b55ff174110",
+      "series_id": "NFCI",
+      "kind": "latest",
+      "rows": 884,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-04"
+    },
+    {
+      "path": "latest/PAYEMS.json",
+      "bytes": 29782,
+      "sha256": "07e4f6a95123070b93314e285ad6975b1d32bc87728fceade5b67112d2250612",
+      "series_id": "PAYEMS",
+      "kind": "latest",
+      "rows": 203,
+      "first_date": "2010-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "path": "latest/T10Y2Y.json",
+      "bytes": 632494,
+      "sha256": "26c3df5e96b72b062c3543b6db4118ef661913a60b2194da7329b7171276d3b7",
+      "series_id": "T10Y2Y",
+      "kind": "latest",
+      "rows": 4422,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-14"
+    },
+    {
+      "path": "latest/T10Y3M.json",
+      "bytes": 632656,
+      "sha256": "159e16de89f352f6fbb889e4a8488250882becdfd59a8e17ebb4ac994a5ec713",
+      "series_id": "T10Y3M",
+      "kind": "latest",
+      "rows": 4422,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-14"
+    },
+    {
+      "path": "latest/T10YIE.json",
+      "bytes": 631940,
+      "sha256": "5c84502220320807d470fac4e72ab47783c23f5d2af7fbdd7a5067c186e0102e",
+      "series_id": "T10YIE",
+      "kind": "latest",
+      "rows": 4422,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-14"
+    },
+    {
+      "path": "latest/UNRATE.json",
+      "bytes": 29173,
+      "sha256": "abb65c2ebec5dbab24b02347c4ba39a0cae168eb7aa0096589f12a8a1ffad3fd",
+      "series_id": "UNRATE",
+      "kind": "latest",
+      "rows": 203,
+      "first_date": "2010-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "path": "latest/USREC.json",
+      "bytes": 28767,
+      "sha256": "e5c2f92c5a2c2b0db82b354ca1c9751ddcd687506ca2816e2c1edad133f4dea0",
+      "series_id": "USREC",
+      "kind": "latest",
+      "rows": 203,
+      "first_date": "2010-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "path": "latest/VIXCLS.json",
+      "bytes": 636165,
+      "sha256": "b4f3034b7e647c191692994b4e67cb66ce3896ece9bc50039a7e1e9065f2eeb5",
+      "series_id": "VIXCLS",
+      "kind": "latest",
+      "rows": 4421,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "meta/BAA10Y.json",
+      "bytes": 1738,
+      "sha256": "d6fb89bf0c762ee515a4377c3dc06f9b996349cf8d2d7648402f9a9a87339fd4",
+      "series_id": "BAA10Y",
+      "kind": "meta",
+      "last_updated": "2026-12-14 16:02:57-06"
+    },
+    {
+      "path": "meta/CPIAUCSL.json",
+      "bytes": 3145,
+      "sha256": "f12d8af87e1e4b9bbf600a36f52d0ad3dc07115ac3a9d65a41eb3b9b94c6afa1",
+      "series_id": "CPIAUCSL",
+      "kind": "meta",
+      "last_updated": "2026-12-10 08:03:39-06"
+    },
+    {
+      "path": "meta/CPILFESL.json",
+      "bytes": 1122,
+      "sha256": "925ba92fa7fd3b5ed42be94f4ab16a231657e83b9893dbdf89fd2542fe10c693",
+      "series_id": "CPILFESL",
+      "kind": "meta",
+      "last_updated": "2026-12-10 08:04:16-06"
+    },
+    {
+      "path": "meta/DCOILWTICO.json",
+      "bytes": 653,
+      "sha256": "62e186dd7c9d0416715fe66d334c3983cf28c9ca9ee7351a6ea7021406b110df",
+      "series_id": "DCOILWTICO",
+      "kind": "meta",
+      "last_updated": "2026-12-09 12:17:26-06"
+    },
+    {
+      "path": "meta/DFF.json",
+      "bytes": 4407,
+      "sha256": "cd8bccf4b118791e51577740b93bc4acf5b4753cb0d077b0319e89d2df51e56d",
+      "series_id": "DFF",
+      "kind": "meta",
+      "last_updated": "2026-12-14 15:16:51-06"
+    },
+    {
+      "path": "meta/DGS10.json",
+      "bytes": 1033,
+      "sha256": "b7ab1cceb84bfa035d31fa1f47873d439f1ee2b71c7ad2b319251e2fd4814f93",
+      "series_id": "DGS10",
+      "kind": "meta",
+      "last_updated": "2026-12-14 15:16:58-06"
+    },
+    {
+      "path": "meta/DGS2.json",
+      "bytes": 1057,
+      "sha256": "aedf3eba60229bd91e33825f55d2325f6ef36b0e429f954e909292b0adcc348c",
+      "series_id": "DGS2",
+      "kind": "meta",
+      "last_updated": "2026-12-14 15:17:02-06"
+    },
+    {
+      "path": "meta/DGS30.json",
+      "bytes": 1059,
+      "sha256": "4f961fe07dfc0d7b9119751b1f2ebd5690e3c508a85f86b00ab5585cfeeac043",
+      "series_id": "DGS30",
+      "kind": "meta",
+      "last_updated": "2026-12-14 15:17:11-06"
+    },
+    {
+      "path": "meta/DGS3MO.json",
+      "bytes": 1060,
+      "sha256": "c8cf7cd7c3870466fa6dee9c950d1e3964da2b5ed2e5d824f7350a8de138c459",
+      "series_id": "DGS3MO",
+      "kind": "meta",
+      "last_updated": "2026-12-14 15:16:48-06"
+    },
+    {
+      "path": "meta/DTB3.json",
+      "bytes": 712,
+      "sha256": "e3cf3644f9fe3686cfc2560b915fd42f39876d2fc502e8b96542b3d9c7822846",
+      "series_id": "DTB3",
+      "kind": "meta",
+      "last_updated": "2026-12-14 15:17:10-06"
+    },
+    {
+      "path": "meta/DTWEXBGS.json",
+      "bytes": 716,
+      "sha256": "33863e0508b0d4a8c401b490a45e953c971095a6e884b7c3ea2c9dd39f33af63",
+      "series_id": "DTWEXBGS",
+      "kind": "meta",
+      "last_updated": "2026-12-14 15:17:05-06"
+    },
+    {
+      "path": "meta/GDPC1.json",
+      "bytes": 930,
+      "sha256": "738c483581da4afd258e0d548bf7aaccf5bed25f0ee397ac9cfe17b4653e313d",
+      "series_id": "GDPC1",
+      "kind": "meta",
+      "last_updated": "2026-11-25 07:57:22-06"
+    },
+    {
+      "path": "meta/ICSA.json",
+      "bytes": 675,
+      "sha256": "79ef3808fb979ae772825fd51efcb22d44281029c71c1d54cd56ed57ab323ce2",
+      "series_id": "ICSA",
+      "kind": "meta",
+      "last_updated": "2026-12-10 07:34:33-06"
+    },
+    {
+      "path": "meta/INDPRO.json",
+      "bytes": 739,
+      "sha256": "1f224ae0a4ec90693427e5d899df99641e1be1b6cd7375f87e0c9c3e2e291f6b",
+      "series_id": "INDPRO",
+      "kind": "meta",
+      "last_updated": "2026-11-24 11:07:25-06"
+    },
+    {
+      "path": "meta/NFCI.json",
+      "bytes": 1051,
+      "sha256": "b6c1f0603a5cb81b3161c9017f06a39b29af7e27986b5ea0604a8fdb5e2174aa",
+      "series_id": "NFCI",
+      "kind": "meta",
+      "last_updated": "2026-12-09 09:58:28-06"
+    },
+    {
+      "path": "meta/PAYEMS.json",
+      "bytes": 2184,
+      "sha256": "0e7e12d206f62b1a0cf3589606ef7f0bd61a8d116245060fe780fc2de8e04136",
+      "series_id": "PAYEMS",
+      "kind": "meta",
+      "last_updated": "2026-12-04 07:50:38-06"
+    },
+    {
+      "path": "meta/T10Y2Y.json",
+      "bytes": 1116,
+      "sha256": "ec597cf85b29b0813d4d39221590e9154857ba730167cae2335a6279150a6f38",
+      "series_id": "T10Y2Y",
+      "kind": "meta",
+      "last_updated": "2026-12-14 16:02:59-06"
+    },
+    {
+      "path": "meta/T10Y3M.json",
+      "bytes": 940,
+      "sha256": "19900489666e7f8bae61be313f79375bce15a765d1b93b3f6f747d13bbcc15a8",
+      "series_id": "T10Y3M",
+      "kind": "meta",
+      "last_updated": "2026-12-14 16:02:57-06"
+    },
+    {
+      "path": "meta/T10YIE.json",
+      "bytes": 1168,
+      "sha256": "b0da9b33c74c18a757b126085b4dbaf7a0b0e0220e8ceffa0500d8c5699c4282",
+      "series_id": "T10YIE",
+      "kind": "meta",
+      "last_updated": "2026-12-14 16:03:00-06"
+    },
+    {
+      "path": "meta/UNRATE.json",
+      "bytes": 1041,
+      "sha256": "8feb6046c0be0281f0d66a9954415072dda11a3b94ff50a917cd44380db08853",
+      "series_id": "UNRATE",
+      "kind": "meta",
+      "last_updated": "2026-12-04 07:50:37-06"
+    },
+    {
+      "path": "meta/USREC.json",
+      "bytes": 3986,
+      "sha256": "cf62607a329614cf5afe12e929c5c89f6de1e1433a57f8d513c91fe0c7d9d7cd",
+      "series_id": "USREC",
+      "kind": "meta",
+      "last_updated": "2026-12-01 18:02:58-06"
+    },
+    {
+      "path": "meta/VIXCLS.json",
+      "bytes": 662,
+      "sha256": "95dc0270297061e03092bea93c8da240a019c2130949022ffc9c8bf2ba75379b",
+      "series_id": "VIXCLS",
+      "kind": "meta",
+      "last_updated": "2026-12-14 08:38:35-06"
+    }
+  ]
+}
