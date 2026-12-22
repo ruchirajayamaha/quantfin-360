@@ -1,0 +1,40 @@
+{
+  "file": "deliverables/QUANTFIN_360_Final.pbix, reopened in a new Desktop process, not refreshed",
+  "tolerance": 1e-12,
+  "results": {
+    "stage09": {
+      "queries": 15,
+      "values_compared": 23417,
+      "differences": 0,
+      "largest_numeric_difference": 0.0
+    },
+    "stage06": {
+      "queries": 9,
+      "values_compared": 8141,
+      "differences": 0,
+      "largest_numeric_difference": 0.0
+    },
+    "stage10": {
+      "queries": 11,
+      "values_compared": 8142,
+      "differences": 56,
+      "largest_numeric_difference": 0.0,
+      "difference_detail": {
+        "query": "11_stress_heatmap",
+        "column": "Episode",
+        "rows": 56,
+        "reason": "Intended label change: the stress-period month labels were replaced by short names; the dates are in the new Stress Info tooltip",
+        "old_to_new": {
+          "Jul 2015": "2015-16",
+          "Jan 2018": "Feb 2018",
+          "Sep 2018": "Q4 2018",
+          "Feb 2020": "COVID 2020",
+          "Jan 2022": "2022",
+          "Feb 2025": "Early 2025",
+          "Oct 2026": "Late 2026",
+          "Aug 2020*": "Bonds 20-23"
+        }
+      }
+    }
+  }
+}
