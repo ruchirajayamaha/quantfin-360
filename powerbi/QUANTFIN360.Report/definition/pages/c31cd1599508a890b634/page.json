@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "c31cd1599508a890b634",
+  "displayName": "Stress tooltip",
+  "displayOption": "FitToPage",
+  "height": 170,
+  "width": 520,
+  "type": "Tooltip",
+  "visibility": "HiddenInViewMode",
+  "pageBinding": {
+    "name": "06ce5a5938f0ee5adde5",
+    "type": "Tooltip",
+    "parameters": [
+      {
+        "name": "881ddbf0c50d092644a7",
+        "boundFilter": "493669b02fcc9fffdb34",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Stress Period"
+              }
+            },
+            "Property": "Episode"
+          }
+        }
+      }
+    ]
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "493669b02fcc9fffdb34",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Stress Period"
+              }
+            },
+            "Property": "Episode"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  }
+}

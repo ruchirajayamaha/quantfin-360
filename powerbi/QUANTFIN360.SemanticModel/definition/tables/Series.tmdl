@@ -1,0 +1,134 @@
+/// APPEND: every return series in one dimension - 9 ETFs (keys 1-9), 2 reference portfolios (101-102) and 6 strategies (201-206) - so one set of measures works for all of them.
+table Series
+	lineageTag: d026fa7a-c1f9-5278-8de1-32e333c11352
+
+	column 'Series Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6e48a8af-703e-5dac-816b-ca8be7533bc9
+		summarizeBy: none
+		sourceColumn: Series Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Series Code'
+		dataType: string
+		lineageTag: c650ecaf-0c55-519f-a4d6-63f76aecb7ae
+		summarizeBy: none
+		sourceColumn: Series Code
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Series Name'
+		dataType: string
+		lineageTag: 9b62ef76-5172-532f-85d6-b9998879d900
+		summarizeBy: none
+		sourceColumn: Series Name
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Series Type'
+		dataType: string
+		lineageTag: 6038a24b-138f-51cf-bbcb-c2823dbf9fed
+		summarizeBy: none
+		sourceColumn: Series Type
+
+		annotation SummarizationSetBy = User
+
+	column Category
+		dataType: string
+		lineageTag: 91b7ddfa-a357-55a5-81f3-a9ebfaaef4e4
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = User
+
+	column Method
+		dataType: string
+		lineageTag: 04096955-2b3b-596b-a4ad-6dc100c1c3c1
+		summarizeBy: none
+		sourceColumn: Method
+
+		annotation SummarizationSetBy = User
+
+	column Rebalancing
+		dataType: string
+		lineageTag: 409c8aad-81af-5a07-bcff-85d55cc52afb
+		summarizeBy: none
+		sourceColumn: Rebalancing
+
+		annotation SummarizationSetBy = User
+
+	column 'Max Weight'
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d70b8242-10ae-500d-a167-6c766d07cc28
+		summarizeBy: none
+		sourceColumn: Max Weight
+
+		annotation SummarizationSetBy = User
+
+	column 'Transaction Cost (bps)'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 57238d6b-b7d2-56bb-9497-7703ea951b9b
+		summarizeBy: none
+		sourceColumn: Transaction Cost (bps)
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Benchmark'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6e60c26c-01c1-5bf3-9592-5d354233f60d
+		summarizeBy: none
+		sourceColumn: Is Benchmark
+
+		annotation SummarizationSetBy = User
+
+	column 'Sort Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 80d5fd8f-98e8-5731-9ac8-22aeada75115
+		summarizeBy: none
+		sourceColumn: Sort Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Short Name'
+		dataType: string
+		lineageTag: f549e299-59cb-54e7-b0f9-77e1647892a5
+		summarizeBy: none
+		sourceColumn: Short Name
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = User
+
+	partition Series = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+					// Append the three series lists, which were shaped to the same columns in Staging
+					Source = Table.Combine({stg_Series_ETF, stg_Series_Reference, stg_Series_Strategy}),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"Series Key", Int64.Type}, {"Series Code", type text}, {"Series Name", type text},
+						{"Series Type", type text}, {"Category", type text}, {"Method", type text},
+						{"Rebalancing", type text}, {"Max Weight", type number}, {"Transaction Cost (bps)", type number},
+						{"Is Benchmark", type logical}, {"Sort Order", Int64.Type}}, "en-US"),
+					// Short, unique names for charts: reference portfolios and strategies share long names such as 60/40
+					#"Added short name" = Table.AddColumn(#"Set data types", "Short Name", each Record.FieldOrDefault([
+						EW9 = "Equal Weight (reference)", B6040 = "60/40 (reference)", S6040 = "60/40", SEW = "Equal Weight",
+						SIV = "Inverse Volatility", SMV = "Minimum Variance", SMS = "Maximum Sharpe", SRP = "Risk Parity"],
+						[Series Code], [Series Code]), type text)
+				in
+					#"Added short name"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

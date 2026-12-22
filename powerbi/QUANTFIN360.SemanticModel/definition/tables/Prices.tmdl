@@ -1,0 +1,110 @@
+/// Daily OHLCV and cash distributions per ETF.
+table Prices
+	lineageTag: 878ebab8-7b87-5dcb-b9fe-99f63bd6635f
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 6c9dab4f-e7ba-5850-a596-5ad19339995f
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Asset Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cad213db-0904-5ca5-bcda-075527b8144e
+		summarizeBy: none
+		sourceColumn: Asset Key
+
+		annotation SummarizationSetBy = User
+
+	column Open
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c392e5b9-38db-5fe0-9424-3ebf57b83420
+		summarizeBy: none
+		sourceColumn: Open
+
+		annotation SummarizationSetBy = User
+
+	column High
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 37320f7c-8193-54d6-81a5-b9e0eaae46f9
+		summarizeBy: none
+		sourceColumn: High
+
+		annotation SummarizationSetBy = User
+
+	column Low
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6183c4b2-6cdf-5092-8df5-ae7f45f213c8
+		summarizeBy: none
+		sourceColumn: Low
+
+		annotation SummarizationSetBy = User
+
+	column Close
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6e79d426-c091-54c4-8868-1e4549c83dfd
+		summarizeBy: none
+		sourceColumn: Close
+
+		annotation SummarizationSetBy = User
+
+	column Volume
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2a69de09-3159-53a6-9387-e1536f573086
+		summarizeBy: sum
+		sourceColumn: Volume
+
+		annotation SummarizationSetBy = User
+
+	column Dividend
+		dataType: double
+		formatString: #,0.0000
+		lineageTag: da010d36-d3f7-56f2-9bf2-095d50e30583
+		summarizeBy: none
+		sourceColumn: Dividend
+
+		annotation SummarizationSetBy = User
+
+	column 'Dividend Source'
+		dataType: string
+		lineageTag: 95e066d8-e7ab-5a45-8cf9-810e6e5b2694
+		summarizeBy: none
+		sourceColumn: Dividend Source
+
+		annotation SummarizationSetBy = User
+
+	partition Prices = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnLoadCsv("fact_price_daily.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"date", type date}, {"asset_key", Int64.Type}, {"open", type number}, {"high", type number},
+						{"low", type number}, {"close", type number}, {"adj_close", type number}, {"adj_factor", type number},
+						{"volume", Int64.Type}, {"dividend", type number}, {"dividend_vendor", type number},
+						{"dividend_source", type text}, {"split_ratio", type number}, {"capital_gain", type number}}, "en-US"),
+					// Vendor adjusted close (download-date dependent), audit copies and always-zero columns are not reported
+					#"Removed audit and constant columns" = Table.RemoveColumns(#"Set data types",
+						{"adj_close", "adj_factor", "dividend_vendor", "split_ratio", "capital_gain"}),
+					#"Renamed to business names" = Table.RenameColumns(#"Removed audit and constant columns", {
+						{"date", "Date"}, {"asset_key", "Asset Key"}, {"open", "Open"}, {"high", "High"}, {"low", "Low"},
+						{"close", "Close"}, {"volume", "Volume"}, {"dividend", "Dividend"}, {"dividend_source", "Dividend Source"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

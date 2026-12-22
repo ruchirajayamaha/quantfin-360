@@ -1,0 +1,95 @@
+/// Yahoo distributions compared with issuer / exchange records.
+table 'Dividend Cross-Check'
+	lineageTag: 55810d1f-5ae3-5a65-8a8b-c5630e2c0dae
+
+	column 'Reference Source'
+		dataType: string
+		lineageTag: 924335ae-fb2d-5547-b170-da7239ca1cf2
+		summarizeBy: none
+		sourceColumn: Reference Source
+
+		annotation SummarizationSetBy = User
+
+	column Ticker
+		dataType: string
+		lineageTag: 6d86ac04-65d1-5ab7-b4de-8d198568aeca
+		summarizeBy: none
+		sourceColumn: Ticker
+
+		annotation SummarizationSetBy = User
+
+	column Ex-Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 889eabe7-eac6-5bcc-832f-2dde41ee0e7e
+		summarizeBy: none
+		sourceColumn: Ex-Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Yahoo Dividend'
+		dataType: double
+		formatString: #,0.0000
+		lineageTag: 29fe42b7-6626-5fcb-aecf-56602bd75cdc
+		summarizeBy: none
+		sourceColumn: Yahoo Dividend
+
+		annotation SummarizationSetBy = User
+
+	column 'Reference Dividend'
+		dataType: double
+		formatString: #,0.0000
+		lineageTag: 96b316e7-0480-58bc-8cf8-f5ca7628650f
+		summarizeBy: none
+		sourceColumn: Reference Dividend
+
+		annotation SummarizationSetBy = User
+
+	column 'Absolute Difference'
+		dataType: double
+		formatString: 0.000000
+		lineageTag: 83d76025-03bf-574f-bc43-d98d5fe6cc50
+		summarizeBy: none
+		sourceColumn: Absolute Difference
+
+		annotation SummarizationSetBy = User
+
+	column Status
+		dataType: string
+		lineageTag: e6ba0815-011f-5aaf-b2bd-fcca2ecab6f8
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = User
+
+	column Corrected
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 17a8ab0f-27f3-5b56-9cad-fb10744a1b6a
+		summarizeBy: none
+		sourceColumn: Corrected
+
+		annotation SummarizationSetBy = User
+
+	partition 'Dividend Cross-Check' = m
+		mode: import
+		queryGroup: 'Data Quality'
+		source =
+				let
+					Source = fnLoadCsv("dq_dividend_crosscheck.csv"),
+					// One side is null when a record exists in only one source (the point of the check): kept null
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"reference", type text}, {"ticker", type text}, {"ex_date", type date}, {"dividend_per_share", type number},
+						{"total_distribution", type number}, {"abs_difference", type number}, {"status", type text},
+						{"corrected", type logical}}, "en-US"),
+					#"Renamed to business names" = Table.RenameColumns(#"Set data types", {
+						{"reference", "Reference Source"}, {"ticker", "Ticker"}, {"ex_date", "Ex-Date"},
+						{"dividend_per_share", "Yahoo Dividend"}, {"total_distribution", "Reference Dividend"},
+						{"abs_difference", "Absolute Difference"}, {"status", "Status"}, {"corrected", "Corrected"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

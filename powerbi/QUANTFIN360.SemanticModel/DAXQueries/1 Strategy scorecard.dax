@@ -1,0 +1,15 @@
+// Strategies and SPY from the common inception (2015-01-05). No date filter is needed.
+EVALUATE
+SUMMARIZECOLUMNS (
+    Series[Series Name],
+    TREATAS ( { "S6040", "SEW", "SIV", "SMV", "SMS", "SRP", "SPY" }, Series[Series Code] ),
+    "Total Return", [Total Return],
+    "CAGR", [CAGR],
+    "Volatility", [Annualized Volatility],
+    "Sharpe", [Sharpe Ratio],
+    "Max Drawdown", [Maximum Drawdown],
+    "Beta", [Beta vs Benchmark],
+    "Cost Drag", [Annual Cost Drag],
+    "Period", [Period Shown]
+)
+ORDER BY [Sharpe] DESC

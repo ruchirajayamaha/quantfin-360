@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "6ac9c95448ed69e1850e",
+  "displayName": "Series Detail",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "type": "Drillthrough",
+  "visibility": "HiddenInViewMode",
+  "pageBinding": {
+    "name": "ad497c64081455b0aaa7",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "d09579c8897cec0bff44",
+        "boundFilter": "30673e26bd07b121891e",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Series"
+              }
+            },
+            "Property": "Short Name"
+          }
+        }
+      }
+    ]
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "30673e26bd07b121891e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Series"
+              }
+            },
+            "Property": "Short Name"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "8dfc1a6e1af032c8b8dd",
+      "target": "b779f9c1d5d3d1534ddc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8dfc1a6e1af032c8b8dd",
+      "target": "ee0087cd9f897d481e73",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8dfc1a6e1af032c8b8dd",
+      "target": "d523327f0999cc6b1040",
+      "type": "NoFilter"
+    },
+    {
+      "source": "abc935d22e7614b766e4",
+      "target": "b779f9c1d5d3d1534ddc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "abc935d22e7614b766e4",
+      "target": "ee0087cd9f897d481e73",
+      "type": "NoFilter"
+    },
+    {
+      "source": "abc935d22e7614b766e4",
+      "target": "d523327f0999cc6b1040",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4da1ed7ac38ba2ae25ec",
+      "target": "b779f9c1d5d3d1534ddc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4da1ed7ac38ba2ae25ec",
+      "target": "ee0087cd9f897d481e73",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4da1ed7ac38ba2ae25ec",
+      "target": "d523327f0999cc6b1040",
+      "type": "NoFilter"
+    }
+  ]
+}

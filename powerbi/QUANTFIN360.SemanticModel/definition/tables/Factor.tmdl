@@ -1,0 +1,62 @@
+/// Fama-French factor definitions (static metadata entered in Power Query); also labels the regression terms.
+table Factor
+	lineageTag: dcece8d2-fd68-5abf-95b0-0965b8a09b30
+
+	column 'Factor Code'
+		dataType: string
+		lineageTag: 9e69288f-f02f-54e9-a643-937f584fa2a8
+		summarizeBy: none
+		sourceColumn: Factor Code
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = User
+
+	column Factor
+		dataType: string
+		lineageTag: 6a5c8c51-9eea-5307-ad66-8a3f880ccbdf
+		summarizeBy: none
+		sourceColumn: Factor
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Factor Description'
+		dataType: string
+		lineageTag: 2f81ed80-ca5b-5243-9ade-97cc9d286467
+		summarizeBy: none
+		sourceColumn: Factor Description
+
+		annotation SummarizationSetBy = User
+
+	column 'Sort Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 89765bc2-68ba-52b1-a1cc-7b18dfd5cd5f
+		summarizeBy: none
+		sourceColumn: Sort Order
+
+		annotation SummarizationSetBy = User
+
+	partition Factor = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+					// Static reference data (Kenneth R. French Data Library definitions), entered directly in Power Query
+					Source = #table(
+						type table [Factor Code = text, Factor = text, Factor Description = text, Sort Order = Int64.Type],
+						{
+							{"alpha", "Alpha", "Regression intercept: return not explained by the factors", 0},
+							{"mkt_rf", "Market (Mkt-RF)", "Market return minus the one-month T-bill rate", 1},
+							{"smb", "Size (SMB)", "Small minus big: small-cap minus large-cap stocks", 2},
+							{"hml", "Value (HML)", "High minus low: value minus growth stocks", 3},
+							{"rmw", "Profitability (RMW)", "Robust minus weak operating profitability", 4},
+							{"cma", "Investment (CMA)", "Conservative minus aggressive asset growth", 5},
+							{"mom", "Momentum (MOM)", "Recent winners minus recent losers", 6}
+						})
+				in
+					Source
+
+	annotation PBI_ResultType = Table
+

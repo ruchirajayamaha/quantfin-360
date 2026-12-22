@@ -1,0 +1,181 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "9970a3939f3f2823a0d4",
+  "displayName": "Predictive Analytics",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "4cf88b97ced66527421f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Series"
+              }
+            },
+            "Property": "Series Type"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "x",
+              "Entity": "Series",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "x"
+                          }
+                        },
+                        "Property": "Series Type"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'ETF'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Reference portfolio'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "c5e31f8ebc92d6921b78",
+      "target": "cefcb21538e808104de1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c5e31f8ebc92d6921b78",
+      "target": "803b01eebe3ad0308f5b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ffa96d514662a1c80513",
+      "target": "cefcb21538e808104de1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ffa96d514662a1c80513",
+      "target": "803b01eebe3ad0308f5b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ffa96d514662a1c80513",
+      "target": "9caf4366367a441ec96e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ffa96d514662a1c80513",
+      "target": "edc1e0647a0b0ef70d96",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9caf4366367a441ec96e",
+      "target": "bdb62512bc02a83a7a36",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9caf4366367a441ec96e",
+      "target": "cefcb21538e808104de1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9caf4366367a441ec96e",
+      "target": "803b01eebe3ad0308f5b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cefcb21538e808104de1",
+      "target": "bdb62512bc02a83a7a36",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cefcb21538e808104de1",
+      "target": "9caf4366367a441ec96e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cefcb21538e808104de1",
+      "target": "803b01eebe3ad0308f5b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "803b01eebe3ad0308f5b",
+      "target": "bdb62512bc02a83a7a36",
+      "type": "NoFilter"
+    },
+    {
+      "source": "803b01eebe3ad0308f5b",
+      "target": "9caf4366367a441ec96e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "803b01eebe3ad0308f5b",
+      "target": "cefcb21538e808104de1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9caf4366367a441ec96e",
+      "target": "b0b29d9f719ba0b97d80",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9caf4366367a441ec96e",
+      "target": "edc1e0647a0b0ef70d96",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cefcb21538e808104de1",
+      "target": "b0b29d9f719ba0b97d80",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cefcb21538e808104de1",
+      "target": "edc1e0647a0b0ef70d96",
+      "type": "NoFilter"
+    },
+    {
+      "source": "803b01eebe3ad0308f5b",
+      "target": "b0b29d9f719ba0b97d80",
+      "type": "NoFilter"
+    },
+    {
+      "source": "803b01eebe3ad0308f5b",
+      "target": "edc1e0647a0b0ef70d96",
+      "type": "NoFilter"
+    }
+  ]
+}

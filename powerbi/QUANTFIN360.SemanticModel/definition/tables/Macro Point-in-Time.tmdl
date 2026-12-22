@@ -1,0 +1,116 @@
+/// Macro values as they were known on each NYSE session (available date <= date); no hindsight values.
+table 'Macro Point-in-Time'
+	lineageTag: 50869660-3bd5-5c99-93ab-2f3ce06d339e
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 84540ab3-531b-5073-b4e2-5925da5f8848
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Macro Series Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: adc1b6b8-c932-5726-9d36-57b4de8a8660
+		summarizeBy: none
+		sourceColumn: Macro Series Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Observation Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 378ec142-d8b9-530c-bdd7-3b32f5d87c98
+		summarizeBy: none
+		sourceColumn: Observation Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Period End'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 676fad9a-a8e9-5ba9-938f-e2ed1ebb8cbc
+		summarizeBy: none
+		sourceColumn: Period End
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Available Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6ef3b129-744b-5025-8c43-a4d5f94eba89
+		summarizeBy: none
+		sourceColumn: Available Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Value
+		dataType: double
+		formatString: #,0.00##
+		lineageTag: 744d52be-247d-5893-a8bd-1e5639cb5ca9
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = User
+
+	column 'Value Vintage'
+		dataType: string
+		lineageTag: 9ebad9dd-5129-52b2-9a64-aa93f1d49998
+		summarizeBy: none
+		sourceColumn: Value Vintage
+
+		annotation SummarizationSetBy = User
+
+	column 'Availability Basis'
+		dataType: string
+		lineageTag: e949282c-8ed8-5a16-97a3-6a13132d122a
+		summarizeBy: none
+		sourceColumn: Availability Basis
+
+		annotation SummarizationSetBy = User
+
+	column 'Days Since Observation'
+		dataType: int64
+		formatString: 0
+		lineageTag: e294a87f-a34a-52eb-afcc-2a9932fc79e5
+		summarizeBy: none
+		sourceColumn: Days Since Observation
+
+		annotation SummarizationSetBy = User
+
+	partition 'Macro Point-in-Time' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnLoadCsv("fact_macro_daily_pit.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"date", type date}, {"macro_series_key", Int64.Type}, {"observation_date", type date},
+						{"period_end", type date}, {"available_date", type date}, {"value_pit", type number},
+						{"value_vintage", type text}, {"value_latest", type number}, {"availability_basis", type text},
+						{"days_since_observation", Int64.Type}}, "en-US"),
+					// The latest revised value is hindsight: removed so it cannot be used by mistake in a point-in-time view
+					#"Removed hindsight column" = Table.RemoveColumns(#"Set data types", {"value_latest"}),
+					#"Renamed to business names" = Table.RenameColumns(#"Removed hindsight column", {
+						{"date", "Date"}, {"macro_series_key", "Macro Series Key"}, {"observation_date", "Observation Date"},
+						{"period_end", "Period End"}, {"available_date", "Available Date"}, {"value_pit", "Value"},
+						{"value_vintage", "Value Vintage"}, {"availability_basis", "Availability Basis"},
+						{"days_since_observation", "Days Since Observation"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

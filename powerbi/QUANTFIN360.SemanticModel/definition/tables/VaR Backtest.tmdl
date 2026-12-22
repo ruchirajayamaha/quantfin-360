@@ -1,0 +1,81 @@
+/// One-day-ahead historical VaR from the previous 252 returns, and whether the day's return fell below it. ETFs and reference portfolios only.
+table 'VaR Backtest'
+	lineageTag: d8cb9021-28f3-5690-b2b0-d89444fa9365
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 8e8afd58-50ad-5697-8248-2b5b8a2bb099
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Series Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3c3d7dad-dc4e-5e74-892e-54ceb09f836f
+		summarizeBy: none
+		sourceColumn: Series Key
+
+		annotation SummarizationSetBy = User
+
+	column 'VaR 95% Value'
+		dataType: double
+		isHidden
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5fba7240-8dae-5d49-a4d9-09a10c15c01d
+		summarizeBy: none
+		sourceColumn: VaR 95% Value
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Breach 95%'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3a5f4a12-2053-5c75-a39c-ad37e948c599
+		summarizeBy: none
+		sourceColumn: Is Breach 95%
+
+		annotation SummarizationSetBy = User
+
+	column 'VaR 99% Value'
+		dataType: double
+		isHidden
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 62a7f0de-9f43-54f8-a5a8-a454cea0a7c6
+		summarizeBy: none
+		sourceColumn: VaR 99% Value
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Breach 99%'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 03a0ffb2-58a0-59e0-8bbf-a5e47f68d95d
+		summarizeBy: none
+		sourceColumn: Is Breach 99%
+
+		annotation SummarizationSetBy = User
+
+	partition 'VaR Backtest' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnLoadCsv("fact_var_backtest.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"date", type date}, {"series_key", Int64.Type}, {"var_95", type number},
+						{"breach_95", type logical}, {"var_99", type number}, {"breach_99", type logical}}, "en-US"),
+					#"Renamed to business names" = Table.RenameColumns(#"Set data types", {
+						{"date", "Date"}, {"series_key", "Series Key"}, {"var_95", "VaR 95% Value"},
+						{"breach_95", "Is Breach 95%"}, {"var_99", "VaR 99% Value"}, {"breach_99", "Is Breach 99%"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

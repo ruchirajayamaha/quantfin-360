@@ -1,0 +1,11 @@
+// How each strategy behaved in the market falls found in the data
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Stress Period'[Stress Code],
+    Series[Series Name],
+    TREATAS ( { "SPY", "S6040", "SMV", "SRP" }, Series[Series Code] ),
+    "Total Return", [Total Return],
+    "Max Drawdown", [Maximum Drawdown],
+    "Period", [Period Shown]
+)
+ORDER BY 'Stress Period'[Stress Code], [Total Return] DESC

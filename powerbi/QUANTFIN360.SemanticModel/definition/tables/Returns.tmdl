@@ -1,0 +1,1575 @@
+/// APPEND: daily returns of ETFs (2012+), reference portfolios (2012+) and strategies (net of costs, from 2015-01-05) in one table keyed by Date and Series Key. Null Price Return / Turnover / Transaction Cost = not applicable.
+table Returns
+	lineageTag: 9306e6bf-0e71-545a-a1ed-08a6c1f9624a
+
+	/// Return of one series on one day. Blank when several days are in context.
+	measure 'Daily Return' =
+			IF (
+				[Valid Selection] && HASONEVALUE ( 'Date'[Date] ),
+				CALCULATE ( [Base Return], KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 1 Performance
+		lineageTag: 1a8ad892-2874-574f-9386-b4c8a4423b32
+
+	/// Compounded return over the selected period. Strategies are net of trading costs.
+	measure 'Total Return' =
+			IF (
+				[Valid Selection],
+				CALCULATE ( [Base Compound Return], KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 1 Performance
+		lineageTag: 044450aa-73f3-5108-b5f2-f16d50a85af2
+
+	/// Running compounded return from the first selected day up to the date on the axis. Counts every session in between, even if the axis shows only some days.
+	measure 'Cumulative Return' =
+			VAR AsOf = [As-Of Date]
+			VAR FirstSelected = CALCULATE ( MIN ( 'Date'[Date] ), ALLSELECTED ( 'Date' ) )
+			VAR StartDate = MAX ( FirstSelected, [Period Start] )
+			RETURN
+				IF (
+					[Valid Selection] && NOT ISBLANK ( AsOf ),
+					CALCULATE (
+						[Base Compound Return],
+						REMOVEFILTERS ( 'Date' ),
+						'Date'[Date] >= StartDate && 'Date'[Date] <= AsOf
+					)
+				)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 1 Performance
+		lineageTag: 66d3c842-5883-52a0-bcea-486e717f916b
+
+	/// Compound annual growth rate on a 252-session year. Read with care for periods shorter than one year.
+	measure CAGR =
+			VAR Sessions = [Trading Sessions]
+			RETURN
+				IF ( Sessions > 0, POWER ( 1 + [Total Return], 252 / Sessions ) - 1 )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 1 Performance
+		lineageTag: 2fb6a765-c37a-5fe1-9784-a4513084f484
+
+	/// Arithmetic mean daily return x 252. Asset return contributions add up to this figure.
+	measure 'Average Annual Return' =
+			IF (
+				[Valid Selection],
+				CALCULATE ( AVERAGE ( Returns[Return] ) * 252, KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 1 Performance
+		lineageTag: f99d19cd-6e9c-58f2-8067-d20ec16c6c67
+
+	/// Value of 10,000 USD invested at the start of the selected period, up to the date on the axis.
+	measure 'Growth of $10,000' =
+			VAR Growth = [Cumulative Return]
+			RETURN
+				IF ( NOT ISBLANK ( Growth ), 10000 * ( 1 + Growth ) )
+		formatString: $#,0
+		displayFolder: 1 Performance
+		lineageTag: 57b93443-997e-5da4-af0b-a04a6c2f4f14
+
+	/// Sample standard deviation of daily returns x square root of 252.
+	measure 'Annualized Volatility' =
+			IF (
+				[Valid Selection],
+				CALCULATE ( [Base Volatility], KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 2 Risk
+		lineageTag: 99cb4e0a-362f-5ef0-b4a5-362d2cd23d0d
+
+	/// Average daily return above the T-bill rate divided by its standard deviation, annualised.
+	measure 'Sharpe Ratio' =
+			IF (
+				[Valid Selection],
+				VAR Excess =
+					CALCULATETABLE (
+						ADDCOLUMNS (
+							SUMMARIZE ( Returns, 'Date'[Date] ),
+							"@Excess", [Base Return] - [Base Risk-Free Return]
+						),
+						KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) )
+					)
+				RETURN
+					IF (
+						COUNTROWS ( Excess ) >= 2,
+						DIVIDE ( AVERAGEX ( Excess, [@Excess] ), STDEVX.S ( Excess, [@Excess] ) ) * SQRT ( 252 )
+					)
+			)
+		formatString: 0.00
+		displayFolder: 2 Risk
+		lineageTag: 665b684d-4d99-5119-9082-41cdf8353c4e
+
+	/// Like Sharpe, but divides by downside deviation, so only days below the T-bill rate count as risk.
+	measure 'Sortino Ratio' =
+			IF (
+				[Valid Selection],
+				VAR Excess =
+					CALCULATETABLE (
+						ADDCOLUMNS (
+							SUMMARIZE ( Returns, 'Date'[Date] ),
+							"@Excess", [Base Return] - [Base Risk-Free Return]
+						),
+						KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) )
+					)
+				VAR DownsideDeviation = SQRT ( AVERAGEX ( Excess, MIN ( [@Excess], 0 ) ^ 2 ) ) * SQRT ( 252 )
+				RETURN
+					DIVIDE ( AVERAGEX ( Excess, [@Excess] ) * 252, DownsideDeviation )
+			)
+		formatString: 0.00
+		displayFolder: 2 Risk
+		lineageTag: 72efb4a3-3ef0-56ed-b2b1-ae15e21cbb6d
+
+	/// Largest fall from a previous high within the selected period (zero or negative). Works month by month so it stays fast on daily data.
+	measure 'Maximum Drawdown' =
+			IF (
+				[Valid Selection],
+				VAR Daily =
+					CALCULATETABLE (
+						SELECTCOLUMNS (
+							Returns,
+							"@Day", Returns[Date],
+							"@Month", EOMONTH ( Returns[Date], 0 ),
+							"@Growth", 1 + Returns[Return]
+						),
+						KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) )
+					)
+				// Step 1: growth and highest point inside each month
+				VAR Monthly =
+					ADDCOLUMNS (
+						DISTINCT ( SELECTCOLUMNS ( Daily, "@M", [@Month] ) ),
+						"@MonthGrowth",
+							VAR ThisMonth = [@M]
+							RETURN PRODUCTX ( FILTER ( Daily, [@Month] = ThisMonth ), [@Growth] ),
+						"@MonthHigh",
+							VAR ThisMonth = [@M]
+							VAR Days = FILTER ( Daily, [@Month] = ThisMonth )
+							RETURN
+								MAXX (
+									Days,
+									VAR ThisDay = [@Day]
+									RETURN PRODUCTX ( FILTER ( Days, [@Day] <= ThisDay ), [@Growth] )
+								)
+					)
+				// Step 2: wealth at the start of each month (1 before the first return)
+				VAR WithOpen =
+					ADDCOLUMNS (
+						Monthly,
+						"@Open",
+							VAR ThisMonth = [@M]
+							RETURN COALESCE ( PRODUCTX ( FILTER ( Monthly, [@M] < ThisMonth ), [@MonthGrowth] ), 1 )
+					)
+				// Step 3: highest wealth reached before each month
+				VAR WithPeak =
+					ADDCOLUMNS (
+						WithOpen,
+						"@Peak",
+							VAR ThisMonth = [@M]
+							RETURN MAX ( 1, MAXX ( FILTER ( WithOpen, [@M] < ThisMonth ), [@Open] * [@MonthHigh] ) )
+					)
+				// Step 4: worst fall below the running peak, day by day
+				RETURN
+					MINX (
+						WithPeak,
+						VAR ThisMonth = [@M]
+						VAR OpenWealth = [@Open]
+						VAR EarlierPeak = [@Peak]
+						VAR Days = FILTER ( Daily, [@Month] = ThisMonth )
+						VAR Wealth =
+							ADDCOLUMNS (
+								Days,
+								"@Wealth",
+									VAR ThisDay = [@Day]
+									RETURN OpenWealth * PRODUCTX ( FILTER ( Days, [@Day] <= ThisDay ), [@Growth] )
+							)
+						RETURN
+							MINX (
+								Wealth,
+								VAR ThisDay = [@Day]
+								VAR PeakSoFar = MAX ( EarlierPeak, MAXX ( FILTER ( Wealth, [@Day] <= ThisDay ), [@Wealth] ) )
+								RETURN DIVIDE ( [@Wealth], PeakSoFar ) - 1
+							)
+					)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 2 Risk
+		lineageTag: e1bf1f1c-e6d2-5f2f-975a-efde9bb01240
+
+	/// Daily return that was undercut on only 5% of days (a negative number). Based on history, not a forecast.
+	measure 'Historical VaR 95%' =
+			IF (
+				[Valid Selection],
+				CALCULATE (
+					IF ( NOT ISEMPTY ( Returns ), PERCENTILEX.INC ( Returns, Returns[Return], 0.05 ) ),
+					KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) )
+				)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 2 Risk
+		lineageTag: c261ddd6-05a1-5d5e-95bb-bec0fae530a4
+
+	/// Daily return that was undercut on only 1% of days (a negative number). Based on history, not a forecast.
+	measure 'Historical VaR 99%' =
+			IF (
+				[Valid Selection],
+				CALCULATE (
+					IF ( NOT ISEMPTY ( Returns ), PERCENTILEX.INC ( Returns, Returns[Return], 0.01 ) ),
+					KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) )
+				)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 2 Risk
+		lineageTag: 570f5896-346c-5598-a67f-1f3226814165
+
+	/// Average daily return on the days at or below the 95% VaR: how bad the bad days were.
+	measure 'Expected Shortfall 95%' =
+			VAR ValueAtRisk = [Historical VaR 95%]
+			RETURN
+				IF (
+					NOT ISBLANK ( ValueAtRisk ),
+					CALCULATE (
+						AVERAGEX ( FILTER ( Returns, Returns[Return] <= ValueAtRisk ), Returns[Return] ),
+						KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) )
+					)
+				)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 2 Risk
+		lineageTag: b7135608-009b-520d-a7b1-bb680abd326e
+
+	/// Average daily return on the days at or below the 99% VaR: how bad the bad days were.
+	measure 'Expected Shortfall 99%' =
+			VAR ValueAtRisk = [Historical VaR 99%]
+			RETURN
+				IF (
+					NOT ISBLANK ( ValueAtRisk ),
+					CALCULATE (
+						AVERAGEX ( FILTER ( Returns, Returns[Return] <= ValueAtRisk ), Returns[Return] ),
+						KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) )
+					)
+				)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 2 Risk
+		lineageTag: 835c8f38-1b46-5c9c-b807-c050ef3ca9b3
+
+	/// SPY total return on exactly the same dates as the selected series. SPY carries no trading costs.
+	measure 'Benchmark Return' =
+			IF (
+				[Valid Selection],
+				VAR SeriesDates =
+					CALCULATETABLE ( VALUES ( Returns[Date] ), KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+				RETURN
+					CALCULATE (
+						[Base Compound Return],
+						REMOVEFILTERS ( Series ),
+						Series[Is Benchmark] = TRUE (),
+						SeriesDates
+					)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3 Benchmark Comparison
+		lineageTag: b92c5436-6a41-5b5f-95cc-37138fdad2d8
+
+	/// Total return minus SPY total return over the same dates (active return).
+	measure 'Excess Return vs Benchmark' = [Total Return] - [Benchmark Return]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3 Benchmark Comparison
+		lineageTag: 9fb920bb-9816-5d36-a341-ccb1546923b0
+
+	/// CAGR minus SPY CAGR over the same dates.
+	measure 'Excess CAGR vs Benchmark' =
+			VAR Sessions = [Trading Sessions]
+			RETURN
+				IF (
+					Sessions > 0,
+					[CAGR] - ( POWER ( 1 + [Benchmark Return], 252 / Sessions ) - 1 )
+				)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3 Benchmark Comparison
+		lineageTag: 49024fdf-1fcb-52ed-baee-5472eb724190
+
+	/// Sensitivity to SPY: 1 moves with the market, 0.5 half as much, below 0 opposite.
+	measure 'Beta vs Benchmark' =
+			IF (
+				[Valid Selection],
+				CALCULATE ( [Base Beta], KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			)
+		formatString: 0.00
+		displayFolder: 3 Benchmark Comparison
+		lineageTag: b23aee64-7dd4-5901-9a29-89c266c88530
+
+	/// How consistently the series moves with SPY, from -1 to 1.
+	measure 'Correlation with Benchmark' =
+			IF (
+				[Valid Selection],
+				VAR Pairs =
+					CALCULATETABLE (
+						ADDCOLUMNS (
+							SUMMARIZE ( Returns, 'Date'[Date] ),
+							"@Series", [Base Return],
+							"@Benchmark", [Base Benchmark Return]
+						),
+						KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) )
+					)
+				VAR MeanSeries = AVERAGEX ( Pairs, [@Series] )
+				VAR MeanBenchmark = AVERAGEX ( Pairs, [@Benchmark] )
+				VAR Covariation = SUMX ( Pairs, ( [@Series] - MeanSeries ) * ( [@Benchmark] - MeanBenchmark ) )
+				VAR SeriesVariation = SUMX ( Pairs, ( [@Series] - MeanSeries ) ^ 2 )
+				VAR BenchmarkVariation = SUMX ( Pairs, ( [@Benchmark] - MeanBenchmark ) ^ 2 )
+				RETURN
+					DIVIDE ( Covariation, SQRT ( SeriesVariation * BenchmarkVariation ) )
+			)
+		formatString: 0.00
+		displayFolder: 3 Benchmark Comparison
+		lineageTag: cb11532f-e258-5310-8889-b650791b632c
+
+	/// Annualised standard deviation of the daily difference from SPY.
+	measure 'Tracking Error' =
+			IF (
+				[Valid Selection],
+				VAR Differences =
+					CALCULATETABLE (
+						ADDCOLUMNS (
+							SUMMARIZE ( Returns, 'Date'[Date] ),
+							"@Difference", [Base Return] - [Base Benchmark Return]
+						),
+						KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) )
+					)
+				RETURN
+					IF ( COUNTROWS ( Differences ) >= 2, STDEVX.S ( Differences, [@Difference] ) * SQRT ( 252 ) )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3 Benchmark Comparison
+		lineageTag: dfc71884-f451-5917-91fe-340ab3763fe3
+
+	/// Average annual return difference from SPY divided by tracking error. Blank for SPY itself.
+	measure 'Information Ratio' =
+			IF (
+				[Valid Selection],
+				VAR MeanDifference =
+					CALCULATE (
+						AVERAGEX (
+							SUMMARIZE ( Returns, 'Date'[Date] ),
+							[Base Return] - [Base Benchmark Return]
+						),
+						KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) )
+					)
+				RETURN
+					DIVIDE ( MeanDifference * 252, [Tracking Error] )
+			)
+		formatString: 0.00
+		displayFolder: 3 Benchmark Comparison
+		lineageTag: b132cd1b-50d1-5f36-9e51-ca6c426cb2d1
+
+	/// Compounded return from the start of the calendar month to the as-of date (never before the common inception).
+	measure 'MTD Return' =
+			VAR AsOf = [As-Of Date]
+			VAR FirstAllowed = [Common Inception]
+			RETURN
+				IF (
+					[Valid Selection] && NOT ISBLANK ( AsOf ),
+					CALCULATE (
+						CALCULATE (
+							[Base Compound Return],
+							FILTER ( DATESMTD ( 'Date'[Date] ), 'Date'[Date] >= FirstAllowed )
+						),
+						'Date'[Date] = AsOf
+					)
+				)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 4 Rolling and Time Intelligence
+		lineageTag: 88c27f80-e41d-535c-8405-08f80af6038f
+
+	/// Compounded return from the start of the calendar quarter to the as-of date (never before the common inception).
+	measure 'QTD Return' =
+			VAR AsOf = [As-Of Date]
+			VAR FirstAllowed = [Common Inception]
+			RETURN
+				IF (
+					[Valid Selection] && NOT ISBLANK ( AsOf ),
+					CALCULATE (
+						CALCULATE (
+							[Base Compound Return],
+							FILTER ( DATESQTD ( 'Date'[Date] ), 'Date'[Date] >= FirstAllowed )
+						),
+						'Date'[Date] = AsOf
+					)
+				)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 4 Rolling and Time Intelligence
+		lineageTag: 2af7c29f-3208-540d-8302-bda80e3e785f
+
+	/// Compounded return from the start of the calendar year to the as-of date (never before the common inception).
+	measure 'YTD Return' =
+			VAR AsOf = [As-Of Date]
+			VAR FirstAllowed = [Common Inception]
+			RETURN
+				IF (
+					[Valid Selection] && NOT ISBLANK ( AsOf ),
+					CALCULATE (
+						CALCULATE (
+							[Base Compound Return],
+							FILTER ( DATESYTD ( 'Date'[Date] ), 'Date'[Date] >= FirstAllowed )
+						),
+						'Date'[Date] = AsOf
+					)
+				)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 4 Rolling and Time Intelligence
+		lineageTag: 7f5b80ec-7ee1-5026-990f-929b761d4367
+
+	/// Compounded return of the last 252 sessions (about one year). Blank until 252 returns exist.
+	measure 'Rolling Return (252D)' =
+			VAR LastSession = [As-Of Session]
+			RETURN
+				IF (
+					[Valid Selection] && NOT ISBLANK ( LastSession ),
+					CALCULATE (
+						IF ( COUNTROWS ( Returns ) = 252, [Base Compound Return] ),
+						REMOVEFILTERS ( 'Date' ),
+						'Date'[Trading Day Index] > LastSession - 252 && 'Date'[Trading Day Index] <= LastSession
+					)
+				)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 4 Rolling and Time Intelligence
+		lineageTag: 81064cba-a57a-58a1-b100-c925ec3dba24
+
+	/// Annualised volatility of the last 63 sessions (about one quarter). Blank until 63 returns exist.
+	measure 'Rolling Volatility (63D)' =
+			VAR LastSession = [As-Of Session]
+			RETURN
+				IF (
+					[Valid Selection] && NOT ISBLANK ( LastSession ),
+					CALCULATE (
+						IF ( COUNTROWS ( Returns ) = 63, [Base Volatility] ),
+						REMOVEFILTERS ( 'Date' ),
+						'Date'[Trading Day Index] > LastSession - 63 && 'Date'[Trading Day Index] <= LastSession
+					)
+				)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 4 Rolling and Time Intelligence
+		lineageTag: bc208f4e-d5d9-564b-8051-953ec23e590c
+
+	/// Annualised volatility of the last 252 sessions (about one year). Blank until 252 returns exist.
+	measure 'Rolling Volatility (252D)' =
+			VAR LastSession = [As-Of Session]
+			RETURN
+				IF (
+					[Valid Selection] && NOT ISBLANK ( LastSession ),
+					CALCULATE (
+						IF ( COUNTROWS ( Returns ) = 252, [Base Volatility] ),
+						REMOVEFILTERS ( 'Date' ),
+						'Date'[Trading Day Index] > LastSession - 252 && 'Date'[Trading Day Index] <= LastSession
+					)
+				)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 4 Rolling and Time Intelligence
+		lineageTag: dea12b5c-559e-5503-91fd-a56b5594a477
+
+	/// Beta to SPY over the last 63 sessions (about one quarter). Blank until 63 returns exist.
+	measure 'Rolling Beta (63D)' =
+			VAR LastSession = [As-Of Session]
+			RETURN
+				IF (
+					[Valid Selection] && NOT ISBLANK ( LastSession ),
+					CALCULATE (
+						IF ( COUNTROWS ( Returns ) = 63, [Base Beta] ),
+						REMOVEFILTERS ( 'Date' ),
+						'Date'[Trading Day Index] > LastSession - 63 && 'Date'[Trading Day Index] <= LastSession
+					)
+				)
+		formatString: 0.00
+		displayFolder: 4 Rolling and Time Intelligence
+		lineageTag: f67e9ef5-69e4-5d4c-bcc3-ec47e26b1e9d
+
+	/// Beta to SPY over the last 252 sessions (about one year). Blank until 252 returns exist.
+	measure 'Rolling Beta (252D)' =
+			VAR LastSession = [As-Of Session]
+			RETURN
+				IF (
+					[Valid Selection] && NOT ISBLANK ( LastSession ),
+					CALCULATE (
+						IF ( COUNTROWS ( Returns ) = 252, [Base Beta] ),
+						REMOVEFILTERS ( 'Date' ),
+						'Date'[Trading Day Index] > LastSession - 252 && 'Date'[Trading Day Index] <= LastSession
+					)
+				)
+		formatString: 0.00
+		displayFolder: 4 Rolling and Time Intelligence
+		lineageTag: 7b3d70b1-b6ec-529b-be64-1a9b462e4c5d
+
+	/// Share of the portfolio held in the selected assets: latest month-end holding for strategies, fixed weight for reference portfolios. Blank for single ETFs.
+	measure 'Portfolio Weight' =
+			VAR PortfolioType = SELECTEDVALUE ( Series[Series Type] )
+			VAR LastMonthEnd =
+				CALCULATE ( MAX ( 'Strategy Month-End Weights'[Date] ), REMOVEFILTERS ( Asset ), KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			RETURN
+				IF (
+					[Valid Selection],
+					SWITCH (
+						PortfolioType,
+						"Strategy",
+							CALCULATE (
+								SUM ( 'Strategy Month-End Weights'[Weight] ),
+								'Strategy Month-End Weights'[Date] = LastMonthEnd
+							),
+						"Reference portfolio", SUM ( 'Reference Portfolio Weights'[Weight] )
+					)
+				)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Portfolio
+		lineageTag: b867f469-c78d-53a0-b8ef-99b70451d048
+
+	/// Weight the strategy decided on at its latest signal date in the period (traded the next session).
+	measure 'Strategy Target Weight' =
+			VAR LastSignal =
+				CALCULATE ( MAX ( 'Strategy Target Weights'[Signal Date] ), REMOVEFILTERS ( Asset ), KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			RETURN
+				IF (
+					[Valid Selection] && NOT ISBLANK ( LastSignal ),
+					CALCULATE (
+						SUM ( 'Strategy Target Weights'[Target Weight] ),
+						'Strategy Target Weights'[Signal Date] = LastSignal
+					)
+				)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Portfolio
+		lineageTag: fef2bdb0-b0fe-5513-a429-dc5bd42afdde
+
+	/// Weight x average annual return of each asset. Adds up to the portfolio's Average Annual Return. Reference portfolios only.
+	measure 'Asset Return Contribution' =
+			VAR Period = DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] )
+			RETURN
+				IF (
+					[Valid Selection] && SELECTEDVALUE ( Series[Series Type] ) = "Reference portfolio",
+					SUMX (
+						VALUES ( Asset[Asset Key] ),
+						VAR ThisAsset = Asset[Asset Key]
+						VAR AssetWeight = CALCULATE ( SUM ( 'Reference Portfolio Weights'[Weight] ) )
+						VAR AssetAnnualReturn =
+							CALCULATE (
+								AVERAGE ( Returns[Return] ) * 252,
+								REMOVEFILTERS ( Series ),
+								Series[Series Key] = ThisAsset,
+								KEEPFILTERS ( Period )
+							)
+						RETURN AssetWeight * AssetAnnualReturn
+					)
+				)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 5 Portfolio
+		lineageTag: d87c0323-7007-5862-997f-68dc5a63500a
+
+	/// Part of the portfolio's annualised volatility caused by each asset. Adds up to Annualized Volatility. Reference portfolios only.
+	measure 'Asset Risk Contribution' =
+			VAR Period = DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] )
+			RETURN
+				IF (
+					[Valid Selection] && SELECTEDVALUE ( Series[Series Type] ) = "Reference portfolio",
+					SUMX (
+						VALUES ( Asset[Asset Key] ),
+						VAR ThisAsset = Asset[Asset Key]
+						VAR AssetWeight = CALCULATE ( SUM ( 'Reference Portfolio Weights'[Weight] ) )
+						VAR Pairs =
+							CALCULATETABLE (
+								ADDCOLUMNS (
+									SUMMARIZE ( Returns, 'Date'[Date] ),
+									"@Portfolio", [Base Return],
+									"@Asset", CALCULATE ( [Base Return], REMOVEFILTERS ( Series ), Series[Series Key] = ThisAsset )
+								),
+								KEEPFILTERS ( Period )
+							)
+						VAR MeanPortfolio = AVERAGEX ( Pairs, [@Portfolio] )
+						VAR MeanAsset = AVERAGEX ( Pairs, [@Asset] )
+						VAR Covariation = SUMX ( Pairs, ( [@Portfolio] - MeanPortfolio ) * ( [@Asset] - MeanAsset ) )
+						VAR PortfolioVariation = SUMX ( Pairs, ( [@Portfolio] - MeanPortfolio ) ^ 2 )
+						RETURN
+							DIVIDE ( AssetWeight * Covariation, SQRT ( PortfolioVariation * ( COUNTROWS ( Pairs ) - 1 ) ) ) * SQRT ( 252 )
+					)
+				)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 5 Portfolio
+		lineageTag: 97952927-5640-5e1b-8db2-9a92df0ecc1b
+
+	/// Asset risk contribution as a share of total portfolio volatility. Adds up to 100%. Reference portfolios only.
+	measure 'Asset Risk Share' = DIVIDE ( [Asset Risk Contribution], [Annualized Volatility] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Portfolio
+		lineageTag: 93fd7904-89df-57c2-9208-75a506ca50f6
+
+	/// Share of risk each asset was expected to cause when the strategy set its latest target weights.
+	measure 'Strategy Expected Risk Share' =
+			VAR LastSignal =
+				CALCULATE ( MAX ( 'Strategy Target Weights'[Signal Date] ), REMOVEFILTERS ( Asset ), KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			RETURN
+				IF (
+					[Valid Selection] && NOT ISBLANK ( LastSignal ),
+					CALCULATE (
+						SUM ( 'Strategy Target Weights'[Ex-Ante Risk Contribution] ),
+						'Strategy Target Weights'[Signal Date] = LastSignal
+					)
+				)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Portfolio
+		lineageTag: 23606893-6628-5d7a-94d0-9e41f8d35d6d
+
+	/// Sum of traded weights in the period. 100% means the portfolio value was traded once; includes the initial purchase. Strategies only.
+	measure 'Total Turnover' =
+			IF (
+				[Valid Selection],
+				CALCULATE ( SUM ( Returns[Turnover] ), KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6 Trading Costs
+		lineageTag: ac9f37d2-7a8d-526a-b3a6-1c7efdcbcfc3
+
+	/// Turnover per 252-session year. Strategies only.
+	measure 'Annualized Turnover' = DIVIDE ( [Total Turnover], [Trading Sessions] ) * 252
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6 Trading Costs
+		lineageTag: 3764dcea-c5b8-515a-92fe-06dc100369a2
+
+	/// Sum of trading costs as a share of portfolio value (10 basis points per unit of turnover). Strategies only.
+	measure 'Total Transaction Costs' =
+			IF (
+				[Valid Selection],
+				CALCULATE ( SUM ( Returns[Transaction Cost] ), KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			)
+		formatString: 0.000%
+		displayFolder: 6 Trading Costs
+		lineageTag: a12b65c4-51d6-57be-a958-5705128bb8d5
+
+	/// CAGR before costs minus CAGR after costs. Strategies only.
+	measure 'Annual Cost Drag' =
+			VAR Sessions = [Trading Sessions]
+			VAR GrossGrowth =
+				CALCULATE ( PRODUCTX ( Returns, 1 + Returns[Gross Return] ), KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			RETURN
+				IF (
+					NOT ISBLANK ( [Total Turnover] ),
+					POWER ( GrossGrowth, 252 / Sessions ) - 1 - [CAGR]
+				)
+		formatString: 0.000%
+		displayFolder: 6 Trading Costs
+		lineageTag: e66c66ca-a97e-5b3e-815a-57a3bef63d4d
+
+	/// Number of daily returns behind the result.
+	measure 'Trading Sessions' =
+			IF (
+				[Valid Selection],
+				CALCULATE ( COUNTROWS ( Returns ), KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			)
+		formatString: #,0
+		displayFolder: 7 Selection Info
+		lineageTag: 201d8803-cd82-5b67-ab26-e48aa381ff8d
+
+	/// First and last return date and number of sessions actually used. Put this next to every comparison.
+	measure 'Period Shown' =
+			VAR Sessions = [Trading Sessions]
+			VAR FirstDay = CALCULATE ( MIN ( Returns[Date] ), KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			VAR LastDay = [As-Of Date]
+			RETURN
+				IF (
+					Sessions > 0,
+					FORMAT ( FirstDay, "yyyy-mm-dd" ) & " to " & FORMAT ( LastDay, "yyyy-mm-dd" )
+						& " (" & FORMAT ( Sessions, "#,0" ) & " sessions)"
+				)
+		displayFolder: 7 Selection Info
+		lineageTag: e6d132c3-92d4-5e23-84a0-ed1d781a22dc
+
+	/// Explains why results are blank, or returns OK.
+	measure 'Selection Status' =
+			SWITCH (
+				TRUE (),
+				ISEMPTY ( Series ), "No series matches the filters",
+				NOT HASONEVALUE ( Series[Series Key] ), "Select one series (" & COUNTROWS ( Series ) & " in selection)",
+				ISFILTERED ( 'Analysis Window' ) && NOT HASONEVALUE ( 'Analysis Window'[Window Code] ), "Select one analysis window",
+				ISFILTERED ( 'Stress Period' ) && NOT HASONEVALUE ( 'Stress Period'[Stress Code] ), "Select one stress period",
+				ISBLANK ( [Trading Sessions] ), "No returns in the selected period",
+				"OK"
+			)
+		displayFolder: 7 Selection Info
+		lineageTag: b1e71e95-9d6f-5bd7-9e6c-d93157d6b47c
+
+	/// TRUE when exactly one series and at most one analysis window and one stress period apply. Guards every result against combining unrelated returns.
+	measure 'Valid Selection' =
+			HASONEVALUE ( Series[Series Key] )
+				&& NOT ( ISFILTERED ( 'Analysis Window' ) && NOT HASONEVALUE ( 'Analysis Window'[Window Code] ) )
+				&& NOT ( ISFILTERED ( 'Stress Period' ) && NOT HASONEVALUE ( 'Stress Period'[Stress Code] ) )
+		isHidden
+		displayFolder: Helpers
+		lineageTag: a5714d90-89ca-5b58-be79-5725ae02bb54
+
+	/// First strategy return date (2015-01-05) when any strategy is part of the comparison, otherwise blank. Keeps strategies, portfolios and ETFs on the same start date.
+	measure 'Common Inception' =
+			IF (
+				NOT ISEMPTY ( FILTER ( ALLSELECTED ( Series ), Series[Series Type] = "Strategy" ) ),
+				CALCULATE ( MIN ( Returns[Date] ), REMOVEFILTERS ( ), Series[Series Type] = "Strategy" )
+			)
+		formatString: yyyy-mm-dd
+		isHidden
+		displayFolder: Helpers
+		lineageTag: 55b0e6e9-ab7e-526d-92b6-a1c68e487491
+
+	/// Latest of: selected window start, day after the selected stress peak, common inception. Blank = no restriction.
+	measure 'Period Start' =
+			VAR WindowStart = IF ( ISFILTERED ( 'Analysis Window' ), MIN ( 'Analysis Window'[Window Start] ) )
+			VAR StressStart = IF ( ISFILTERED ( 'Stress Period' ), MIN ( 'Stress Period'[Peak Date] ) + 1 )
+			RETURN
+				MAXX ( { WindowStart, StressStart, [Common Inception] }, [Value] )
+		formatString: yyyy-mm-dd
+		isHidden
+		displayFolder: Helpers
+		lineageTag: 2cc946d1-ef85-5eeb-ae75-33c11bf43ba4
+
+	/// Earliest of: selected window end, selected stress trough. Blank = no restriction.
+	measure 'Period End' =
+			VAR WindowEnd = IF ( ISFILTERED ( 'Analysis Window' ), MAX ( 'Analysis Window'[Window End] ) )
+			VAR StressEnd = IF ( ISFILTERED ( 'Stress Period' ), MAX ( 'Stress Period'[Trough Date] ) )
+			RETURN
+				MINX ( FILTER ( { WindowEnd, StressEnd }, NOT ISBLANK ( [Value] ) ), [Value] )
+		formatString: yyyy-mm-dd
+		isHidden
+		displayFolder: Helpers
+		lineageTag: 2974de2d-6216-5f20-ba10-b9bfc8a84f7e
+
+	/// Last date with a return in the current context and period. Rolling and to-date measures look back from here.
+	measure 'As-Of Date' = CALCULATE ( MAX ( Returns[Date] ), KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+		formatString: yyyy-mm-dd
+		isHidden
+		displayFolder: Helpers
+		lineageTag: 376553b3-b346-5e28-a11e-4855d69b5941
+
+	/// Trading-day number of the as-of date (1 = 2012-01-03).
+	measure 'As-Of Session' =
+			VAR AsOf = [As-Of Date]
+			RETURN
+				CALCULATE ( MAX ( 'Date'[Trading Day Index] ), REMOVEFILTERS ( 'Date' ), 'Date'[Date] = AsOf )
+		formatString: 0
+		isHidden
+		displayFolder: Helpers
+		lineageTag: 1131a353-c4e6-5348-a30d-f2e17a88309c
+
+	/// Sum of Returns[Return]. Only used inside iterators, where one series and one date are in context.
+	measure 'Base Return' = SUM ( Returns[Return] )
+		formatString: 0.00%;-0.00%;0.00%
+		isHidden
+		displayFolder: Helpers
+		lineageTag: 4213eb4e-14ef-5901-b2c4-bc78bb1de675
+
+	/// SPY daily return for the date in context, whichever series is selected.
+	measure 'Base Benchmark Return' = CALCULATE ( [Base Return], REMOVEFILTERS ( Series ), Series[Is Benchmark] = TRUE () )
+		formatString: 0.00%;-0.00%;0.00%
+		isHidden
+		displayFolder: Helpers
+		lineageTag: 0bcc4840-71d0-5d8f-bac3-3b6487dac880
+
+	/// T-bill daily return for the date in context.
+	measure 'Base Risk-Free Return' = SUM ( 'Risk-Free Rate'[Risk-Free Daily Return] )
+		formatString: 0.0000%
+		isHidden
+		displayFolder: Helpers
+		lineageTag: 4f058323-78b1-547f-a8e3-4d0a681dd2e4
+
+	/// Compounded return of the rows in context, without the period rules.
+	measure 'Base Compound Return' = IF ( NOT ISEMPTY ( Returns ), PRODUCTX ( Returns, 1 + Returns[Return] ) - 1 )
+		formatString: 0.00%;-0.00%;0.00%
+		isHidden
+		displayFolder: Helpers
+		lineageTag: 0e4a6827-39e3-523c-b362-cf24b193f752
+
+	/// Annualised sample standard deviation of the rows in context, without the period rules. Needs at least two returns.
+	measure 'Base Volatility' = IF ( COUNTROWS ( Returns ) >= 2, STDEVX.S ( Returns, Returns[Return] ) * SQRT ( 252 ) )
+		formatString: 0.00%;-0.00%;0.00%
+		isHidden
+		displayFolder: Helpers
+		lineageTag: c2d760d9-33fe-5b79-b1aa-2458bb59e93d
+
+	/// Covariance with SPY divided by the variance of SPY for the dates in context, without the period rules.
+	measure 'Base Beta' =
+			VAR Pairs =
+				ADDCOLUMNS (
+					SUMMARIZE ( Returns, 'Date'[Date] ),
+					"@Series", [Base Return],
+					"@Benchmark", [Base Benchmark Return]
+				)
+			VAR MeanSeries = AVERAGEX ( Pairs, [@Series] )
+			VAR MeanBenchmark = AVERAGEX ( Pairs, [@Benchmark] )
+			VAR Covariation = SUMX ( Pairs, ( [@Series] - MeanSeries ) * ( [@Benchmark] - MeanBenchmark ) )
+			VAR BenchmarkVariation = SUMX ( Pairs, ( [@Benchmark] - MeanBenchmark ) ^ 2 )
+			RETURN
+				DIVIDE ( Covariation, BenchmarkVariation )
+		formatString: 0.00
+		isHidden
+		displayFolder: Helpers
+		lineageTag: 82b7052d-0c9b-5a89-be0d-52514b528689
+
+	/// Volatility predicted for the next 21 sessions by the selected model. Over several forecasts: their average.
+	measure 'Forecast Volatility' =
+			IF (
+				[Valid Selection] && HASONEVALUE ( 'Forecast Model'[Model Code] ),
+				CALCULATE ( AVERAGE ( 'Volatility Forecasts'[Forecast Value] ), KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 8 Predictive Analytics
+		lineageTag: 2bc74975-2d07-5c0d-9c69-54c7acfda427
+
+	/// Volatility that actually occurred in the 21 sessions after the forecast was made.
+	measure 'Realized Volatility (Next 21D)' =
+			IF (
+				[Valid Selection],
+				CALCULATE ( AVERAGE ( 'Volatility Forecasts'[Realized Value] ), KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 8 Predictive Analytics
+		lineageTag: e889f3b7-e422-5633-9d61-189c5a409f5f
+
+	/// Mean absolute error: the typical size of a forecast miss, in volatility points. Lower is better.
+	measure 'Forecast MAE' =
+			IF (
+				[Valid Selection] && HASONEVALUE ( 'Forecast Model'[Model Code] ),
+				CALCULATE (
+					AVERAGEX (
+						'Volatility Forecasts',
+						ABS ( 'Volatility Forecasts'[Forecast Value] - 'Volatility Forecasts'[Realized Value] )
+					),
+					KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) )
+				)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 8 Predictive Analytics
+		lineageTag: 636b186c-6af5-52db-841c-a7560b6b4546
+
+	/// Root mean squared error: like MAE, but large misses count more. Lower is better.
+	measure 'Forecast RMSE' =
+			IF (
+				[Valid Selection] && HASONEVALUE ( 'Forecast Model'[Model Code] ),
+				VAR MeanSquaredError =
+					CALCULATE (
+						AVERAGEX (
+							'Volatility Forecasts',
+							( 'Volatility Forecasts'[Forecast Value] - 'Volatility Forecasts'[Realized Value] ) ^ 2
+						),
+						KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) )
+					)
+				RETURN
+					IF ( NOT ISBLANK ( MeanSquaredError ), SQRT ( MeanSquaredError ) )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 8 Predictive Analytics
+		lineageTag: 74dcc1a9-68eb-50e6-8bef-e769acb33f67
+
+	/// Average forecast minus realized volatility. Positive means the model predicted too much risk.
+	measure 'Forecast Bias' =
+			IF (
+				[Valid Selection] && HASONEVALUE ( 'Forecast Model'[Model Code] ),
+				CALCULATE (
+					AVERAGEX (
+						'Volatility Forecasts',
+						'Volatility Forecasts'[Forecast Value] - 'Volatility Forecasts'[Realized Value]
+					),
+					KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) )
+				)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 8 Predictive Analytics
+		lineageTag: a2f59dec-da8f-52ae-b171-c4f64a36a098
+
+	/// Loss limit for one day, calculated from the 252 returns before it. Expected to be broken on 5% of days. Blank when several days are in context.
+	measure 'VaR Forecast 95%' =
+			IF (
+				[Valid Selection] && HASONEVALUE ( 'Date'[Date] ),
+				CALCULATE ( SUM ( 'VaR Backtest'[VaR 95% Value] ), KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 8 Predictive Analytics
+		lineageTag: 1ca7ca19-7555-5d03-9a98-7f4d9db4473e
+
+	/// Number of days with a return below the 95% VaR forecast. Zero when tested but never broken, blank when not tested.
+	measure 'VaR Breaches 95%' =
+			IF (
+				[Valid Selection],
+				CALCULATE (
+					IF (
+						NOT ISEMPTY ( 'VaR Backtest' ),
+						COUNTROWS ( FILTER ( 'VaR Backtest', 'VaR Backtest'[Is Breach 95%] ) ) + 0
+					),
+					KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) )
+				)
+			)
+		formatString: #,0
+		displayFolder: 8 Predictive Analytics
+		lineageTag: d97f8990-9af7-59b0-a21b-14b291f9e21e
+
+	/// Share of tested days with a breach. A well-calibrated 95% VaR gives about 5%.
+	measure 'VaR Breach Rate 95%' =
+			VAR TestedDays = CALCULATE ( COUNTROWS ( 'VaR Backtest' ), KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			RETURN
+				DIVIDE ( [VaR Breaches 95%], TestedDays )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 8 Predictive Analytics
+		lineageTag: 55634d2a-f366-5573-a8f1-97e273c0d9c2
+
+	/// Probability of a breach count at least this unusual if the true rate were 5%. Below 0.05: the VaR is probably miscalibrated.
+	measure 'Kupiec p-Value 95%' =
+			VAR ExpectedRate = 0.05
+			VAR Breaches = [VaR Breaches 95%]
+			VAR TestedDays = CALCULATE ( COUNTROWS ( 'VaR Backtest' ), KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			VAR ActualRate = DIVIDE ( Breaches, TestedDays )
+			VAR LogIfExpected = Breaches * LN ( ExpectedRate ) + ( TestedDays - Breaches ) * LN ( 1 - ExpectedRate )
+			VAR LogIfActual =
+				IF ( Breaches > 0, Breaches * LN ( ActualRate ) )
+					+ IF ( Breaches < TestedDays, ( TestedDays - Breaches ) * LN ( 1 - ActualRate ) )
+			RETURN
+				IF (
+					NOT ISBLANK ( Breaches ),
+					CHISQ.DIST.RT ( MAX ( 2 * ( LogIfActual - LogIfExpected ), 0 ), 1 )
+				)
+		formatString: 0.0000
+		displayFolder: 8 Predictive Analytics
+		lineageTag: d0746ba8-b3b2-5419-b465-51dcc4c5341e
+
+	/// Loss limit for one day, calculated from the 252 returns before it. Expected to be broken on 1% of days. Blank when several days are in context.
+	measure 'VaR Forecast 99%' =
+			IF (
+				[Valid Selection] && HASONEVALUE ( 'Date'[Date] ),
+				CALCULATE ( SUM ( 'VaR Backtest'[VaR 99% Value] ), KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 8 Predictive Analytics
+		lineageTag: e84a47be-e49c-5b16-87ee-fcee7dd7f6f1
+
+	/// Number of days with a return below the 99% VaR forecast. Zero when tested but never broken, blank when not tested.
+	measure 'VaR Breaches 99%' =
+			IF (
+				[Valid Selection],
+				CALCULATE (
+					IF (
+						NOT ISEMPTY ( 'VaR Backtest' ),
+						COUNTROWS ( FILTER ( 'VaR Backtest', 'VaR Backtest'[Is Breach 99%] ) ) + 0
+					),
+					KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) )
+				)
+			)
+		formatString: #,0
+		displayFolder: 8 Predictive Analytics
+		lineageTag: 8bf3986b-b762-51c7-b739-0f91839531c2
+
+	/// Share of tested days with a breach. A well-calibrated 99% VaR gives about 1%.
+	measure 'VaR Breach Rate 99%' =
+			VAR TestedDays = CALCULATE ( COUNTROWS ( 'VaR Backtest' ), KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			RETURN
+				DIVIDE ( [VaR Breaches 99%], TestedDays )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 8 Predictive Analytics
+		lineageTag: f2e8d3f1-7145-5a76-b566-476ffeabff8b
+
+	/// Probability of a breach count at least this unusual if the true rate were 1%. Below 0.05: the VaR is probably miscalibrated.
+	measure 'Kupiec p-Value 99%' =
+			VAR ExpectedRate = 0.01
+			VAR Breaches = [VaR Breaches 99%]
+			VAR TestedDays = CALCULATE ( COUNTROWS ( 'VaR Backtest' ), KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			VAR ActualRate = DIVIDE ( Breaches, TestedDays )
+			VAR LogIfExpected = Breaches * LN ( ExpectedRate ) + ( TestedDays - Breaches ) * LN ( 1 - ExpectedRate )
+			VAR LogIfActual =
+				IF ( Breaches > 0, Breaches * LN ( ActualRate ) )
+					+ IF ( Breaches < TestedDays, ( TestedDays - Breaches ) * LN ( 1 - ActualRate ) )
+			RETURN
+				IF (
+					NOT ISBLANK ( Breaches ),
+					CHISQ.DIST.RT ( MAX ( 2 * ( LogIfActual - LogIfExpected ), 0 ), 1 )
+				)
+		formatString: 0.0000
+		displayFolder: 8 Predictive Analytics
+		lineageTag: eec4b052-4423-5af8-817a-41efb6a1781f
+
+	/// Explains blank forecast results: wrong selection, no model chosen, or a series without forecasts.
+	measure 'Forecast Status' =
+			VAR Forecasts = CALCULATE ( COUNTROWS ( 'Volatility Forecasts' ), KEEPFILTERS ( DATESBETWEEN ( 'Date'[Date], [Period Start], [Period End] ) ) )
+			RETURN
+				SWITCH (
+					TRUE (),
+					NOT [Valid Selection], [Selection Status],
+					SELECTEDVALUE ( Series[Series Type] ) = "Strategy", "Forecasts cover ETFs and reference portfolios only",
+					ISBLANK ( Forecasts ), "No forecast starts in the selected period",
+					NOT HASONEVALUE ( 'Forecast Model'[Model Code] ), "Select one forecast model",
+					"OK"
+				)
+		displayFolder: 8 Predictive Analytics
+		lineageTag: 767cd0c2-8b4f-56cf-9c3e-42fc024e2e77
+
+	/// Average annual return of one point on the frontier chart. In-sample points are illustrative, not forecasts.
+	measure 'Frontier Average Return' =
+			IF (
+				HASONEVALUE ( 'Frontier Portfolio'[Point Key] ),
+				SUM ( 'Frontier Portfolio'[Average Return Value] )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 9 Efficient Frontier
+		lineageTag: ee00d152-6b52-5520-a822-d06b84236918
+
+	/// Annualised volatility of one point on the frontier chart.
+	measure 'Frontier Volatility' =
+			IF (
+				HASONEVALUE ( 'Frontier Portfolio'[Point Key] ),
+				SUM ( 'Frontier Portfolio'[Volatility Value] )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 9 Efficient Frontier
+		lineageTag: 6d0b1b99-1a1a-5e9b-88ae-9580542b7676
+
+	/// Average return above the T-bill rate per unit of volatility for one point on the frontier chart.
+	measure 'Frontier Sharpe Ratio' =
+			IF (
+				HASONEVALUE ( 'Frontier Portfolio'[Point Key] ),
+				SUM ( 'Frontier Portfolio'[Sharpe Ratio Value] )
+			)
+		formatString: 0.00
+		displayFolder: 9 Efficient Frontier
+		lineageTag: c893c05c-ca27-58de-a6d4-90ccfcb67cd4
+
+	/// Weight of the selected assets in one frontier portfolio (at most 40% per ETF). Blank for single ETFs and strategies.
+	measure 'Frontier Weight' =
+			IF (
+				HASONEVALUE ( 'Frontier Portfolio'[Point Key] ),
+				SUM ( 'Frontier Weights'[Weight] )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 9 Efficient Frontier
+		lineageTag: ad1166fb-6228-53c8-a485-d2729d254d93
+
+	/// Value of 10,000 USD in SPY over the same dates as the selected series. Use next to Growth of $10,000.
+	measure 'Benchmark Growth of $10,000' =
+			VAR AsOf = [As-Of Date]
+			VAR FirstSelected = CALCULATE ( MIN ( Returns[Date] ), ALLSELECTED ( 'Date' ) )
+			VAR StartDate = MAX ( FirstSelected, [Period Start] )
+			RETURN
+				IF (
+					[Valid Selection] && NOT ISBLANK ( AsOf ),
+					10000
+						* ( 1
+							+ CALCULATE (
+								[Base Compound Return],
+								REMOVEFILTERS ( Series ),
+								Series[Is Benchmark] = TRUE (),
+								REMOVEFILTERS ( 'Date' ),
+								'Date'[Date] >= StartDate && 'Date'[Date] <= AsOf
+							) )
+				)
+		formatString: $#,0
+		displayFolder: 10 Dashboard Display
+		lineageTag: f9bbffcb-cb29-5e3f-99a6-cd9461ebf02c
+
+	/// Correlation of two ETFs for one analysis window (calculated in Python). Blank unless one pair and one window are in context.
+	measure 'Pairwise Correlation' =
+			IF (
+				HASONEVALUE ( 'Analysis Window'[Window Code] )
+					&& HASONEVALUE ( 'Correlation Matrix'[Row Ticker] )
+					&& HASONEVALUE ( 'Correlation Matrix'[Column Ticker] ),
+				SUM ( 'Correlation Matrix'[Correlation] )
+			)
+		formatString: 0.00
+		displayFolder: 10 Dashboard Display
+		lineageTag: 1059a028-25ba-5089-8f51-32983cf6f479
+
+	/// Latest value of one macro series that was already published on the last selected day.
+	measure 'Macro Value' =
+			VAR LastDay = MAX ( 'Macro Point-in-Time'[Date] )
+			RETURN
+				IF (
+					HASONEVALUE ( 'Macro Series'[Macro Series Key] ),
+					CALCULATE ( SUM ( 'Macro Point-in-Time'[Value] ), 'Date'[Date] = LastDay )
+				)
+		formatString: 0.00
+		displayFolder: 10 Dashboard Display
+		lineageTag: 37c63d82-8257-5372-8dd8-3bc92f53dfd2
+
+	/// Change of the macro value against the value known one year earlier, in the unit of the series.
+	measure 'Macro Change (1Y)' =
+			VAR LastDay = MAX ( 'Macro Point-in-Time'[Date] )
+			VAR YearAgo =
+				CALCULATE (
+					MAX ( 'Macro Point-in-Time'[Date] ),
+					REMOVEFILTERS ( 'Date' ),
+					'Date'[Date] <= EDATE ( LastDay, -12 )
+				)
+			VAR ValueThen = CALCULATE ( SUM ( 'Macro Point-in-Time'[Value] ), REMOVEFILTERS ( 'Date' ), 'Date'[Date] = YearAgo )
+			RETURN
+				IF ( NOT ISBLANK ( [Macro Value] ) && NOT ISBLANK ( YearAgo ), [Macro Value] - ValueThen )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 10 Dashboard Display
+		lineageTag: 597d7adb-0bb9-57ae-9191-cf5defd76ef4
+
+	/// Date of the observation behind Macro Value (the period it describes).
+	measure 'Macro Observation' =
+			VAR LastDay = MAX ( 'Macro Point-in-Time'[Date] )
+			RETURN
+				IF (
+					HASONEVALUE ( 'Macro Series'[Macro Series Key] ),
+					CALCULATE ( MAX ( 'Macro Point-in-Time'[Observation Date] ), 'Date'[Date] = LastDay )
+				)
+		formatString: yyyy-mm-dd
+		displayFolder: 10 Dashboard Display
+		lineageTag: 4460c229-0637-534f-a466-78fc092256ea
+
+	/// Dates used when several series are compared on one page, including the common inception.
+	measure 'Comparison Period' =
+			VAR FirstDay = MAX ( MIN ( Returns[Date] ), [Period Start] )
+			VAR LastReturn = MAX ( Returns[Date] )
+			VAR LastDay = IF ( ISBLANK ( [Period End] ), LastReturn, MIN ( LastReturn, [Period End] ) )
+			RETURN
+				IF (
+					NOT ISBLANK ( LastReturn ) && FirstDay <= LastDay,
+					FORMAT ( FirstDay, "yyyy-mm-dd" ) & " to " & FORMAT ( LastDay, "yyyy-mm-dd" ),
+					"No returns in the selected period"
+				)
+		displayFolder: 10 Dashboard Display
+		lineageTag: c0816521-b0d2-5842-beed-7a217771b05f
+
+	/// First and last day of return data in the model, independent of the filters.
+	measure 'Data Coverage' =
+			"Daily data " & FORMAT ( CALCULATE ( MIN ( Returns[Date] ), REMOVEFILTERS () ), "yyyy-mm-dd" )
+				& " to " & FORMAT ( CALCULATE ( MAX ( Returns[Date] ), REMOVEFILTERS () ), "yyyy-mm-dd" )
+		displayFolder: 10 Dashboard Display
+		lineageTag: 0350a1c6-af7f-53e5-ac46-81636bc9d7d7
+
+	/// Dynamic chart title: growth of the selected series against SPY.
+	measure 'Title Growth' = "Growth of $10,000: " & SELECTEDVALUE ( Series[Short Name], "select one portfolio" ) & " vs SPY"
+		displayFolder: 10 Dashboard Display
+		lineageTag: d3188694-6fb4-5239-8fef-1546542ff1e5
+
+	/// Dynamic chart title: rolling volatility of the selected series.
+	measure 'Title Risk' = "Rolling volatility: " & SELECTEDVALUE ( Series[Short Name], "select one series" )
+		displayFolder: 10 Dashboard Display
+		lineageTag: 6e55d4ac-2965-5261-84e1-ab93251b91f6
+
+	/// Dynamic chart title: volatility forecast for the next 21 sessions against what happened.
+	measure 'Title Forecast' = "21-session volatility, forecast vs realized: " & SELECTEDVALUE ( Series[Short Name], "select one series" )
+		displayFolder: 10 Dashboard Display
+		lineageTag: 2ddb30b7-0f92-5488-8900-b1dacbc6dc51
+
+	/// Says whether the selection is a fixed-weight reference portfolio or a simulated trading strategy.
+	measure 'Portfolio Type Note' =
+			SWITCH (
+				SELECTEDVALUE ( Series[Series Type] ),
+				"Strategy", "Simulated strategy: monthly rebalancing, after trading costs",
+				"Reference portfolio", "Reference portfolio: fixed weights, rebalanced daily, no trading costs",
+				"ETF", "Single ETF",
+				"Select one portfolio"
+			)
+		displayFolder: 10 Dashboard Display
+		lineageTag: e0070ada-6825-5eb7-8198-b3b7d5cf4829
+
+	/// Explains the return contribution chart, including why it is blank for strategies.
+	measure 'Return Contribution Note' =
+			SWITCH (
+				SELECTEDVALUE ( Series[Series Type] ),
+				"Strategy", "Not available for strategies: daily weights are not stored. Choose a reference portfolio.",
+				"Reference portfolio", "Per year; adds up to the average annual return of " & FORMAT ( [Average Annual Return], "0.00%" ),
+				"Choose a reference portfolio"
+			)
+		displayFolder: 10 Dashboard Display
+		lineageTag: 77a9fa46-553a-51f8-b5c6-2f31b0e53240
+
+	/// Explains which kind of risk share is shown for the selection.
+	measure 'Risk Share Note' =
+			SWITCH (
+				SELECTEDVALUE ( Series[Series Type] ),
+				"Strategy", "Expected share when the latest weights were set; realized share not available",
+				"Reference portfolio", "Realized share of volatility in the selected period",
+				"Only for portfolios and strategies"
+			)
+		displayFolder: 10 Dashboard Display
+		lineageTag: ef0d07dc-6e36-58c8-9248-02ce97035e9b
+
+	/// How far the series is below its highest value so far, on the last day of the axis point (zero or negative).
+	measure Drawdown =
+			VAR AsOf = [As-Of Date]
+			VAR FirstSelected = CALCULATE ( MIN ( 'Date'[Date] ), ALLSELECTED ( 'Date' ) )
+			VAR StartDate = MAX ( FirstSelected, [Period Start] )
+			RETURN
+				IF (
+					[Valid Selection] && NOT ISBLANK ( AsOf ),
+					VAR Daily =
+						CALCULATETABLE (
+							SELECTCOLUMNS (
+								Returns,
+								"@Day", Returns[Date],
+								"@Month", EOMONTH ( Returns[Date], 0 ),
+								"@Growth", 1 + Returns[Return]
+							),
+							REMOVEFILTERS ( 'Date' ),
+							'Date'[Date] >= StartDate && 'Date'[Date] <= AsOf
+						)
+					VAR Monthly =
+						ADDCOLUMNS (
+							DISTINCT ( SELECTCOLUMNS ( Daily, "@M", [@Month] ) ),
+							"@MonthGrowth",
+								VAR ThisMonth = [@M]
+								RETURN PRODUCTX ( FILTER ( Daily, [@Month] = ThisMonth ), [@Growth] ),
+							"@MonthHigh",
+								VAR ThisMonth = [@M]
+								VAR Days = FILTER ( Daily, [@Month] = ThisMonth )
+								RETURN
+									MAXX (
+										Days,
+										VAR ThisDay = [@Day]
+										RETURN PRODUCTX ( FILTER ( Days, [@Day] <= ThisDay ), [@Growth] )
+									)
+						)
+					VAR Peaks =
+						ADDCOLUMNS (
+							Monthly,
+							"@Peak",
+								VAR ThisMonth = [@M]
+								RETURN COALESCE ( PRODUCTX ( FILTER ( Monthly, [@M] < ThisMonth ), [@MonthGrowth] ), 1 ) * [@MonthHigh]
+						)
+					RETURN
+						DIVIDE ( PRODUCTX ( Monthly, [@MonthGrowth] ), MAX ( 1, MAXX ( Peaks, [@Peak] ) ) ) - 1
+				)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 10 Dashboard Display
+		lineageTag: 047827af-bda6-518c-8c34-42461d0899f0
+
+	/// Volatility forecast of the EWMA model, whatever model is selected. For charts that show both models.
+	measure 'EWMA Forecast' = CALCULATE ( [Forecast Volatility], REMOVEFILTERS ( 'Forecast Model' ), 'Forecast Model'[Model Code] = "EWMA94" )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 10 Dashboard Display
+		lineageTag: 235a2815-4b81-58ce-bb35-f12fbb0a1010
+
+	/// Volatility forecast of the 63-day historical baseline, whatever model is selected. For charts that show both models.
+	measure 'Baseline Forecast' = CALCULATE ( [Forecast Volatility], REMOVEFILTERS ( 'Forecast Model' ), 'Forecast Model'[Model Code] = "HIST63" )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 10 Dashboard Display
+		lineageTag: a69cf200-8fe9-56a5-aabf-0e851d36c2a9
+
+	/// Reads the Kupiec test in words: OK, too many breaches or too few breaches (95% limit, 5% significance).
+	measure 'VaR Test Result 95%' =
+			VAR PValue = [Kupiec p-Value 95%]
+			RETURN
+				SWITCH (
+					TRUE (),
+					ISBLANK ( PValue ), BLANK (),
+					PValue >= 0.05, "OK",
+					[VaR Breach Rate 95%] > 0.05, "Too many",
+					"Too few"
+				)
+		displayFolder: 10 Dashboard Display
+		lineageTag: ca89be84-ce38-5e6b-959d-53b3e3769d93
+
+	/// Reads the Kupiec test in words: OK, too many breaches or too few breaches (99% limit, 5% significance).
+	measure 'VaR Test Result 99%' =
+			VAR PValue = [Kupiec p-Value 99%]
+			RETURN
+				SWITCH (
+					TRUE (),
+					ISBLANK ( PValue ), BLANK (),
+					PValue >= 0.05, "OK",
+					[VaR Breach Rate 99%] > 0.01, "Too many",
+					"Too few"
+				)
+		displayFolder: 10 Dashboard Display
+		lineageTag: 5c84723a-131d-5cdf-9a3e-9b48f353fed0
+
+	/// Name of the selected series for headings and tooltips.
+	measure 'Selected Name' =
+			VAR ShortName = SELECTEDVALUE ( Series[Short Name] )
+			VAR LongName = SELECTEDVALUE ( Series[Series Name] )
+			RETURN
+				IF (
+					ISBLANK ( ShortName ),
+					"Select one series",
+					IF ( SELECTEDVALUE ( Series[Series Type] ) = "ETF", ShortName & " - " & LongName, ShortName )
+				)
+		displayFolder: 10 Dashboard Display
+		lineageTag: fdd1e365-c537-5f8e-b90a-7cf64ac01968
+
+	/// Header line of every page: period in use, or the reason why results are blank, plus data coverage.
+	measure 'Header Info' =
+			VAR StatusText = [Selection Status]
+			RETURN
+				IF ( StatusText = "OK", "Period shown: " & [Period Shown], "Please check the filters: " & StatusText )
+					& "   |   " & [Data Coverage]
+		displayFolder: 10 Dashboard Display
+		lineageTag: b221f51e-bc67-5aec-8044-2b08d2237bc7
+
+	/// Header line of pages that compare several series over the same dates.
+	measure 'Header Info (Comparison)' = "Period shown: " & [Comparison Period] & ", the same for every series   |   " & [Data Coverage]
+		displayFolder: 10 Dashboard Display
+		lineageTag: 6614a0e5-eb45-5675-943c-a2d10b752d5d
+
+	/// Share of risk by asset: realized share for reference portfolios, expected share at the latest rebalance for strategies. Blank for single ETFs.
+	measure 'Risk Share Shown' =
+			SWITCH (
+				SELECTEDVALUE ( Series[Series Type] ),
+				"Reference portfolio", [Asset Risk Share],
+				"Strategy", [Strategy Expected Risk Share]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 10 Dashboard Display
+		lineageTag: 3e117c26-06ea-514d-8a9d-1d3345400a4b
+
+	/// Header line of the optimization page: which dates the optimizer used.
+	measure 'Frontier Info' =
+			VAR WindowCode = SELECTEDVALUE ( 'Frontier Portfolio'[Frontier Window Code] )
+			VAR FirstDay = LOOKUPVALUE ( 'Analysis Window'[Window Start], 'Analysis Window'[Window Code], WindowCode )
+			VAR LastDay = LOOKUPVALUE ( 'Analysis Window'[Window End], 'Analysis Window'[Window Code], WindowCode )
+			RETURN
+				IF (
+					ISBLANK ( WindowCode ),
+					"Please select one estimation window",
+					"Illustrative, in-sample: optimized on " & FORMAT ( FirstDay, "yyyy-mm-dd" ) & " to " & FORMAT ( LastDay, "yyyy-mm-dd" ) & "   |   Not investment advice"
+				)
+		displayFolder: 10 Dashboard Display
+		lineageTag: 8ab86874-11cd-51e8-9820-60ed12f45273
+
+	/// Subtitle of the risk comparison table: the dates shared by all rows and the sign convention.
+	measure 'Risk Table Note' = "One-day VaR and ES; a loss is negative. All rows: " & [Comparison Period]
+		displayFolder: 10 Dashboard Display
+		lineageTag: 9bc6c60f-51a8-5b7a-939b-c81c6c5d9f98
+
+	/// Difference between the portfolio's and SPY's total return, in percentage points.
+	measure 'Excess Return (pp)' = [Excess Return vs Benchmark] * 100
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: 10 Dashboard Display
+		lineageTag: 1ff20dbc-c82f-5dd2-9b7d-3f0ef2ab99d6
+
+	/// Forecast MAE in volatility points (a 15% forecast against 20% realized is 5 points).
+	measure 'Forecast MAE (pts)' = [Forecast MAE] * 100
+		formatString: 0.00" pts"
+		displayFolder: 10 Dashboard Display
+		lineageTag: 2eb9483a-1a31-5a20-b30a-94f0460352e1
+
+	/// Forecast RMSE in volatility points.
+	measure 'Forecast RMSE (pts)' = [Forecast RMSE] * 100
+		formatString: 0.00" pts"
+		displayFolder: 10 Dashboard Display
+		lineageTag: d2c096db-c91b-5f80-b268-52fd2a371287
+
+	/// Page 1: what $10,000 became in the selected ETF and where it ranks among the nine ETFs.
+	measure 'Insight ETF' =
+			VAR Selected = SELECTEDVALUE ( Series[Short Name] )
+			VAR SelectedReturn = [Total Return]
+			VAR Etfs =
+				ADDCOLUMNS (
+					CALCULATETABLE ( VALUES ( Series[Series Key] ), REMOVEFILTERS ( Series ), Series[Series Type] = "ETF" ),
+					"@Name",
+						VAR ThisKey = Series[Series Key]
+						RETURN CALCULATE ( SELECTEDVALUE ( Series[Short Name] ), REMOVEFILTERS ( Series ), Series[Series Key] = ThisKey ),
+					"@Return",
+						VAR ThisKey = Series[Series Key]
+						RETURN CALCULATE ( [Total Return], REMOVEFILTERS ( Series ), Series[Series Key] = ThisKey )
+				)
+			VAR Position = COUNTROWS ( FILTER ( Etfs, [@Return] > SelectedReturn ) ) + 1
+			VAR Best = TOPN ( 1, Etfs, [@Return], DESC, [@Name], ASC )
+			VAR Worst = TOPN ( 1, Etfs, [@Return], ASC, [@Name], ASC )
+			RETURN
+				IF (
+					ISBLANK ( SelectedReturn ),
+					"Select one ETF",
+					Selected & " turned $10,000 into " & FORMAT ( [Growth of $10,000], "$#,0" ) & " and ranks " & Position & " of "
+						& COUNTROWS ( Etfs ) & " by total return. Best: " & MAXX ( Best, [@Name] ) & " "
+						& FORMAT ( MAXX ( Best, [@Return] ), "+0%;-0%" ) & ". Worst: " & MAXX ( Worst, [@Name] ) & " "
+						& FORMAT ( MAXX ( Worst, [@Return] ), "+0%;-0%" ) & "."
+				)
+		displayFolder: 10 Dashboard Display
+		lineageTag: 2f0d1446-13ef-5320-98f1-97fa08280f98
+
+	/// Page 2: final value of $10,000 in the portfolio and in SPY, and the volatility trade-off.
+	measure 'Insight Portfolio' =
+			VAR Selected = SELECTEDVALUE ( Series[Short Name] )
+			VAR PortfolioValue = [Growth of $10,000]
+			VAR Volatility = [Annualized Volatility]
+			VAR BenchmarkVolatility = CALCULATE ( [Annualized Volatility], REMOVEFILTERS ( Series ), Series[Is Benchmark] = TRUE () )
+			VAR Difference = DIVIDE ( Volatility - BenchmarkVolatility, BenchmarkVolatility )
+			RETURN
+				IF (
+					ISBLANK ( PortfolioValue ),
+					"Select one portfolio",
+					Selected & " turned $10,000 into " & FORMAT ( PortfolioValue, "$#,0" ) & ", SPY into "
+						& FORMAT ( [Benchmark Growth of $10,000], "$#,0" ) & ". Volatility " & FORMAT ( Volatility, "0.0%" ) & " against "
+						& FORMAT ( BenchmarkVolatility, "0.0%" ) & " for SPY (" & FORMAT ( ABS ( Difference ), "0%" )
+						& IF ( Difference < 0, " lower", " higher" ) & ")."
+				)
+		displayFolder: 10 Dashboard Display
+		lineageTag: 0f311949-a6a8-5724-871a-0e7ee3ae82f3
+
+	/// Page 3: the asset with the largest share of risk, next to its weight.
+	measure 'Insight Risk' =
+			VAR SeriesType = SELECTEDVALUE ( Series[Series Type] )
+			VAR Assets =
+				ADDCOLUMNS (
+					VALUES ( Asset[Asset Key] ),
+					"@Ticker", CALCULATE ( SELECTEDVALUE ( Asset[Ticker] ) ),
+					"@Share", [Risk Share Shown],
+					"@Weight", IF ( SeriesType = "Strategy", [Strategy Target Weight], [Portfolio Weight] )
+				)
+			VAR Largest = TOPN ( 1, FILTER ( Assets, NOT ISBLANK ( [@Share] ) ), [@Share], DESC, [@Weight], DESC, [@Ticker], ASC )
+			RETURN
+				SWITCH (
+					TRUE (),
+					SeriesType = "ETF" || ISBLANK ( SeriesType ), "Only for portfolios and strategies",
+					ISEMPTY ( Largest ), [Risk Share Note],
+					MAXX ( Largest, [@Ticker] ) & ": " & FORMAT ( MAXX ( Largest, [@Weight] ), "0%" ) & " of the money, "
+						& FORMAT ( MAXX ( Largest, [@Share] ), "0%" )
+						& IF ( SeriesType = "Strategy", " of the expected risk at the last rebalance", " of the realized risk" )
+				)
+		displayFolder: 10 Dashboard Display
+		lineageTag: 564920fa-60a7-5202-9037-8b9eedd2d567
+
+	/// Page 4: forecast error of both models for the selected series.
+	measure 'Insight Forecast' =
+			VAR Ewma = CALCULATE ( [Forecast MAE], REMOVEFILTERS ( 'Forecast Model' ), 'Forecast Model'[Model Code] = "EWMA94" )
+			VAR Baseline = CALCULATE ( [Forecast MAE], REMOVEFILTERS ( 'Forecast Model' ), 'Forecast Model'[Model Code] = "HIST63" )
+			VAR Difference = DIVIDE ( Baseline - Ewma, Baseline )
+			RETURN
+				IF (
+					ISBLANK ( Ewma ) || ISBLANK ( Baseline ),
+					"No forecasts for this selection",
+					SELECTEDVALUE ( Series[Short Name] ) & ": EWMA missed by " & FORMAT ( Ewma * 100, "0.00" ) & " pts on average, the 63-day baseline by "
+						& FORMAT ( Baseline * 100, "0.00" ) & " pts. EWMA's error is " & FORMAT ( ABS ( Difference ), "0.0%" )
+						& IF ( Difference >= 0, " smaller.", " larger." )
+				)
+		displayFolder: 10 Dashboard Display
+		lineageTag: 12108376-9901-5d52-a885-b9e8b9246fbd
+
+	/// Page 5: best in-sample Sharpe ratio against the walk-forward Maximum Sharpe strategy over the same dates.
+	measure 'Insight Frontier' =
+			VAR InSample = CALCULATE ( [Frontier Sharpe Ratio], 'Frontier Portfolio'[Point Type] = "Maximum Sharpe" )
+			VAR WalkForward = CALCULATE ( [Frontier Sharpe Ratio], 'Frontier Portfolio'[Point Name] = "Maximum Sharpe (shrinkage)" )
+			RETURN
+				IF (
+					ISBLANK ( InSample ) || ISBLANK ( WalkForward ),
+					"Select one estimation window",
+					"With hindsight, the best mix reached a Sharpe ratio of " & FORMAT ( InSample, "0.00" )
+						& ". The Maximum Sharpe strategy, deciding each month with past data only and paying costs, reached "
+						& FORMAT ( WalkForward, "0.00" ) & " over the same dates."
+				)
+		displayFolder: 10 Dashboard Display
+		lineageTag: 9710b28c-c4f2-517e-9696-0989ca8b7528
+
+	/// Page 6: Sharpe rank of the selected strategy among the six strategies and SPY, and its final value.
+	measure 'Insight Strategy' =
+			VAR Selected = SELECTEDVALUE ( Series[Short Name] )
+			VAR Sharpe = [Sharpe Ratio]
+			VAR Peers =
+				ADDCOLUMNS (
+					CALCULATETABLE (
+						VALUES ( Series[Series Key] ),
+						REMOVEFILTERS ( Series ),
+						Series[Series Type] = "Strategy" || Series[Is Benchmark] = TRUE ()
+					),
+					"@Sharpe",
+						VAR ThisKey = Series[Series Key]
+						RETURN CALCULATE ( [Sharpe Ratio], REMOVEFILTERS ( Series ), Series[Series Key] = ThisKey )
+				)
+			VAR Position = COUNTROWS ( FILTER ( Peers, [@Sharpe] > Sharpe ) ) + 1
+			RETURN
+				IF (
+					ISBLANK ( Sharpe ),
+					"Select one strategy",
+					Selected & " ranks " & Position & " of " & COUNTROWS ( Peers ) & " by Sharpe ratio and turned $10,000 into "
+						& FORMAT ( [Growth of $10,000], "$#,0" ) & " after costs. SPY: " & FORMAT ( [Benchmark Growth of $10,000], "$#,0" ) & "."
+				)
+		displayFolder: 10 Dashboard Display
+		lineageTag: 0da77540-4b4e-5d13-8c12-5bf17e4c69db
+
+	/// Tooltip of the stress table: which series fell, from when to when, how far, and whether it recovered.
+	measure 'Stress Info' =
+			VAR Recovery = SELECTEDVALUE ( 'Stress Period'[Recovery Date] )
+			VAR LastDay = CALCULATE ( MAX ( Returns[Date] ), REMOVEFILTERS () )
+			RETURN
+				IF (
+					HASONEVALUE ( 'Stress Period'[Stress Code] ),
+					SELECTEDVALUE ( 'Stress Period'[Trigger Series] ) & " fell " & FORMAT ( - SELECTEDVALUE ( 'Stress Period'[Depth] ), "0.0%" )
+						& " from its peak on " & FORMAT ( SELECTEDVALUE ( 'Stress Period'[Peak Date] ), "yyyy-mm-dd" ) & " to its low on "
+						& FORMAT ( SELECTEDVALUE ( 'Stress Period'[Trough Date] ), "yyyy-mm-dd" )
+						& IF ( ISBLANK ( Recovery ), "; not recovered by " & FORMAT ( LastDay, "yyyy-mm-dd" ), "; back at the peak on " & FORMAT ( Recovery, "yyyy-mm-dd" ) )
+						& "."
+				)
+		displayFolder: 10 Dashboard Display
+		lineageTag: 8f40512e-62a1-50ae-911b-f9b951239a01
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: cb339007-1028-560c-bbed-9eee47cd32c6
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Series Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 353a55dc-53b6-57ad-9aee-0c8ab295abc6
+		summarizeBy: none
+		sourceColumn: Series Key
+
+		annotation SummarizationSetBy = User
+
+	column Return
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c066207b-5745-5125-a8fe-3c3cbddeae31
+		summarizeBy: none
+		sourceColumn: Return
+
+		annotation SummarizationSetBy = User
+
+	column 'Gross Return'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3fcf26ca-a916-555c-86a6-544fc2cc37b8
+		summarizeBy: none
+		sourceColumn: Gross Return
+
+		annotation SummarizationSetBy = User
+
+	column 'Price Return'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3ed30d60-5d32-55e9-bea3-77201a22f792
+		summarizeBy: none
+		sourceColumn: Price Return
+
+		annotation SummarizationSetBy = User
+
+	column Turnover
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c13e2973-427a-5614-809c-c86b7fd245cb
+		summarizeBy: none
+		sourceColumn: Turnover
+
+		annotation SummarizationSetBy = User
+
+	column 'Transaction Cost'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c1008fff-8740-5203-931c-9a2c4f85193d
+		summarizeBy: none
+		sourceColumn: Transaction Cost
+
+		annotation SummarizationSetBy = User
+
+	partition Returns = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					// Append the three return sources, shaped to the same columns in Staging
+					Source = Table.Combine({stg_Returns_ETF, stg_Returns_Reference, stg_Returns_Strategy}),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"Date", type date}, {"Series Key", Int64.Type}, {"Return", type number}, {"Gross Return", type number},
+						{"Price Return", type number}, {"Turnover", type number}, {"Transaction Cost", type number}}, "en-US")
+				in
+					#"Set data types"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,111 @@
+/// Documented vendor-data corrections with their evidence.
+table 'Data Corrections'
+	lineageTag: e9e738ef-9852-5a24-af2c-37ed683f690d
+
+	column 'Correction ID'
+		dataType: string
+		lineageTag: 2302a005-7b1f-5c52-bb88-a939f96667d2
+		summarizeBy: none
+		sourceColumn: Correction ID
+
+		annotation SummarizationSetBy = User
+
+	column Ticker
+		dataType: string
+		lineageTag: aedcf6f8-028a-5f72-ab82-70be2edc3e4b
+		summarizeBy: none
+		sourceColumn: Ticker
+
+		annotation SummarizationSetBy = User
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 93b3c39e-f35a-56a9-87eb-b0775cdf812f
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Field
+		dataType: string
+		lineageTag: e637dcb0-d5a6-5e67-8b41-1ea5d186d1dd
+		summarizeBy: none
+		sourceColumn: Field
+
+		annotation SummarizationSetBy = User
+
+	column 'Vendor Value'
+		dataType: double
+		formatString: #,0.000000
+		lineageTag: 01ca0a7e-5d64-51d1-9a64-87b5eb2fc7bd
+		summarizeBy: none
+		sourceColumn: Vendor Value
+
+		annotation SummarizationSetBy = User
+
+	column 'Corrected Value'
+		dataType: double
+		formatString: #,0.000000
+		lineageTag: 37d0ab13-fc1e-57a0-b692-b0bca384c8fb
+		summarizeBy: none
+		sourceColumn: Corrected Value
+
+		annotation SummarizationSetBy = User
+
+	column 'Evidence Source'
+		dataType: string
+		lineageTag: 2f81585e-db4c-5832-bfbf-1b8be4c5de5b
+		summarizeBy: none
+		sourceColumn: Evidence Source
+
+		annotation SummarizationSetBy = User
+
+	column 'Evidence URL'
+		dataType: string
+		lineageTag: 971cdcd6-86f3-5ff7-8a5b-70313787a7ab
+		summarizeBy: none
+		sourceColumn: Evidence URL
+
+		annotation SummarizationSetBy = User
+
+	column 'Evidence Snapshot'
+		dataType: string
+		lineageTag: e1f9a113-8b6e-5856-969c-562310309215
+		summarizeBy: none
+		sourceColumn: Evidence Snapshot
+
+		annotation SummarizationSetBy = User
+
+	column 'Verified On'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: bc2eb7f7-3843-5ef9-adb8-bec26796f9cb
+		summarizeBy: none
+		sourceColumn: Verified On
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Data Corrections' = m
+		mode: import
+		queryGroup: 'Data Quality'
+		source =
+				let
+					Source = fnLoadCsv("audit_data_correction.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"correction_id", type text}, {"ticker", type text}, {"date", type date}, {"field", type text},
+						{"vendor_value", type number}, {"corrected_value", type number}, {"evidence_source", type text},
+						{"evidence_url", type text}, {"evidence_snapshot", type text}, {"verified_on", type date}}, "en-US"),
+					#"Renamed to business names" = Table.RenameColumns(#"Set data types", {
+						{"correction_id", "Correction ID"}, {"ticker", "Ticker"}, {"date", "Date"}, {"field", "Field"},
+						{"vendor_value", "Vendor Value"}, {"corrected_value", "Corrected Value"}, {"evidence_source", "Evidence Source"},
+						{"evidence_url", "Evidence URL"}, {"evidence_snapshot", "Evidence Snapshot"}, {"verified_on", "Verified On"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,73 @@
+/// Target weights decided at each signal (traded the next session) and their ex-ante risk contribution shares.
+table 'Strategy Target Weights'
+	lineageTag: 8f636ade-57a1-5331-a8f6-a9cd3a3ca66a
+
+	column 'Signal Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 4a09e75a-bcc4-5604-94ea-a204a1da7b49
+		summarizeBy: none
+		sourceColumn: Signal Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Asset Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e30d1d27-d815-5e0f-b60b-5378fe6e7017
+		summarizeBy: none
+		sourceColumn: Asset Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Target Weight'
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 982c2b89-442a-501d-964b-98e781e1a832
+		summarizeBy: none
+		sourceColumn: Target Weight
+
+		annotation SummarizationSetBy = User
+
+	column 'Ex-Ante Risk Contribution'
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 96c0c644-8dbf-5177-882f-ee3becb56b86
+		summarizeBy: none
+		sourceColumn: Ex-Ante Risk Contribution
+
+		annotation SummarizationSetBy = User
+
+	column 'Series Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 377bb875-5444-5e0e-85b4-1c073661741b
+		summarizeBy: none
+		sourceColumn: Series Key
+
+		annotation SummarizationSetBy = User
+
+	partition 'Strategy Target Weights' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnLoadCsv("fact_strategy_target_weight.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"strategy_key", Int64.Type}, {"signal_date", type date}, {"asset_key", Int64.Type},
+						{"target_weight", type number}, {"ex_ante_risk_contribution", type number}}, "en-US"),
+					#"Added Series Key" = Table.AddColumn(#"Set data types", "Series Key", each 200 + [strategy_key], Int64.Type),
+					#"Removed source key" = Table.RemoveColumns(#"Added Series Key", {"strategy_key"}),
+					#"Renamed to business names" = Table.RenameColumns(#"Removed source key", {
+						{"signal_date", "Signal Date"}, {"asset_key", "Asset Key"}, {"target_weight", "Target Weight"},
+						{"ex_ante_risk_contribution", "Ex-Ante Risk Contribution"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

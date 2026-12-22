@@ -1,0 +1,57 @@
+/// UNPIVOT: daily Fama-French factor returns in long format (one row per date and factor).
+table 'Factor Returns'
+	lineageTag: 67c9b479-c720-5bd7-b630-bf718606b79a
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: dbc407e6-1f46-5746-a588-d994ea870b47
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Factor Code'
+		dataType: string
+		isHidden
+		lineageTag: 965f4a76-6434-5569-b5b3-83533da87cc5
+		summarizeBy: none
+		sourceColumn: Factor Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Factor Return'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6a4de2ed-de4e-5276-a026-51aeab4c3d65
+		summarizeBy: none
+		sourceColumn: Factor Return
+
+		annotation SummarizationSetBy = User
+
+	partition 'Factor Returns' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnLoadCsv("fact_factor_daily.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"date", type date}, {"mkt_rf", type number}, {"smb", type number}, {"hml", type number},
+						{"rmw", type number}, {"cma", type number}, {"mom", type number}, {"rf", type number},
+						{"smb_ff3", type number}, {"hml_ff3", type number}}, "en-US"),
+					// RF is reported in Risk-Free Rate; FF3 SMB/HML are alternative definitions not shown in the report
+					#"Removed non-factor columns" = Table.RemoveColumns(#"Set data types", {"rf", "smb_ff3", "hml_ff3"}),
+					// Wide (one column per factor) -> long (one row per factor): one measure and a Factor slicer cover all factors
+					#"Unpivoted factors" = Table.UnpivotOtherColumns(#"Removed non-factor columns", {"date"}, "Factor Code", "Factor Return"),
+					#"Renamed date column" = Table.RenameColumns(#"Unpivoted factors", {{"date", "Date"}}),
+					#"Set unpivoted types" = Table.TransformColumnTypes(#"Renamed date column", {{"Factor Code", type text}, {"Factor Return", type number}})
+				in
+					#"Set unpivoted types"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

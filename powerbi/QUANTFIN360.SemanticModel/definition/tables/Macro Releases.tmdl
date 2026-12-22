@@ -1,0 +1,120 @@
+/// Each FRED observation with its first-release value and date and the latest revised value (revision analysis). Base-period rows before DataStartDate are filtered out.
+table 'Macro Releases'
+	lineageTag: 225d853e-a7f7-5baa-9c8b-41734ee3202e
+
+	column 'Macro Series Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c580314f-65b4-5641-b71f-b2d240373776
+		summarizeBy: none
+		sourceColumn: Macro Series Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Observation Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 2449d62a-923d-51e7-96e5-8ed26cd0b70b
+		summarizeBy: none
+		sourceColumn: Observation Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Period End'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: b53f0d54-5d5e-550f-a21f-97f604af0b70
+		summarizeBy: none
+		sourceColumn: Period End
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Latest Value'
+		dataType: double
+		formatString: #,0.00##
+		lineageTag: efe5f29d-0964-5009-824b-b4a788fa8054
+		summarizeBy: none
+		sourceColumn: Latest Value
+
+		annotation SummarizationSetBy = User
+
+	column 'First Release Value'
+		dataType: double
+		formatString: #,0.00##
+		lineageTag: 8541d4b1-95ac-529e-a677-80821d9d320a
+		summarizeBy: none
+		sourceColumn: First Release Value
+
+		annotation SummarizationSetBy = User
+
+	column 'First Release Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 391deb08-0b53-5663-a231-5f99eb2c0c97
+		summarizeBy: none
+		sourceColumn: First Release Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Available Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 14d105d8-5b92-5cb9-96f5-d8747f51f812
+		summarizeBy: none
+		sourceColumn: Available Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Availability Basis'
+		dataType: string
+		lineageTag: a13a8b57-b881-501e-8cbe-ca4e8ed9869a
+		summarizeBy: none
+		sourceColumn: Availability Basis
+
+		annotation SummarizationSetBy = User
+
+	column Revision
+		dataType: double
+		formatString: #,0.00##
+		lineageTag: fd6836d0-65b9-58e1-9b64-f14bf33c583c
+		summarizeBy: none
+		sourceColumn: Revision
+
+		annotation SummarizationSetBy = User
+
+	partition 'Macro Releases' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnLoadCsv("fact_macro_observation.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"macro_series_key", Int64.Type}, {"observation_date", type date}, {"period_end", type date},
+						{"value_latest", type number}, {"first_release_value", type number}, {"first_release_date", type date},
+						{"available_date", type date}, {"availability_basis", type text}}, "en-US"),
+					// 2010-2011 rows are base periods the warehouse needs for year-over-year transforms; they precede the report calendar
+					#"Kept observations from data start" = Table.SelectRows(#"Set data types", each [observation_date] >= DataStartDate),
+					// Null first release = no archived vintage (e.g. USREC is ex-post): the revision is unknown, so it stays null (null - x = null)
+					#"Added revision" = Table.AddColumn(#"Kept observations from data start", "Revision", each [value_latest] - [first_release_value], type nullable number),
+					#"Renamed to business names" = Table.RenameColumns(#"Added revision", {
+						{"macro_series_key", "Macro Series Key"}, {"observation_date", "Observation Date"}, {"period_end", "Period End"},
+						{"value_latest", "Latest Value"}, {"first_release_value", "First Release Value"},
+						{"first_release_date", "First Release Date"}, {"available_date", "Available Date"},
+						{"availability_basis", "Availability Basis"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

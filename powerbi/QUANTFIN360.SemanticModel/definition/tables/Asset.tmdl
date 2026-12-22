@@ -1,0 +1,121 @@
+/// The nine ETFs (SPY is the benchmark).
+table Asset
+	lineageTag: 1164111b-caa3-540a-aea2-70475c83b1ca
+
+	column 'Asset Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5f6e4583-fd14-5926-9d8a-1885e5dfe1c4
+		summarizeBy: none
+		sourceColumn: Asset Key
+
+		annotation SummarizationSetBy = User
+
+	column Ticker
+		dataType: string
+		lineageTag: 57b9e0e1-4158-5567-9605-3a166f3e2d51
+		summarizeBy: none
+		sourceColumn: Ticker
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Asset Name'
+		dataType: string
+		lineageTag: 5645a274-7539-5f69-80d7-b9bc47074cca
+		summarizeBy: none
+		sourceColumn: Asset Name
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Asset Class'
+		dataType: string
+		lineageTag: 8c0034e5-9519-5aec-8ba3-c41ba86e4337
+		summarizeBy: none
+		sourceColumn: Asset Class
+
+		annotation SummarizationSetBy = User
+
+	column Sub-Class
+		dataType: string
+		lineageTag: ae1fa32f-6590-5c17-9884-1cec904bc3bc
+		summarizeBy: none
+		sourceColumn: Sub-Class
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Benchmark'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 051578c3-581c-5459-a2f9-f878903050a8
+		summarizeBy: none
+		sourceColumn: Is Benchmark
+
+		annotation SummarizationSetBy = User
+
+	column Exchange
+		dataType: string
+		lineageTag: cd2d68fa-1c6c-590f-b431-adfe7f520780
+		summarizeBy: none
+		sourceColumn: Exchange
+
+		annotation SummarizationSetBy = User
+
+	column Currency
+		dataType: string
+		lineageTag: a6d27a58-2354-5fec-b017-b90f2f9b3883
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = User
+
+	column 'First Trade Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 72b0b9e9-a843-5db5-ba57-cee2ad36a3d1
+		summarizeBy: none
+		sourceColumn: First Trade Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Sort Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e2452fed-410f-59d5-83d4-e0b375d40d1b
+		summarizeBy: none
+		sourceColumn: Sort Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Asset Label'
+		dataType: string
+		lineageTag: cbe393d8-e134-5e93-a28d-cde96958d407
+		summarizeBy: none
+		sourceColumn: Asset Label
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = User
+
+	partition Asset = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+					Source = src_dim_asset,
+					#"Renamed to business names" = Table.RenameColumns(Source, {
+						{"asset_key", "Asset Key"}, {"ticker", "Ticker"}, {"asset_name", "Asset Name"},
+						{"asset_class", "Asset Class"}, {"sub_class", "Sub-Class"}, {"is_benchmark", "Is Benchmark"},
+						{"exchange", "Exchange"}, {"currency", "Currency"}, {"first_trade_date", "First Trade Date"},
+						{"sort_order", "Sort Order"}}),
+					// "SPY - SPDR S&P 500 ETF Trust": one readable label for slicers and tooltips
+					#"Added asset label" = Table.AddColumn(#"Renamed to business names", "Asset Label", each [Ticker] & " - " & [Asset Name], type text)
+				in
+					#"Added asset label"
+
+	annotation PBI_ResultType = Table
+

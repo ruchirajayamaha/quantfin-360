@@ -1,0 +1,13 @@
+// Expected breach rates are 5% and 1%. A p-value below 0.05 is a warning
+EVALUATE
+SUMMARIZECOLUMNS (
+    Series[Series Code],
+    TREATAS ( { "ETF", "Reference portfolio" }, Series[Series Type] ),
+    "Breaches 95%", [VaR Breaches 95%],
+    "Rate 95%", [VaR Breach Rate 95%],
+    "p-Value 95%", [Kupiec p-Value 95%],
+    "Breaches 99%", [VaR Breaches 99%],
+    "Rate 99%", [VaR Breach Rate 99%],
+    "p-Value 99%", [Kupiec p-Value 99%]
+)
+ORDER BY [Rate 99%] DESC

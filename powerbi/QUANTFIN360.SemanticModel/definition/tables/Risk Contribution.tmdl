@@ -1,0 +1,99 @@
+/// Euler risk contribution of each asset to reference-portfolio volatility, per analysis window.
+table 'Risk Contribution'
+	lineageTag: 1aab28ed-b966-5ced-a104-de5247a9b21f
+
+	column 'Window Code'
+		dataType: string
+		isHidden
+		lineageTag: 0f1fb89e-20d4-5e8b-a0ab-ae788dd6938b
+		summarizeBy: none
+		sourceColumn: Window Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Asset Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a279f091-3279-520e-829f-75fcf8f35fd0
+		summarizeBy: none
+		sourceColumn: Asset Key
+
+		annotation SummarizationSetBy = User
+
+	column Weight
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: eab3b452-a90d-556c-9c40-9501263fea87
+		summarizeBy: none
+		sourceColumn: Weight
+
+		annotation SummarizationSetBy = User
+
+	column 'Marginal Contribution'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4b88dbed-4f94-5a65-908e-f926e4e6e794
+		summarizeBy: none
+		sourceColumn: Marginal Contribution
+
+		annotation SummarizationSetBy = User
+
+	column 'Risk Contribution'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 81dc0fa6-84df-515a-913a-6d83e9557043
+		summarizeBy: none
+		sourceColumn: Risk Contribution
+
+		annotation SummarizationSetBy = User
+
+	column 'Risk Contribution Share'
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 55144796-7c39-5324-b46b-166fe7626630
+		summarizeBy: none
+		sourceColumn: Risk Contribution Share
+
+		annotation SummarizationSetBy = User
+
+	column 'Portfolio Volatility'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b3b28c53-7bcc-5a20-8bb4-c89c26e85245
+		summarizeBy: none
+		sourceColumn: Portfolio Volatility
+
+		annotation SummarizationSetBy = User
+
+	column 'Series Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 35c0dc48-1f32-5812-96f0-2475b9ab4a72
+		summarizeBy: none
+		sourceColumn: Series Key
+
+		annotation SummarizationSetBy = User
+
+	partition 'Risk Contribution' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnLoadCsv("fact_risk_contribution.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"portfolio_key", Int64.Type}, {"window_code", type text}, {"asset_key", Int64.Type},
+						{"weight", type number}, {"marginal_contribution", type number}, {"component_contribution", type number},
+						{"pct_contribution", type number}, {"portfolio_volatility", type number}}, "en-US"),
+					#"Added Series Key" = Table.AddColumn(#"Set data types", "Series Key", each 100 + [portfolio_key], Int64.Type),
+					#"Removed source key" = Table.RemoveColumns(#"Added Series Key", {"portfolio_key"}),
+					#"Renamed to business names" = Table.RenameColumns(#"Removed source key", {
+						{"window_code", "Window Code"}, {"asset_key", "Asset Key"}, {"weight", "Weight"},
+						{"marginal_contribution", "Marginal Contribution"}, {"component_contribution", "Risk Contribution"},
+						{"pct_contribution", "Risk Contribution Share"}, {"portfolio_volatility", "Portfolio Volatility"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

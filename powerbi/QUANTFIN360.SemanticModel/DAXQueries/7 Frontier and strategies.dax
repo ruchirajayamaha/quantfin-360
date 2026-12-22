@@ -1,0 +1,12 @@
+// In-sample portfolios were chosen with hindsight. Strategies are out-of-sample and after costs
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Frontier Portfolio'[Estimation Window],
+    'Frontier Portfolio'[Basis],
+    'Frontier Portfolio'[Point Name],
+    TREATAS ( { "Minimum variance", "Maximum Sharpe", "Strategy" }, 'Frontier Portfolio'[Point Type] ),
+    "Average Return", [Frontier Average Return],
+    "Volatility", [Frontier Volatility],
+    "Sharpe", [Frontier Sharpe Ratio]
+)
+ORDER BY 'Frontier Portfolio'[Estimation Window], 'Frontier Portfolio'[Basis], [Sharpe] DESC

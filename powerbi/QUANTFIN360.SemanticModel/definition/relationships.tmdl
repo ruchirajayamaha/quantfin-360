@@ -1,0 +1,172 @@
+relationship febc6edf-e92a-56f9-963e-05d5b812c3f4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Returns.Date
+	toColumn: Date.Date
+
+relationship 3ec8cf68-5b89-5eed-a19f-a287291add69
+	fromColumn: Returns.'Series Key'
+	toColumn: Series.'Series Key'
+
+relationship 452eda58-4d51-5c5f-806c-4ee864b1fa14
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Prices.Date
+	toColumn: Date.Date
+
+relationship 07148bf9-2cfe-58a4-9889-647ffbc777cd
+	fromColumn: Prices.'Asset Key'
+	toColumn: Asset.'Asset Key'
+
+relationship f76fab19-c8a8-57c7-9892-025c3a53c763
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dividends.Ex-Date
+	toColumn: Date.Date
+
+relationship 89010349-f1d7-5334-8b4f-7c1c94e5b378
+	fromColumn: Dividends.'Asset Key'
+	toColumn: Asset.'Asset Key'
+
+relationship 46d7cd15-2c2c-5b30-89ac-2335584c4c00
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Risk-Free Rate'.Date
+	toColumn: Date.Date
+
+relationship 52d36dc6-76dc-5034-8502-751fe4169edd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Factor Returns'.Date
+	toColumn: Date.Date
+
+relationship b709a9f4-77cf-50ec-94d8-939a75624743
+	fromColumn: 'Factor Returns'.'Factor Code'
+	toColumn: Factor.'Factor Code'
+
+relationship aa946a88-2874-526f-a995-182dd1d3ec09
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Macro Point-in-Time'.Date
+	toColumn: Date.Date
+
+relationship c2da13b7-dd7b-542b-b0c4-22cae618020f
+	fromColumn: 'Macro Point-in-Time'.'Macro Series Key'
+	toColumn: 'Macro Series'.'Macro Series Key'
+
+relationship a098cbd2-24b9-5489-9cb9-89ef33f68ad2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Macro Releases'.'Observation Date'
+	toColumn: Date.Date
+
+relationship 852ae653-e8a8-5c09-8a3b-0722806e3b62
+	fromColumn: 'Macro Releases'.'Macro Series Key'
+	toColumn: 'Macro Series'.'Macro Series Key'
+
+relationship 87459762-37d0-5931-89e7-fd00ce00e575
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Strategy Rebalances'.'Execution Date'
+	toColumn: Date.Date
+
+relationship 915d6e8a-18ed-5e16-8756-6447cc3c1cab
+	fromColumn: 'Strategy Rebalances'.'Series Key'
+	toColumn: Series.'Series Key'
+
+relationship 3ae3eebb-488e-58c4-ba50-4b4f8cf7e8b0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Strategy Target Weights'.'Signal Date'
+	toColumn: Date.Date
+
+relationship b0122421-b0e6-583f-aedb-0302cc252350
+	fromColumn: 'Strategy Target Weights'.'Series Key'
+	toColumn: Series.'Series Key'
+
+relationship 092c10e3-83d3-5c45-a8bc-e3ba5d542a41
+	fromColumn: 'Strategy Target Weights'.'Asset Key'
+	toColumn: Asset.'Asset Key'
+
+relationship a6536c40-80f4-5d34-b115-dd1497974623
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Strategy Month-End Weights'.Date
+	toColumn: Date.Date
+
+relationship 8ed7d299-f88c-5ff9-a139-1f2d26e1285d
+	fromColumn: 'Strategy Month-End Weights'.'Series Key'
+	toColumn: Series.'Series Key'
+
+relationship d3b015d9-9b1c-55af-b363-9f1341664c12
+	fromColumn: 'Strategy Month-End Weights'.'Asset Key'
+	toColumn: Asset.'Asset Key'
+
+relationship 0b1cdcd8-8f04-5e1f-a683-eb29f5d5eba1
+	fromColumn: 'Reference Portfolio Weights'.'Series Key'
+	toColumn: Series.'Series Key'
+
+relationship a3204da0-24d0-5769-a6cf-3ec65e3c0800
+	fromColumn: 'Reference Portfolio Weights'.'Asset Key'
+	toColumn: Asset.'Asset Key'
+
+relationship 11d534f0-3ddd-5dcf-ac72-8fa599991b34
+	fromColumn: 'Risk Contribution'.'Series Key'
+	toColumn: Series.'Series Key'
+
+relationship df00becd-5a30-5cc0-93d4-49c8dd909a28
+	fromColumn: 'Risk Contribution'.'Asset Key'
+	toColumn: Asset.'Asset Key'
+
+relationship c15fb35f-962c-5b10-831f-b22716c4b43c
+	fromColumn: 'Risk Contribution'.'Window Code'
+	toColumn: 'Analysis Window'.'Window Code'
+
+relationship cec71c02-ee07-5e31-af6c-3b79c370721f
+	fromColumn: 'Correlation Matrix'.'Window Code'
+	toColumn: 'Analysis Window'.'Window Code'
+
+relationship 8c7dc268-4a3b-5b8b-bfc7-6125a750ddc1
+	fromColumn: 'Correlation Matrix'.'Row Asset Key'
+	toColumn: Asset.'Asset Key'
+
+relationship ea290e5b-212d-564e-8094-bfbcbfac4a06
+	fromColumn: 'Factor Regression Coefficients'.'Asset Key'
+	toColumn: Asset.'Asset Key'
+
+relationship 026ba5d5-2337-53f2-809f-61a2d3010516
+	fromColumn: 'Factor Regression Coefficients'.'Window Code'
+	toColumn: 'Analysis Window'.'Window Code'
+
+relationship a6a6ef1b-de23-5ecb-85c4-4b30fb07306b
+	fromColumn: 'Factor Regression Coefficients'.'Factor Code'
+	toColumn: Factor.'Factor Code'
+
+relationship d24f9a51-eeee-55ca-97e5-8f2357ac215d
+	fromColumn: 'Factor Regression Fit'.'Asset Key'
+	toColumn: Asset.'Asset Key'
+
+relationship d82223b3-0e8e-5162-9823-51860531cd12
+	fromColumn: 'Factor Regression Fit'.'Window Code'
+	toColumn: 'Analysis Window'.'Window Code'
+
+relationship da94ca20-c3cf-5b05-8d93-806adf625eb1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Volatility Forecasts'.'Target Start'
+	toColumn: Date.Date
+
+relationship d393e2ee-262d-5410-bd55-546067c92f59
+	fromColumn: 'Volatility Forecasts'.'Series Key'
+	toColumn: Series.'Series Key'
+
+relationship 7fc887c7-2b7c-50a6-9bc3-35c8f1f50994
+	fromColumn: 'Volatility Forecasts'.'Model Code'
+	toColumn: 'Forecast Model'.'Model Code'
+
+relationship bbccffab-e88a-5eea-bc9b-f685247c6aa2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'VaR Backtest'.Date
+	toColumn: Date.Date
+
+relationship 477c6ec9-25af-5096-91dd-3fe6b2ba32a9
+	fromColumn: 'VaR Backtest'.'Series Key'
+	toColumn: Series.'Series Key'
+
+relationship d0a8121c-d78d-5151-882f-1f6848165359
+	fromColumn: 'Frontier Weights'.'Point Key'
+	toColumn: 'Frontier Portfolio'.'Point Key'
+
+relationship 020c71c3-45ab-5c0e-aafe-c414901e098a
+	fromColumn: 'Frontier Weights'.'Asset Key'
+	toColumn: Asset.'Asset Key'
+

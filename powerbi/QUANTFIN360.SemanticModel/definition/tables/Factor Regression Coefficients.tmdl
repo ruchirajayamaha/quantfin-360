@@ -1,0 +1,105 @@
+/// FF5 + momentum regression coefficients with Newey-West errors (Stage 04).
+table 'Factor Regression Coefficients'
+	lineageTag: 9ea52cc1-02c7-5799-ae06-d1d87da93eeb
+
+	column 'Asset Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 90b6f076-b571-51af-bed7-1e04c5d7fbb7
+		summarizeBy: none
+		sourceColumn: Asset Key
+
+		annotation SummarizationSetBy = User
+
+	column Frequency
+		dataType: string
+		lineageTag: 045977e7-70d8-520b-beda-0819f9f429dc
+		summarizeBy: none
+		sourceColumn: Frequency
+
+		annotation SummarizationSetBy = User
+
+	column 'Window Code'
+		dataType: string
+		isHidden
+		lineageTag: 23415cb5-2d54-528d-8279-e9cd3bf3439d
+		summarizeBy: none
+		sourceColumn: Window Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Factor Code'
+		dataType: string
+		isHidden
+		lineageTag: 08c5354c-5d12-542c-a79d-824be831b102
+		summarizeBy: none
+		sourceColumn: Factor Code
+
+		annotation SummarizationSetBy = User
+
+	column Coefficient
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 3bb3b773-bb4b-52d5-ae46-1a6c3f1b2221
+		summarizeBy: none
+		sourceColumn: Coefficient
+
+		annotation SummarizationSetBy = User
+
+	column 'Std Error (Newey-West)'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 51464649-481d-521b-aaaa-aef6477415dd
+		summarizeBy: none
+		sourceColumn: Std Error (Newey-West)
+
+		annotation SummarizationSetBy = User
+
+	column t-Statistic
+		dataType: double
+		formatString: 0.00
+		lineageTag: b508d207-009f-5fcc-b0dc-1920ba8c6960
+		summarizeBy: none
+		sourceColumn: t-Statistic
+
+		annotation SummarizationSetBy = User
+
+	column p-Value
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 15234c0d-3ccf-5543-b96f-9e321a371bf8
+		summarizeBy: none
+		sourceColumn: p-Value
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Significant (5%)'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c2007483-6e69-5260-b383-e266a383db05
+		summarizeBy: none
+		sourceColumn: Is Significant (5%)
+
+		annotation SummarizationSetBy = User
+
+	partition 'Factor Regression Coefficients' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnLoadCsv("fact_factor_regression_coef.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"asset_key", Int64.Type}, {"frequency", type text}, {"window_code", type text}, {"term", type text},
+						{"coefficient", type number}, {"std_error", type number}, {"t_stat", type number}, {"p_value", type number}}, "en-US"),
+					// Flag for formatting: coefficient significantly different from zero at the 5% level
+					#"Added significance flag" = Table.AddColumn(#"Set data types", "Is Significant (5%)", each [p_value] < 0.05, type logical),
+					#"Renamed to business names" = Table.RenameColumns(#"Added significance flag", {
+						{"asset_key", "Asset Key"}, {"frequency", "Frequency"}, {"window_code", "Window Code"},
+						{"term", "Factor Code"}, {"coefficient", "Coefficient"}, {"std_error", "Std Error (Newey-West)"},
+						{"t_stat", "t-Statistic"}, {"p_value", "p-Value"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

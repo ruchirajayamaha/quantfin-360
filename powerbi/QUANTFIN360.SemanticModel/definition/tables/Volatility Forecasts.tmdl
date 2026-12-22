@@ -1,0 +1,97 @@
+/// Walk-forward volatility forecasts for the next 21 sessions and what was realized. Targets do not overlap. ETFs and reference portfolios only.
+table 'Volatility Forecasts'
+	lineageTag: e9b5662b-f4fb-5302-8893-aa890fcd6bc0
+
+	column 'Series Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0a997872-328f-5a78-a5b5-39b95eed7e88
+		summarizeBy: none
+		sourceColumn: Series Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Model Code'
+		dataType: string
+		isHidden
+		lineageTag: 76a0b28b-2426-5d58-bf88-7250beebb82e
+		summarizeBy: none
+		sourceColumn: Model Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Forecast Made On'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 38d8a35a-f06f-5497-b57c-61b9bcdfab92
+		summarizeBy: none
+		sourceColumn: Forecast Made On
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Target Start'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 6879a5dc-e9aa-5afa-bbc7-53d9ff654fdd
+		summarizeBy: none
+		sourceColumn: Target Start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Target End'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 9d704a75-66ef-5c90-9f75-847b0283402f
+		summarizeBy: none
+		sourceColumn: Target End
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Forecast Value'
+		dataType: double
+		isHidden
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: df1c74b2-2abd-5900-8333-d32faf6a3909
+		summarizeBy: none
+		sourceColumn: Forecast Value
+
+		annotation SummarizationSetBy = User
+
+	column 'Realized Value'
+		dataType: double
+		isHidden
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 407c9757-a970-5d15-bb73-0c52a3f0401d
+		summarizeBy: none
+		sourceColumn: Realized Value
+
+		annotation SummarizationSetBy = User
+
+	partition 'Volatility Forecasts' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnLoadCsv("fact_volatility_forecast.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"series_key", Int64.Type}, {"model_code", type text}, {"origin_date", type date},
+						{"target_start", type date}, {"target_end", type date}, {"forecast_volatility", type number},
+						{"realised_volatility", type number}}, "en-US"),
+					// Forecast Made On is the last day of information; the target starts on the next session
+					#"Renamed to business names" = Table.RenameColumns(#"Set data types", {
+						{"series_key", "Series Key"}, {"model_code", "Model Code"}, {"origin_date", "Forecast Made On"},
+						{"target_start", "Target Start"}, {"target_end", "Target End"}, {"forecast_volatility", "Forecast Value"},
+						{"realised_volatility", "Realized Value"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

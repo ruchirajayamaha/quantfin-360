@@ -1,0 +1,196 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "0917c9a35a9bf9f4ca33",
+  "displayName": "Portfolio Analytics",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "730e3b1a909a3de2e965",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Series"
+              }
+            },
+            "Property": "Series Type"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "x",
+              "Entity": "Series",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "x"
+                          }
+                        },
+                        "Property": "Series Type"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Reference portfolio'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Strategy'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "0922bf96070b6cd6ef11",
+      "target": "af91b343a9fa1fb01cb9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0922bf96070b6cd6ef11",
+      "target": "b1df1b5cd9d82ee67e2f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0922bf96070b6cd6ef11",
+      "target": "6534bf795683b0fbee92",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0922bf96070b6cd6ef11",
+      "target": "ad74cadd167cdcfed3e4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ad74cadd167cdcfed3e4",
+      "target": "af91b343a9fa1fb01cb9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ad74cadd167cdcfed3e4",
+      "target": "b1df1b5cd9d82ee67e2f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ad74cadd167cdcfed3e4",
+      "target": "6534bf795683b0fbee92",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ad74cadd167cdcfed3e4",
+      "target": "0922bf96070b6cd6ef11",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b1df1b5cd9d82ee67e2f",
+      "target": "af91b343a9fa1fb01cb9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b1df1b5cd9d82ee67e2f",
+      "target": "0922bf96070b6cd6ef11",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b1df1b5cd9d82ee67e2f",
+      "target": "ad74cadd167cdcfed3e4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b1df1b5cd9d82ee67e2f",
+      "target": "6534bf795683b0fbee92",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6534bf795683b0fbee92",
+      "target": "af91b343a9fa1fb01cb9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6534bf795683b0fbee92",
+      "target": "b1df1b5cd9d82ee67e2f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6534bf795683b0fbee92",
+      "target": "0922bf96070b6cd6ef11",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6534bf795683b0fbee92",
+      "target": "ad74cadd167cdcfed3e4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b1df1b5cd9d82ee67e2f",
+      "target": "7505510558786b7dc493",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b1df1b5cd9d82ee67e2f",
+      "target": "c1835292267d93304652",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0922bf96070b6cd6ef11",
+      "target": "7505510558786b7dc493",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0922bf96070b6cd6ef11",
+      "target": "c1835292267d93304652",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ad74cadd167cdcfed3e4",
+      "target": "7505510558786b7dc493",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ad74cadd167cdcfed3e4",
+      "target": "c1835292267d93304652",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6534bf795683b0fbee92",
+      "target": "7505510558786b7dc493",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6534bf795683b0fbee92",
+      "target": "c1835292267d93304652",
+      "type": "NoFilter"
+    }
+  ]
+}

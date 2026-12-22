@@ -1,0 +1,47 @@
+/// The two volatility forecast models: EWMA (lambda 0.94) and the 63-day historical baseline.
+table 'Forecast Model'
+	lineageTag: 736c047a-e0ad-5c36-b97b-a3fa2889baa8
+
+	column 'Model Code'
+		dataType: string
+		lineageTag: 8afa67f1-7122-5c21-920c-dbd6d1d6f7e6
+		summarizeBy: none
+		sourceColumn: Model Code
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Forecast Model'
+		dataType: string
+		lineageTag: 3e344eec-a129-5be6-a99b-7a9305435d74
+		summarizeBy: none
+		sourceColumn: Forecast Model
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Sort Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7f39e215-6471-55cf-9844-7bd778fbc65b
+		summarizeBy: none
+		sourceColumn: Sort Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Forecast Model' = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+					Source = fnLoadCsv("dim_forecast_model.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"model_code", type text}, {"model_name", type text}, {"sort_order", Int64.Type}}, "en-US"),
+					#"Renamed to business names" = Table.RenameColumns(#"Set data types", {
+						{"model_code", "Model Code"}, {"model_name", "Forecast Model"}, {"sort_order", "Sort Order"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

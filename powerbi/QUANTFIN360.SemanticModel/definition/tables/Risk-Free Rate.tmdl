@@ -1,0 +1,64 @@
+/// Daily risk-free return from the 3-month T-bill (DTB3), point-in-time.
+table 'Risk-Free Rate'
+	lineageTag: 3b101a6c-1b4c-54e8-ac46-05cc09b2ec75
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 03d4216f-4541-5a82-99d7-3268bd6f6394
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'T-Bill Yield (%)'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8def5d26-e02a-5487-86a9-af56897dcac2
+		summarizeBy: none
+		sourceColumn: T-Bill Yield (%)
+
+		annotation SummarizationSetBy = User
+
+	column 'T-Bill Observation Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d1066350-74ae-562d-963b-bdac0e83a5de
+		summarizeBy: none
+		sourceColumn: T-Bill Observation Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Risk-Free Daily Return'
+		dataType: double
+		formatString: 0.0000%
+		lineageTag: f4cdcd94-d939-55f5-a889-abd6573ce175
+		summarizeBy: none
+		sourceColumn: Risk-Free Daily Return
+
+		annotation SummarizationSetBy = User
+
+	partition 'Risk-Free Rate' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnLoadCsv("fact_risk_free_daily.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"date", type date}, {"dtb3_percent", type number}, {"dtb3_observation_date", type date},
+						{"rf_daily", type number}, {"rf_daily_french", type number}}, "en-US"),
+					// The French RF is only a cross-check (validated in the warehouse, empty after 2026-10-30)
+					#"Removed comparison column" = Table.RemoveColumns(#"Set data types", {"rf_daily_french"}),
+					#"Renamed to business names" = Table.RenameColumns(#"Removed comparison column", {
+						{"date", "Date"}, {"dtb3_percent", "T-Bill Yield (%)"}, {"dtb3_observation_date", "T-Bill Observation Date"},
+						{"rf_daily", "Risk-Free Daily Return"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

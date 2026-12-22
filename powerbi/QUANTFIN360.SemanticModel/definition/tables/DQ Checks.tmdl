@@ -1,0 +1,94 @@
+/// Stage 02 data-quality checks (PASS / WARN / FAIL / INFO).
+table 'DQ Checks'
+	lineageTag: 66a18996-9a2c-52be-a12f-713eb7a985bf
+
+	column Dataset
+		dataType: string
+		lineageTag: 5ca7d2a3-50ff-5ba1-b16d-cfee0c86f9ae
+		summarizeBy: none
+		sourceColumn: Dataset
+
+		annotation SummarizationSetBy = User
+
+	column Check
+		dataType: string
+		lineageTag: ed1da240-1e93-55d2-b2bf-66c660aaf817
+		summarizeBy: none
+		sourceColumn: Check
+
+		annotation SummarizationSetBy = User
+
+	column Description
+		dataType: string
+		lineageTag: dbc9a0e4-7a65-5538-8602-8af7dc3a4c1d
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = User
+
+	column Status
+		dataType: string
+		lineageTag: 8b067426-2e6b-5dbc-8af9-bb9946e02400
+		summarizeBy: none
+		sourceColumn: Status
+		sortByColumn: 'Status Order'
+
+		annotation SummarizationSetBy = User
+
+	column Metric
+		dataType: string
+		lineageTag: 72306806-b013-553f-a24d-6addd48aa347
+		summarizeBy: none
+		sourceColumn: Metric
+
+		annotation SummarizationSetBy = User
+
+	column Detail
+		dataType: string
+		lineageTag: 1f02bb56-3fb7-5c98-bc6d-5365006c3c0e
+		summarizeBy: none
+		sourceColumn: Detail
+
+		annotation SummarizationSetBy = User
+
+	column 'Run At (UTC)'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: d4446c9d-e250-5393-bf6e-748faf4c870d
+		summarizeBy: none
+		sourceColumn: Run At (UTC)
+
+		annotation SummarizationSetBy = User
+
+	column 'Status Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 84e0d2c2-7aa7-52fe-9920-2e999c114dbc
+		summarizeBy: none
+		sourceColumn: Status Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'DQ Checks' = m
+		mode: import
+		queryGroup: 'Data Quality'
+		source =
+				let
+					Source = fnLoadCsv("dq_check.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"dataset", type text}, {"check_id", type text}, {"description", type text}, {"status", type text},
+						{"metric", type text}, {"detail", type text}, {"run_at_utc", type datetimezone}}, "en-US"),
+					// Keep the timestamp in UTC: without this step Power BI would convert it to the PC's local time zone
+					#"Converted run time to UTC" = Table.TransformColumns(#"Set data types", {{"run_at_utc", each DateTimeZone.RemoveZone(DateTimeZone.ToUtc(_)), type datetime}}),
+					// Severity order for sorting: failures first
+					#"Added status order" = Table.AddColumn(#"Converted run time to UTC", "Status Order", each
+						if [status] = "FAIL" then 1 else if [status] = "WARN" then 2 else if [status] = "INFO" then 3 else 4, Int64.Type),
+					#"Renamed to business names" = Table.RenameColumns(#"Added status order", {
+						{"dataset", "Dataset"}, {"check_id", "Check"}, {"description", "Description"}, {"status", "Status"},
+						{"metric", "Metric"}, {"detail", "Detail"}, {"run_at_utc", "Run At (UTC)"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

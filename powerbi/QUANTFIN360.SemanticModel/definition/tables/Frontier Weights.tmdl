@@ -1,0 +1,48 @@
+/// Asset weights of the frontier, minimum-variance and maximum-Sharpe portfolios (in-sample).
+table 'Frontier Weights'
+	lineageTag: 40b225b3-9bb3-57f6-86d0-a8be6507279e
+
+	column 'Point Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cb61b9d6-712f-5642-a597-573e2b1b26a5
+		summarizeBy: none
+		sourceColumn: Point Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Asset Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7b360a59-c353-575d-9c2c-d6edb739864d
+		summarizeBy: none
+		sourceColumn: Asset Key
+
+		annotation SummarizationSetBy = User
+
+	column Weight
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 1803c017-e3d2-58c7-ae3b-33a9022c5135
+		summarizeBy: none
+		sourceColumn: Weight
+
+		annotation SummarizationSetBy = User
+
+	partition 'Frontier Weights' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnLoadCsv("fact_frontier_weight.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"point_key", Int64.Type}, {"asset_key", Int64.Type}, {"weight", type number}}, "en-US"),
+					#"Renamed to business names" = Table.RenameColumns(#"Set data types", {
+						{"point_key", "Point Key"}, {"asset_key", "Asset Key"}, {"weight", "Weight"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

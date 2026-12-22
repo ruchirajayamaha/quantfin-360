@@ -1,0 +1,129 @@
+/// Points of the efficient frontier chart per estimation window. Basis separates in-sample (illustrative) points from out-of-sample strategy results.
+table 'Frontier Portfolio'
+	lineageTag: 50588469-e46b-55a8-800b-f4837fb0a387
+
+	column 'Point Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 17244e42-33b0-54b1-80b1-30d4b7f42ed0
+		summarizeBy: none
+		sourceColumn: Point Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Frontier Window Code'
+		dataType: string
+		isHidden
+		lineageTag: cc2a24a4-3fd3-5445-9d5b-c5eb2d5171ee
+		summarizeBy: none
+		sourceColumn: Frontier Window Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Estimation Window'
+		dataType: string
+		lineageTag: d7d160a6-6c56-5887-9495-f93364695593
+		summarizeBy: none
+		sourceColumn: Estimation Window
+
+		annotation SummarizationSetBy = User
+
+	column Basis
+		dataType: string
+		lineageTag: 7971e790-cd5d-5916-af75-635e7b26f555
+		summarizeBy: none
+		sourceColumn: Basis
+
+		annotation SummarizationSetBy = User
+
+	column 'Point Type'
+		dataType: string
+		lineageTag: cfc0a866-c0a5-549f-a4e3-3bc7cecd615e
+		summarizeBy: none
+		sourceColumn: Point Type
+
+		annotation SummarizationSetBy = User
+
+	column 'Point Name'
+		dataType: string
+		lineageTag: 0325c68f-3f46-5387-b8f4-337ac4a75ace
+		summarizeBy: none
+		sourceColumn: Point Name
+
+		annotation SummarizationSetBy = User
+
+	column 'Point Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 150b134b-d8b7-52b6-8782-2119f289eda5
+		summarizeBy: none
+		sourceColumn: Point Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Average Return Value'
+		dataType: double
+		isHidden
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 11180a63-2465-5031-8a70-a938e7815481
+		summarizeBy: none
+		sourceColumn: Average Return Value
+
+		annotation SummarizationSetBy = User
+
+	column 'Volatility Value'
+		dataType: double
+		isHidden
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3ca68ccf-96e2-54d6-85d0-66391016f829
+		summarizeBy: none
+		sourceColumn: Volatility Value
+
+		annotation SummarizationSetBy = User
+
+	column 'Sharpe Ratio Value'
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: 2fcf76fa-5810-553f-806d-2ccfd1150e91
+		summarizeBy: none
+		sourceColumn: Sharpe Ratio Value
+
+		annotation SummarizationSetBy = User
+
+	column 'Chart Label'
+		dataType: string
+		lineageTag: 0dc013d1-1d9b-511e-baa3-0c02eaedaf7b
+		summarizeBy: none
+		sourceColumn: Chart Label
+		sortByColumn: 'Point Order'
+
+		annotation SummarizationSetBy = User
+
+	partition 'Frontier Portfolio' = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+					Source = fnLoadCsv("dim_frontier_portfolio.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"point_key", Int64.Type}, {"window_code", type text}, {"window_label", type text},
+						{"basis", type text}, {"point_type", type text}, {"point_name", type text},
+						{"point_order", Int64.Type}, {"expected_return", type number}, {"volatility", type number},
+						{"sharpe_ratio", type number}}, "en-US"),
+					// Basis must stay visible in every chart: in-sample points were chosen with hindsight
+					#"Renamed to business names" = Table.RenameColumns(#"Set data types", {
+						{"point_key", "Point Key"}, {"window_code", "Frontier Window Code"}, {"window_label", "Estimation Window"},
+						{"basis", "Basis"}, {"point_type", "Point Type"}, {"point_name", "Point Name"},
+						{"point_order", "Point Order"}, {"expected_return", "Average Return Value"}, {"volatility", "Volatility Value"},
+						{"sharpe_ratio", "Sharpe Ratio Value"}}),
+					// Label for the scatter chart: names for ETFs and optimal portfolios, invisible (thin space) labels for the 25 frontier points
+					#"Added chart label" = Table.AddColumn(#"Renamed to business names", "Chart Label", each if [Point Type] <> "Efficient frontier" then [Point Name] else
+						Text.Combine(List.Transform({0..4}, (bit) => Character.FromNumber(if Number.Mod(Number.IntegerDivide([Point Order], Number.Power(2, bit)), 2) = 0 then 8201 else 8202))), type text)
+				in
+					#"Added chart label"
+
+	annotation PBI_ResultType = Table
+

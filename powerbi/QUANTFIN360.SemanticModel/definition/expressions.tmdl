@@ -1,0 +1,276 @@
+/// Folder that holds the Power BI exports of the DuckDB warehouse (data/powerbi). Must end with a backslash. Change it in Transform data > Edit parameters when the project is moved to another computer.
+expression DataFolder = "C:\path\to\quantfin-360\data\powerbi\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: ef9bb623-1cb9-5434-8244-fc3169b47bb7
+	queryGroup: Parameters
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+/// First date of the analysis data (config/project.yaml data_start). Observations before it are warehouse base periods and are not loaded.
+expression DataStartDate = #date(2012, 1, 1) meta [IsParameterQuery = true, Type = "Date", IsParameterQueryRequired = true]
+	lineageTag: 6f64e72c-cf68-52be-96ab-12ecacedea65
+	queryGroup: Parameters
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Date
+
+/// Loads one CSV from DataFolder: picks the file by name from a single Folder source, reads it as UTF-8, promotes headers and turns empty fields (SQL NULL in the export contract) into real nulls.
+expression fnLoadCsv =
+		(FileName as text) as table =>
+		let
+			// One folder = one data source for every query (no privacy-level prompts between files)
+			Files = Folder.Files(DataFolder),
+			#"Selected file" = Table.SelectRows(Files, each [Name] = FileName),
+			// Fail loudly if the export file is missing or ambiguous
+			#"Checked single file" =
+				if Table.RowCount(#"Selected file") = 1 then #"Selected file"
+				else error Error.Record("Export file not found or not unique", FileName),
+			#"File content" = #"Checked single file"{0}[Content],
+			#"Parsed CSV" = Csv.Document(#"File content", [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			#"Used first row as headers" = Table.PromoteHeaders(#"Parsed CSV", [PromoteAllScalars = true]),
+			// Export contract: an empty field means NULL; make it a real null before typing
+			#"Empty fields to null" = Table.TransformColumns(#"Used first row as headers", {}, each if _ = "" then null else _)
+		in
+			#"Empty fields to null"
+	lineageTag: 62bc60c0-53c1-5908-aff9-579a2058f51d
+	queryGroup: Functions
+
+	annotation PBI_ResultType = Function
+
+/// Asset dimension source (dim_asset.csv), typed. Shared by Asset, the Series append and the Correlation Matrix merge.
+expression src_dim_asset =
+		let
+			Source = fnLoadCsv("dim_asset.csv"),
+			#"Set data types" = Table.TransformColumnTypes(Source, {
+				{"asset_key", Int64.Type}, {"ticker", type text}, {"asset_name", type text},
+				{"asset_class", type text}, {"sub_class", type text}, {"is_benchmark", type logical},
+				{"exchange", type text}, {"currency", type text}, {"first_trade_date", type date},
+				{"sort_order", Int64.Type}}, "en-US")
+		in
+			#"Set data types"
+	lineageTag: ead9ed15-f583-5251-97ed-446416f3a8b6
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+/// Reference portfolio dimension source (dim_portfolio.csv), typed. Used by the Series append.
+expression src_dim_portfolio =
+		let
+			Source = fnLoadCsv("dim_portfolio.csv"),
+			#"Set data types" = Table.TransformColumnTypes(Source, {
+				{"portfolio_key", Int64.Type}, {"portfolio_code", type text}, {"portfolio_name", type text},
+				{"portfolio_type", type text}, {"rebalancing", type text}}, "en-US")
+		in
+			#"Set data types"
+	lineageTag: 37848046-e154-5541-877e-e3e64b1ab508
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+/// Strategy dimension source (dim_strategy.csv), typed. Used by the Series append.
+expression src_dim_strategy =
+		let
+			Source = fnLoadCsv("dim_strategy.csv"),
+			#"Set data types" = Table.TransformColumnTypes(Source, {
+				{"strategy_key", Int64.Type}, {"strategy_code", type text}, {"strategy_name", type text},
+				{"family", type text}, {"method", type text}, {"rebalancing", type text},
+				{"estimation_window_months", Int64.Type}, {"execution_lag_sessions", Int64.Type},
+				{"transaction_cost_bps", type number}, {"max_weight", type number},
+				{"covariance", type text}, {"expected_returns", type text}}, "en-US")
+		in
+			#"Set data types"
+	lineageTag: f92f4f6d-6316-5d0d-936d-8e4e669357bd
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+/// FRED series catalogue source (dim_macro_series.csv), typed. Enriched by a merge in Macro Series.
+expression src_dim_macro_series =
+		let
+			Source = fnLoadCsv("dim_macro_series.csv"),
+			#"Set data types" = Table.TransformColumnTypes(Source, {
+				{"macro_series_key", Int64.Type}, {"series_id", type text}, {"title", type text},
+				{"series_group", type text}, {"frequency", type text}, {"frequency_code", type text},
+				{"units", type text}, {"seasonal_adjustment", type text}, {"availability_rule", type text},
+				{"typical_publication_lag_days", type number}, {"is_ex_post", type logical},
+				{"uses_vintage", type logical}, {"missing_values_reported", Int64.Type},
+				{"why_included", type text}, {"fred_last_updated", type text}, {"source_url", type text},
+				{"notes", type text}}, "en-US")
+		in
+			#"Set data types"
+	lineageTag: 26ddf840-33a6-5f4d-b7b1-47031cb73522
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+/// Stage 02 coverage report (dq_coverage.csv), typed. Merged into Macro Series to show each series' coverage.
+expression src_dq_coverage =
+		let
+			Source = fnLoadCsv("dq_coverage.csv"),
+			#"Set data types" = Table.TransformColumnTypes(Source, {
+				{"dataset", type text}, {"item", type text}, {"frequency", type text},
+				{"first_date", type date}, {"last_date", type date}, {"row_count", Int64.Type}}, "en-US")
+		in
+			#"Set data types"
+	lineageTag: 42c5884f-8c96-5d35-a07c-cd03f1217ab1
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+/// Pairwise correlations source (fact_correlation_matrix.csv), typed. Asset labels are merged in Correlation Matrix.
+expression src_fact_correlation_matrix =
+		let
+			Source = fnLoadCsv("fact_correlation_matrix.csv"),
+			#"Set data types" = Table.TransformColumnTypes(Source, {
+				{"window_code", type text}, {"asset_key_1", Int64.Type}, {"asset_key_2", Int64.Type},
+				{"correlation", type number}}, "en-US")
+		in
+			#"Set data types"
+	lineageTag: eb78a8a6-d929-5fd7-a931-30439a690100
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+/// ETF rows of the Series dimension (Series Key 1-9 = asset key). Appended in Series.
+expression stg_Series_ETF =
+		let
+			Source = src_dim_asset,
+			#"Added Series Key" = Table.AddColumn(Source, "Series Key", each [asset_key], Int64.Type),
+			#"Added Series Type" = Table.AddColumn(#"Added Series Key", "Series Type", each "ETF", type text),
+			// Strategy attributes do not apply to an ETF: null means "not applicable"
+			#"Added Method (n/a)" = Table.AddColumn(#"Added Series Type", "Method", each null, type nullable text),
+			#"Added Rebalancing (n/a)" = Table.AddColumn(#"Added Method (n/a)", "Rebalancing", each null, type nullable text),
+			#"Added Max Weight (n/a)" = Table.AddColumn(#"Added Rebalancing (n/a)", "Max Weight", each null, type nullable number),
+			#"Added Transaction Cost (n/a)" = Table.AddColumn(#"Added Max Weight (n/a)", "Transaction Cost (bps)", each null, type nullable number),
+			#"Renamed to series schema" = Table.RenameColumns(#"Added Transaction Cost (n/a)", {
+				{"ticker", "Series Code"}, {"asset_name", "Series Name"}, {"asset_class", "Category"},
+				{"is_benchmark", "Is Benchmark"}, {"sort_order", "Sort Order"}}),
+			#"Selected series columns" = Table.SelectColumns(#"Renamed to series schema", {
+				"Series Key", "Series Code", "Series Name", "Series Type", "Category", "Method",
+				"Rebalancing", "Max Weight", "Transaction Cost (bps)", "Is Benchmark", "Sort Order"})
+		in
+			#"Selected series columns"
+	lineageTag: 5a997908-a48e-5356-893e-1f4dc504b734
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+/// Reference portfolio rows of the Series dimension (Series Key 101-102 = 100 + portfolio key). Appended in Series.
+expression stg_Series_Reference =
+		let
+			Source = src_dim_portfolio,
+			#"Added Series Key" = Table.AddColumn(Source, "Series Key", each 100 + [portfolio_key], Int64.Type),
+			#"Added Series Type" = Table.AddColumn(#"Added Series Key", "Series Type", each "Reference portfolio", type text),
+			#"Added Category" = Table.AddColumn(#"Added Series Type", "Category", each "Reference portfolio", type text),
+			#"Added Method" = Table.AddColumn(#"Added Category", "Method", each "Fixed weights", type text),
+			// Reference portfolios have no weight cap and no modelled costs: not applicable (null)
+			#"Added Max Weight (n/a)" = Table.AddColumn(#"Added Method", "Max Weight", each null, type nullable number),
+			#"Added Transaction Cost (n/a)" = Table.AddColumn(#"Added Max Weight (n/a)", "Transaction Cost (bps)", each null, type nullable number),
+			#"Added Is Benchmark" = Table.AddColumn(#"Added Transaction Cost (n/a)", "Is Benchmark", each false, type logical),
+			#"Added Sort Order" = Table.AddColumn(#"Added Is Benchmark", "Sort Order", each 100 + [portfolio_key], Int64.Type),
+			#"Renamed to series schema" = Table.RenameColumns(#"Added Sort Order", {
+				{"portfolio_code", "Series Code"}, {"portfolio_name", "Series Name"}, {"rebalancing", "Rebalancing"}}),
+			#"Selected series columns" = Table.SelectColumns(#"Renamed to series schema", {
+				"Series Key", "Series Code", "Series Name", "Series Type", "Category", "Method",
+				"Rebalancing", "Max Weight", "Transaction Cost (bps)", "Is Benchmark", "Sort Order"})
+		in
+			#"Selected series columns"
+	lineageTag: 406fe192-afe8-573e-a83e-8e73884caa50
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+/// Strategy rows of the Series dimension (Series Key 201-206 = 200 + strategy key). Appended in Series.
+expression stg_Series_Strategy =
+		let
+			Source = src_dim_strategy,
+			#"Added Series Key" = Table.AddColumn(Source, "Series Key", each 200 + [strategy_key], Int64.Type),
+			#"Added Series Type" = Table.AddColumn(#"Added Series Key", "Series Type", each "Strategy", type text),
+			#"Added Is Benchmark" = Table.AddColumn(#"Added Series Type", "Is Benchmark", each false, type logical),
+			#"Added Sort Order" = Table.AddColumn(#"Added Is Benchmark", "Sort Order", each 200 + [strategy_key], Int64.Type),
+			#"Renamed to series schema" = Table.RenameColumns(#"Added Sort Order", {
+				{"strategy_code", "Series Code"}, {"strategy_name", "Series Name"}, {"family", "Category"},
+				{"method", "Method"}, {"rebalancing", "Rebalancing"}, {"max_weight", "Max Weight"},
+				{"transaction_cost_bps", "Transaction Cost (bps)"}}),
+			#"Selected series columns" = Table.SelectColumns(#"Renamed to series schema", {
+				"Series Key", "Series Code", "Series Name", "Series Type", "Category", "Method",
+				"Rebalancing", "Max Weight", "Transaction Cost (bps)", "Is Benchmark", "Sort Order"})
+		in
+			#"Selected series columns"
+	lineageTag: 9078768e-1565-564b-9c4d-4b06e2e30301
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+/// ETF daily returns reshaped to the common Returns schema. Appended in Returns.
+expression stg_Returns_ETF =
+		let
+			Source = fnLoadCsv("fact_return_daily.csv"),
+			#"Set data types" = Table.TransformColumnTypes(Source, {
+				{"date", type date}, {"asset_key", Int64.Type}, {"price_return", type number},
+				{"total_return", type number}, {"total_return_vendor", type number}, {"is_corrected", type logical}}, "en-US"),
+			// Vendor reference return and correction flag are audit columns (kept in the warehouse)
+			#"Removed audit columns" = Table.RemoveColumns(#"Set data types", {"total_return_vendor", "is_corrected"}),
+			#"Added Series Key" = Table.AddColumn(#"Removed audit columns", "Series Key", each [asset_key], Int64.Type),
+			#"Added Return" = Table.AddColumn(#"Added Series Key", "Return", each [total_return], type number),
+			#"Added Gross Return" = Table.AddColumn(#"Added Return", "Gross Return", each [total_return], type number),
+			// ETFs are not traded by the backtest: turnover and costs are not applicable (null)
+			#"Added Turnover (n/a)" = Table.AddColumn(#"Added Gross Return", "Turnover", each null, type nullable number),
+			#"Added Transaction Cost (n/a)" = Table.AddColumn(#"Added Turnover (n/a)", "Transaction Cost", each null, type nullable number),
+			#"Renamed date column" = Table.RenameColumns(#"Added Transaction Cost (n/a)", {{"date", "Date"}, {"price_return", "Price Return"}}),
+			#"Selected returns columns" = Table.SelectColumns(#"Renamed date column", {
+				"Date", "Series Key", "Return", "Gross Return", "Price Return", "Turnover", "Transaction Cost"})
+		in
+			#"Selected returns columns"
+	lineageTag: 7899de77-80f7-50cd-b22c-20c6fb525de7
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+/// Reference portfolio daily returns reshaped to the common Returns schema. Appended in Returns.
+expression stg_Returns_Reference =
+		let
+			Source = fnLoadCsv("fact_portfolio_return_daily.csv"),
+			#"Set data types" = Table.TransformColumnTypes(Source, {
+				{"date", type date}, {"portfolio_key", Int64.Type}, {"portfolio_return", type number}}, "en-US"),
+			#"Added Series Key" = Table.AddColumn(#"Set data types", "Series Key", each 100 + [portfolio_key], Int64.Type),
+			#"Added Return" = Table.AddColumn(#"Added Series Key", "Return", each [portfolio_return], type number),
+			#"Added Gross Return" = Table.AddColumn(#"Added Return", "Gross Return", each [portfolio_return], type number),
+			// Price return exists only for ETFs; reference portfolios model no trading costs: null = not applicable
+			#"Added Price Return (n/a)" = Table.AddColumn(#"Added Gross Return", "Price Return", each null, type nullable number),
+			#"Added Turnover (n/a)" = Table.AddColumn(#"Added Price Return (n/a)", "Turnover", each null, type nullable number),
+			#"Added Transaction Cost (n/a)" = Table.AddColumn(#"Added Turnover (n/a)", "Transaction Cost", each null, type nullable number),
+			#"Renamed date column" = Table.RenameColumns(#"Added Transaction Cost (n/a)", {{"date", "Date"}}),
+			#"Selected returns columns" = Table.SelectColumns(#"Renamed date column", {
+				"Date", "Series Key", "Return", "Gross Return", "Price Return", "Turnover", "Transaction Cost"})
+		in
+			#"Selected returns columns"
+	lineageTag: f1ebf038-ba92-5995-abda-a2e70ae1d3d0
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+/// Strategy daily returns (net of costs) reshaped to the common Returns schema. Appended in Returns.
+expression stg_Returns_Strategy =
+		let
+			Source = fnLoadCsv("fact_strategy_return_daily.csv"),
+			#"Set data types" = Table.TransformColumnTypes(Source, {
+				{"date", type date}, {"strategy_key", Int64.Type}, {"gross_return", type number},
+				{"turnover", type number}, {"cost", type number}, {"net_return", type number}}, "en-US"),
+			#"Added Series Key" = Table.AddColumn(#"Set data types", "Series Key", each 200 + [strategy_key], Int64.Type),
+			// A strategy's Return is its net-of-cost return; gross and cost stay visible for analysis
+			#"Added Return (net)" = Table.AddColumn(#"Added Series Key", "Return", each [net_return], type number),
+			#"Added Price Return (n/a)" = Table.AddColumn(#"Added Return (net)", "Price Return", each null, type nullable number),
+			#"Renamed to returns schema" = Table.RenameColumns(#"Added Price Return (n/a)", {
+				{"date", "Date"}, {"gross_return", "Gross Return"}, {"turnover", "Turnover"}, {"cost", "Transaction Cost"}}),
+			#"Selected returns columns" = Table.SelectColumns(#"Renamed to returns schema", {
+				"Date", "Series Key", "Return", "Gross Return", "Price Return", "Turnover", "Transaction Cost"})
+		in
+			#"Selected returns columns"
+	lineageTag: 4c08a513-f424-5920-a5c9-eea61340c2c3
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+

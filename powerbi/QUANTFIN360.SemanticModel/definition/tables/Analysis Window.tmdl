@@ -1,0 +1,69 @@
+/// Named analysis windows (FULL, REPORTING, Y2020, Y2022, LAST3Y, COVID).
+table 'Analysis Window'
+	lineageTag: ab443b94-a8dd-5376-b685-3f94e332a890
+
+	column 'Window Code'
+		dataType: string
+		lineageTag: 7899081e-bc66-52bf-b4d4-80216fa1c2b7
+		summarizeBy: none
+		sourceColumn: Window Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Window Start'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8ed66c61-f796-5698-8e5e-71ff9c451f1b
+		summarizeBy: none
+		sourceColumn: Window Start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Window End'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: dfaa5934-8ac2-5d75-8972-01c49ac70c18
+		summarizeBy: none
+		sourceColumn: Window End
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Window
+		dataType: string
+		lineageTag: 6b853d04-67e3-5bcb-a078-5b948fc7fb06
+		summarizeBy: none
+		sourceColumn: Window
+		sortByColumn: 'Window Start'
+
+		annotation SummarizationSetBy = User
+
+	column Sessions
+		dataType: int64
+		formatString: 0
+		lineageTag: 22459cbd-20f9-563c-a624-f91723e858c1
+		summarizeBy: none
+		sourceColumn: Sessions
+
+		annotation SummarizationSetBy = User
+
+	partition 'Analysis Window' = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+					Source = fnLoadCsv("dim_analysis_window.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"window_code", type text}, {"start_date", type date}, {"end_date", type date},
+						{"label", type text}, {"n_sessions", Int64.Type}}, "en-US"),
+					#"Renamed to business names" = Table.RenameColumns(#"Set data types", {
+						{"window_code", "Window Code"}, {"start_date", "Window Start"}, {"end_date", "Window End"},
+						{"label", "Window"}, {"n_sessions", "Sessions"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

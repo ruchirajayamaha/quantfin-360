@@ -1,0 +1,18 @@
+// Wrong selections return blank plus an explanation, never a misleading number
+EVALUATE
+UNION (
+    ROW ( "Case", "No series selected", "Total Return", [Total Return], "Status", [Selection Status] ),
+    CALCULATETABLE (
+        ROW ( "Case", "Two series", "Total Return", [Total Return], "Status", [Selection Status] ),
+        TREATAS ( { "SPY", "QQQ" }, Series[Series Code] )
+    ),
+    CALCULATETABLE (
+        ROW ( "Case", "Strategy before inception", "Total Return", [Total Return], "Status", [Selection Status] ),
+        TREATAS ( { "SRP" }, Series[Series Code] ),
+        'Date'[Year] = 2013
+    ),
+    CALCULATETABLE (
+        ROW ( "Case", "One series", "Total Return", [Total Return], "Status", [Selection Status] ),
+        TREATAS ( { "SPY" }, Series[Series Code] )
+    )
+)

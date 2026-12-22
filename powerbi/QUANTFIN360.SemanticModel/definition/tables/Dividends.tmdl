@@ -1,0 +1,78 @@
+/// Cash distributions per ex-date and ETF (after the two documented corrections).
+table Dividends
+	lineageTag: d6dbac36-4e89-56e6-b26e-fd55f79444e7
+
+	column Ex-Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 2d10d55d-76a7-54ce-b1e5-5a7ade918700
+		summarizeBy: none
+		sourceColumn: Ex-Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Asset Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1c6e12c0-bac2-5487-b3ec-f503f0d77888
+		summarizeBy: none
+		sourceColumn: Asset Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Dividend per Share'
+		dataType: double
+		formatString: #,0.0000
+		lineageTag: 2025e038-e30b-5edc-a75f-83a3ad046f7b
+		summarizeBy: none
+		sourceColumn: Dividend per Share
+
+		annotation SummarizationSetBy = User
+
+	column 'Dividend Source'
+		dataType: string
+		lineageTag: 67865afc-04ea-5e1d-94cc-872895abe56a
+		summarizeBy: none
+		sourceColumn: Dividend Source
+
+		annotation SummarizationSetBy = User
+
+	column 'Prior Close'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8131aae9-9585-522f-8841-d1c9ed7081d1
+		summarizeBy: none
+		sourceColumn: Prior Close
+
+		annotation SummarizationSetBy = User
+
+	column 'Dividend Yield'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 20831119-6c7c-549e-81f0-f867fbedb81a
+		summarizeBy: none
+		sourceColumn: Dividend Yield
+
+		annotation SummarizationSetBy = User
+
+	partition Dividends = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnLoadCsv("fact_dividend.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"ex_date", type date}, {"asset_key", Int64.Type}, {"dividend_per_share", type number},
+						{"dividend_source", type text}, {"prior_close", type number}, {"dividend_yield_on_ex", type number}}, "en-US"),
+					#"Renamed to business names" = Table.RenameColumns(#"Set data types", {
+						{"ex_date", "Ex-Date"}, {"asset_key", "Asset Key"}, {"dividend_per_share", "Dividend per Share"},
+						{"dividend_source", "Dividend Source"}, {"prior_close", "Prior Close"}, {"dividend_yield_on_ex", "Dividend Yield"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

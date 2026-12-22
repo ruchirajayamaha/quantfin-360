@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "b3ee013c9721151be10f",
+  "displayName": "Series tooltip",
+  "displayOption": "FitToPage",
+  "height": 210,
+  "width": 380,
+  "type": "Tooltip",
+  "visibility": "HiddenInViewMode",
+  "pageBinding": {
+    "name": "e418d689dcbd2d558e6b",
+    "type": "Tooltip",
+    "parameters": [
+      {
+        "name": "8c7ae5a24535fe7f2da3",
+        "boundFilter": "4b1f9ecf5089f85b6214",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Series"
+              }
+            },
+            "Property": "Short Name"
+          }
+        }
+      }
+    ]
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "4b1f9ecf5089f85b6214",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Series"
+              }
+            },
+            "Property": "Short Name"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  }
+}

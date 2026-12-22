@@ -1,0 +1,62 @@
+/// End-of-day (drifted, post-trade) strategy weights on month-end sessions.
+table 'Strategy Month-End Weights'
+	lineageTag: 7b963966-8186-57d1-a63a-07c69da6d5bc
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 163b2ac1-0523-529b-bcc5-9fa0928218d3
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Asset Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c502f762-e09c-5173-836e-0a40779f71ae
+		summarizeBy: none
+		sourceColumn: Asset Key
+
+		annotation SummarizationSetBy = User
+
+	column Weight
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c7b1837d-ac50-509f-a45d-39ca9699ce04
+		summarizeBy: none
+		sourceColumn: Weight
+
+		annotation SummarizationSetBy = User
+
+	column 'Series Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dfb4ef1b-fa74-54a2-a72d-d29e99ca2b76
+		summarizeBy: none
+		sourceColumn: Series Key
+
+		annotation SummarizationSetBy = User
+
+	partition 'Strategy Month-End Weights' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnLoadCsv("fact_strategy_weight_month_end.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"date", type date}, {"strategy_key", Int64.Type}, {"asset_key", Int64.Type}, {"weight", type number}}, "en-US"),
+					#"Added Series Key" = Table.AddColumn(#"Set data types", "Series Key", each 200 + [strategy_key], Int64.Type),
+					#"Removed source key" = Table.RemoveColumns(#"Added Series Key", {"strategy_key"}),
+					#"Renamed to business names" = Table.RenameColumns(#"Removed source key", {
+						{"date", "Date"}, {"asset_key", "Asset Key"}, {"weight", "Weight"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

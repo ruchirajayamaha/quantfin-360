@@ -1,0 +1,50 @@
+/// Fixed target weights of the reference portfolios (EW9, B6040).
+table 'Reference Portfolio Weights'
+	lineageTag: a1904088-72b6-5eab-895b-105754ce774b
+
+	column 'Asset Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 92de0c50-3d5a-58f9-a05c-0659db913f66
+		summarizeBy: none
+		sourceColumn: Asset Key
+
+		annotation SummarizationSetBy = User
+
+	column Weight
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b1a7e3df-50fd-5353-8eff-14fdaa63df29
+		summarizeBy: none
+		sourceColumn: Weight
+
+		annotation SummarizationSetBy = User
+
+	column 'Series Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 19c6a3a8-cfb0-5feb-8eb2-6c8d7fc3786a
+		summarizeBy: none
+		sourceColumn: Series Key
+
+		annotation SummarizationSetBy = User
+
+	partition 'Reference Portfolio Weights' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnLoadCsv("fact_portfolio_weight.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"portfolio_key", Int64.Type}, {"asset_key", Int64.Type}, {"weight", type number}}, "en-US"),
+					// Same key rule as the Series dimension: reference portfolios are 100 + portfolio key
+					#"Added Series Key" = Table.AddColumn(#"Set data types", "Series Key", each 100 + [portfolio_key], Int64.Type),
+					#"Removed source key" = Table.RemoveColumns(#"Added Series Key", {"portfolio_key"}),
+					#"Renamed to business names" = Table.RenameColumns(#"Removed source key", {{"asset_key", "Asset Key"}, {"weight", "Weight"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

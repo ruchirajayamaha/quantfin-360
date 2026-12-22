@@ -1,0 +1,167 @@
+/// One row per strategy and month-end signal: execution, estimation window, turnover, cost and optimiser diagnostics.
+table 'Strategy Rebalances'
+	lineageTag: 6b011b82-9bbb-57b9-a5e9-4b080abac720
+
+	column 'Signal Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d9119356-f9d2-5205-9ac1-b2c3ad56ed84
+		summarizeBy: none
+		sourceColumn: Signal Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Execution Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: d82d5224-87a9-5536-a82c-a35fbea066e6
+		summarizeBy: none
+		sourceColumn: Execution Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Estimation Start'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 91b2ab34-4d4f-514b-b11e-5b18710267d1
+		summarizeBy: none
+		sourceColumn: Estimation Start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Estimation End'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8a717ccb-3886-5f0d-b3e5-2bd06220f22d
+		summarizeBy: none
+		sourceColumn: Estimation End
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Estimation Sessions'
+		dataType: int64
+		formatString: 0
+		lineageTag: db2acc95-869c-53b1-9a0a-a3362f0eebcb
+		summarizeBy: none
+		sourceColumn: Estimation Sessions
+
+		annotation SummarizationSetBy = User
+
+	column Turnover
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 29e2d72c-5d57-59ef-a468-fbb7b7069016
+		summarizeBy: none
+		sourceColumn: Turnover
+
+		annotation SummarizationSetBy = User
+
+	column 'Transaction Cost'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 605eb984-59a2-58ea-989c-73be96bab10f
+		summarizeBy: none
+		sourceColumn: Transaction Cost
+
+		annotation SummarizationSetBy = User
+
+	column 'Optimizer Succeeded'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cef3a693-497b-51e9-8fa0-a696379a8372
+		summarizeBy: none
+		sourceColumn: Optimizer Succeeded
+
+		annotation SummarizationSetBy = User
+
+	column 'Fallback Used'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bfb46546-2e1e-5f46-a2b2-3a208af3d128
+		summarizeBy: none
+		sourceColumn: Fallback Used
+
+		annotation SummarizationSetBy = User
+
+	column 'Cap Binding'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ab0ac44b-a8c1-5a0a-b37a-f41dc35c3cce
+		summarizeBy: none
+		sourceColumn: Cap Binding
+
+		annotation SummarizationSetBy = User
+
+	column 'Covariance Shrinkage'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 52dc8ae1-c658-55f5-9e11-00b550c1fcb8
+		summarizeBy: none
+		sourceColumn: Covariance Shrinkage
+
+		annotation SummarizationSetBy = User
+
+	column 'Mean Shrinkage'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 570149b6-7b87-5650-be04-4db574b3198b
+		summarizeBy: none
+		sourceColumn: Mean Shrinkage
+
+		annotation SummarizationSetBy = User
+
+	column 'Ex-Ante Volatility'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d58e303d-bbfa-5fe1-9421-d1b4df06602f
+		summarizeBy: none
+		sourceColumn: Ex-Ante Volatility
+
+		annotation SummarizationSetBy = User
+
+	column 'Series Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 69a6d592-85b4-5c78-807e-0e3b4cccf34c
+		summarizeBy: none
+		sourceColumn: Series Key
+
+		annotation SummarizationSetBy = User
+
+	partition 'Strategy Rebalances' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnLoadCsv("fact_strategy_rebalance.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"strategy_key", Int64.Type}, {"signal_date", type date}, {"execution_date", type date},
+						{"est_window_start", type date}, {"est_window_end", type date}, {"n_obs", Int64.Type},
+						{"turnover", type number}, {"cost", type number}, {"optimizer_success", type logical},
+						{"optimizer_message", type text}, {"fallback_used", type logical}, {"cap_binding", type logical},
+						{"lw_shrinkage", type number}, {"bayes_stein_phi", type number}, {"ex_ante_volatility", type number}}, "en-US"),
+					// Same key rule as the Series dimension: strategies are 200 + strategy key
+					#"Added Series Key" = Table.AddColumn(#"Set data types", "Series Key", each 200 + [strategy_key], Int64.Type),
+					#"Removed source key and solver text" = Table.RemoveColumns(#"Added Series Key", {"strategy_key", "optimizer_message"}),
+					// Shrinkage values are null for strategies that do not estimate them: not applicable, not zero
+					#"Renamed to business names" = Table.RenameColumns(#"Removed source key and solver text", {
+						{"signal_date", "Signal Date"}, {"execution_date", "Execution Date"}, {"est_window_start", "Estimation Start"},
+						{"est_window_end", "Estimation End"}, {"n_obs", "Estimation Sessions"}, {"turnover", "Turnover"},
+						{"cost", "Transaction Cost"}, {"optimizer_success", "Optimizer Succeeded"}, {"fallback_used", "Fallback Used"},
+						{"cap_binding", "Cap Binding"}, {"lw_shrinkage", "Covariance Shrinkage"}, {"bayes_stein_phi", "Mean Shrinkage"},
+						{"ex_ante_volatility", "Ex-Ante Volatility"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,13 @@
+// Which model predicts the next 21 sessions better? Lower errors are better
+EVALUATE
+SUMMARIZECOLUMNS (
+    Series[Series Code],
+    'Forecast Model'[Forecast Model],
+    TREATAS ( { "SPY", "TLT", "GLD", "B6040" }, Series[Series Code] ),
+    "MAE", [Forecast MAE],
+    "RMSE", [Forecast RMSE],
+    "Bias", [Forecast Bias],
+    "Average Forecast", [Forecast Volatility],
+    "Average Realized", [Realized Volatility (Next 21D)]
+)
+ORDER BY Series[Series Code], 'Forecast Model'[Forecast Model]

@@ -1,0 +1,83 @@
+/// Raw data snapshots (provenance); Is Pinned marks the snapshots used by the build.
+table 'Source Snapshots'
+	lineageTag: dc7d36d5-6807-58b7-99f0-b33f344c643e
+
+	column Source
+		dataType: string
+		lineageTag: 6428498d-4f4a-521c-9d3d-6d7cfbdd5c7d
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = User
+
+	column 'Snapshot ID'
+		dataType: string
+		lineageTag: 0f046cf1-6178-56d7-aa64-d5b138564f5f
+		summarizeBy: none
+		sourceColumn: Snapshot ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Completed At (UTC)'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 4f1021c1-a818-5be7-ab80-537bfaa9eb57
+		summarizeBy: none
+		sourceColumn: Completed At (UTC)
+
+		annotation SummarizationSetBy = User
+
+	column Files
+		dataType: int64
+		formatString: 0
+		lineageTag: 968d0b05-5709-511d-9523-dabb78db7e95
+		summarizeBy: sum
+		sourceColumn: Files
+
+		annotation SummarizationSetBy = User
+
+	column Bytes
+		dataType: int64
+		formatString: #,0
+		lineageTag: c0212a36-7153-5f69-a864-1d4a4dc0829c
+		summarizeBy: sum
+		sourceColumn: Bytes
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Pinned'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d81d6ea8-f878-57d9-a0df-70ccb87b6903
+		summarizeBy: none
+		sourceColumn: Is Pinned
+
+		annotation SummarizationSetBy = User
+
+	column 'Raw Folder'
+		dataType: string
+		lineageTag: db9d8224-78a8-53a9-a4a8-3a2e2b894cc6
+		summarizeBy: none
+		sourceColumn: Raw Folder
+
+		annotation SummarizationSetBy = User
+
+	partition 'Source Snapshots' = m
+		mode: import
+		queryGroup: 'Data Quality'
+		source =
+				let
+					Source = fnLoadCsv("audit_source_snapshot.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"source", type text}, {"snapshot_id", type text}, {"completed_at", type datetimezone},
+						{"file_count", Int64.Type}, {"total_bytes", Int64.Type}, {"is_pinned", type logical}, {"raw_dir", type text}}, "en-US"),
+					// Keep the timestamp in UTC: without this step Power BI would convert it to the PC's local time zone
+					#"Converted completion time to UTC" = Table.TransformColumns(#"Set data types", {{"completed_at", each DateTimeZone.RemoveZone(DateTimeZone.ToUtc(_)), type datetime}}),
+					#"Renamed to business names" = Table.RenameColumns(#"Converted completion time to UTC", {
+						{"source", "Source"}, {"snapshot_id", "Snapshot ID"}, {"completed_at", "Completed At (UTC)"},
+						{"file_count", "Files"}, {"total_bytes", "Bytes"}, {"is_pinned", "Is Pinned"}, {"raw_dir", "Raw Folder"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

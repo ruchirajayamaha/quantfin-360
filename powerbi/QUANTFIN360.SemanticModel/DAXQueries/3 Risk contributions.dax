@@ -1,0 +1,12 @@
+// Which ETF causes the risk? In 60/40, SPY is 60% of the money but almost all of the risk
+EVALUATE
+SUMMARIZECOLUMNS (
+    Series[Series Name],
+    Asset[Ticker],
+    TREATAS ( { "EW9", "B6040" }, Series[Series Code] ),
+    "Weight", [Portfolio Weight],
+    "Risk Contribution", [Asset Risk Contribution],
+    "Risk Share", [Asset Risk Share],
+    "Return Contribution", [Asset Return Contribution]
+)
+ORDER BY Series[Series Name], [Risk Share] DESC

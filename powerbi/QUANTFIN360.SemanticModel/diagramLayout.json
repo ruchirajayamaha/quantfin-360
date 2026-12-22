@@ -1,0 +1,1020 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 290,
+            "y": 0
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "3e9394e0-64f3-5282-a393-daea202e2c7e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 580,
+            "y": 0
+          },
+          "nodeIndex": "Series",
+          "nodeLineageTag": "d026fa7a-c1f9-5278-8de1-32e333c11352",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 870,
+            "y": 0
+          },
+          "nodeIndex": "Asset",
+          "nodeLineageTag": "1164111b-caa3-540a-aea2-70475c83b1ca",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1160,
+            "y": 0
+          },
+          "nodeIndex": "Macro Series",
+          "nodeLineageTag": "7ba4c25b-ee2a-50d0-bb3b-29dd6487cee0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1450,
+            "y": 0
+          },
+          "nodeIndex": "Factor",
+          "nodeLineageTag": "dcece8d2-fd68-5abf-95b0-0965b8a09b30",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1740,
+            "y": 0
+          },
+          "nodeIndex": "Analysis Window",
+          "nodeLineageTag": "ab443b94-a8dd-5376-b685-3f94e332a890",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 2030,
+            "y": 0
+          },
+          "nodeIndex": "Stress Period",
+          "nodeLineageTag": "9c1ecf07-77bf-5d09-bd82-52add629b563",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 460
+          },
+          "nodeIndex": "Returns",
+          "nodeLineageTag": "9306e6bf-0e71-545a-a1ed-08a6c1f9624a",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 290,
+            "y": 460
+          },
+          "nodeIndex": "Strategy Rebalances",
+          "nodeLineageTag": "6b011b82-9bbb-57b9-a5e9-4b080abac720",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 580,
+            "y": 460
+          },
+          "nodeIndex": "Strategy Target Weights",
+          "nodeLineageTag": "8f636ade-57a1-5331-a8f6-a9cd3a3ca66a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 870,
+            "y": 460
+          },
+          "nodeIndex": "Strategy Month-End Weights",
+          "nodeLineageTag": "7b963966-8186-57d1-a63a-07c69da6d5bc",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 1160,
+            "y": 460
+          },
+          "nodeIndex": "Reference Portfolio Weights",
+          "nodeLineageTag": "a1904088-72b6-5eab-895b-105754ce774b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 1450,
+            "y": 460
+          },
+          "nodeIndex": "Risk Contribution",
+          "nodeLineageTag": "1aab28ed-b966-5ced-a104-de5247a9b21f",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 1740,
+            "y": 460
+          },
+          "nodeIndex": "Correlation Matrix",
+          "nodeLineageTag": "0b72a790-ba63-5d9f-8057-5783bb57a9e9",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 2030,
+            "y": 460
+          },
+          "nodeIndex": "Prices",
+          "nodeLineageTag": "878ebab8-7b87-5dcb-b9fe-99f63bd6635f",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 2320,
+            "y": 460
+          },
+          "nodeIndex": "Dividends",
+          "nodeLineageTag": "d6dbac36-4e89-56e6-b26e-fd55f79444e7",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 435,
+            "y": 920
+          },
+          "nodeIndex": "Risk-Free Rate",
+          "nodeLineageTag": "3b101a6c-1b4c-54e8-ac46-05cc09b2ec75",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 16
+        },
+        {
+          "location": {
+            "x": 725,
+            "y": 920
+          },
+          "nodeIndex": "Factor Returns",
+          "nodeLineageTag": "67c9b479-c720-5bd7-b630-bf718606b79a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 17
+        },
+        {
+          "location": {
+            "x": 1015,
+            "y": 920
+          },
+          "nodeIndex": "Factor Regression Coefficients",
+          "nodeLineageTag": "9ea52cc1-02c7-5799-ae06-d1d87da93eeb",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 18
+        },
+        {
+          "location": {
+            "x": 1305,
+            "y": 920
+          },
+          "nodeIndex": "Factor Regression Fit",
+          "nodeLineageTag": "6a436e12-796a-5280-be0e-fdd2fb6aa357",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 19
+        },
+        {
+          "location": {
+            "x": 1595,
+            "y": 920
+          },
+          "nodeIndex": "Macro Point-in-Time",
+          "nodeLineageTag": "50869660-3bd5-5c99-93ab-2f3ce06d339e",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 20
+        },
+        {
+          "location": {
+            "x": 1885,
+            "y": 920
+          },
+          "nodeIndex": "Macro Releases",
+          "nodeLineageTag": "225d853e-a7f7-5baa-9c8b-41734ee3202e",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 21
+        },
+        {
+          "location": {
+            "x": 580,
+            "y": 1380
+          },
+          "nodeIndex": "DQ Checks",
+          "nodeLineageTag": "66a18996-9a2c-52be-a12f-713eb7a985bf",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 22
+        },
+        {
+          "location": {
+            "x": 870,
+            "y": 1380
+          },
+          "nodeIndex": "DQ Missing Data",
+          "nodeLineageTag": "7e8ce9c8-c44a-57b3-979e-e258181bc2b2",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 23
+        },
+        {
+          "location": {
+            "x": 1160,
+            "y": 1380
+          },
+          "nodeIndex": "Dividend Cross-Check",
+          "nodeLineageTag": "55810d1f-5ae3-5a65-8a8b-c5630e2c0dae",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 24
+        },
+        {
+          "location": {
+            "x": 1450,
+            "y": 1380
+          },
+          "nodeIndex": "Data Corrections",
+          "nodeLineageTag": "e9e738ef-9852-5a24-af2c-37ed683f690d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 25
+        },
+        {
+          "location": {
+            "x": 1740,
+            "y": 1380
+          },
+          "nodeIndex": "Source Snapshots",
+          "nodeLineageTag": "dc7d36d5-6807-58b7-99f0-b33f344c643e",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 26
+        },
+        {
+          "location": {
+            "x": 2320,
+            "y": 0
+          },
+          "nodeIndex": "Forecast Model",
+          "nodeLineageTag": "736c047a-e0ad-5c36-b97b-a3fa2889baa8",
+          "size": {
+            "height": 182,
+            "width": 234
+          },
+          "zIndex": 40
+        },
+        {
+          "location": {
+            "x": 2610,
+            "y": 0
+          },
+          "nodeIndex": "Frontier Portfolio",
+          "nodeLineageTag": "50588469-e46b-55a8-800b-f4837fb0a387",
+          "size": {
+            "height": 302,
+            "width": 234
+          },
+          "zIndex": 41
+        },
+        {
+          "location": {
+            "x": 2175,
+            "y": 920
+          },
+          "nodeIndex": "Volatility Forecasts",
+          "nodeLineageTag": "e9b5662b-f4fb-5302-8893-aa890fcd6bc0",
+          "size": {
+            "height": 278,
+            "width": 234
+          },
+          "zIndex": 42
+        },
+        {
+          "location": {
+            "x": 2465,
+            "y": 920
+          },
+          "nodeIndex": "VaR Backtest",
+          "nodeLineageTag": "d8cb9021-28f3-5690-b2b0-d89444fa9365",
+          "size": {
+            "height": 254,
+            "width": 234
+          },
+          "zIndex": 43
+        },
+        {
+          "location": {
+            "x": 2755,
+            "y": 920
+          },
+          "nodeIndex": "Frontier Weights",
+          "nodeLineageTag": "40b225b3-9bb3-57f6-86d0-a8be6507279e",
+          "size": {
+            "height": 182,
+            "width": 234
+          },
+          "zIndex": 44
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 32.568306010928957,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 1,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 145,
+            "y": 0
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "3e9394e0-64f3-5282-a393-daea202e2c7e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 435,
+            "y": 0
+          },
+          "nodeIndex": "Series",
+          "nodeLineageTag": "d026fa7a-c1f9-5278-8de1-32e333c11352",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 725,
+            "y": 0
+          },
+          "nodeIndex": "Asset",
+          "nodeLineageTag": "1164111b-caa3-540a-aea2-70475c83b1ca",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1015,
+            "y": 0
+          },
+          "nodeIndex": "Stress Period",
+          "nodeLineageTag": "9c1ecf07-77bf-5d09-bd82-52add629b563",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 460
+          },
+          "nodeIndex": "Returns",
+          "nodeLineageTag": "9306e6bf-0e71-545a-a1ed-08a6c1f9624a",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 290,
+            "y": 460
+          },
+          "nodeIndex": "Strategy Rebalances",
+          "nodeLineageTag": "6b011b82-9bbb-57b9-a5e9-4b080abac720",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 580,
+            "y": 460
+          },
+          "nodeIndex": "Strategy Target Weights",
+          "nodeLineageTag": "8f636ade-57a1-5331-a8f6-a9cd3a3ca66a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 870,
+            "y": 460
+          },
+          "nodeIndex": "Strategy Month-End Weights",
+          "nodeLineageTag": "7b963966-8186-57d1-a63a-07c69da6d5bc",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1160,
+            "y": 460
+          },
+          "nodeIndex": "Reference Portfolio Weights",
+          "nodeLineageTag": "a1904088-72b6-5eab-895b-105754ce774b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 8
+        }
+      ],
+      "name": "Returns & strategies",
+      "zoomValue": 65.494505494505489,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 2,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 435,
+            "y": 0
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "3e9394e0-64f3-5282-a393-daea202e2c7e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 725,
+            "y": 0
+          },
+          "nodeIndex": "Asset",
+          "nodeLineageTag": "1164111b-caa3-540a-aea2-70475c83b1ca",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1015,
+            "y": 0
+          },
+          "nodeIndex": "Series",
+          "nodeLineageTag": "d026fa7a-c1f9-5278-8de1-32e333c11352",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1305,
+            "y": 0
+          },
+          "nodeIndex": "Factor",
+          "nodeLineageTag": "dcece8d2-fd68-5abf-95b0-0965b8a09b30",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1595,
+            "y": 0
+          },
+          "nodeIndex": "Analysis Window",
+          "nodeLineageTag": "ab443b94-a8dd-5376-b685-3f94e332a890",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 460
+          },
+          "nodeIndex": "Prices",
+          "nodeLineageTag": "878ebab8-7b87-5dcb-b9fe-99f63bd6635f",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 290,
+            "y": 460
+          },
+          "nodeIndex": "Dividends",
+          "nodeLineageTag": "d6dbac36-4e89-56e6-b26e-fd55f79444e7",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 580,
+            "y": 460
+          },
+          "nodeIndex": "Risk-Free Rate",
+          "nodeLineageTag": "3b101a6c-1b4c-54e8-ac46-05cc09b2ec75",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 870,
+            "y": 460
+          },
+          "nodeIndex": "Factor Returns",
+          "nodeLineageTag": "67c9b479-c720-5bd7-b630-bf718606b79a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1160,
+            "y": 460
+          },
+          "nodeIndex": "Risk Contribution",
+          "nodeLineageTag": "1aab28ed-b966-5ced-a104-de5247a9b21f",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 1450,
+            "y": 460
+          },
+          "nodeIndex": "Correlation Matrix",
+          "nodeLineageTag": "0b72a790-ba63-5d9f-8057-5783bb57a9e9",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 1740,
+            "y": 460
+          },
+          "nodeIndex": "Factor Regression Coefficients",
+          "nodeLineageTag": "9ea52cc1-02c7-5799-ae06-d1d87da93eeb",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 2030,
+            "y": 460
+          },
+          "nodeIndex": "Factor Regression Fit",
+          "nodeLineageTag": "6a436e12-796a-5280-be0e-fdd2fb6aa357",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 12
+        }
+      ],
+      "name": "Prices, risk & factors",
+      "zoomValue": 59.072079536039766,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 3,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "3e9394e0-64f3-5282-a393-daea202e2c7e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 290,
+            "y": 0
+          },
+          "nodeIndex": "Macro Series",
+          "nodeLineageTag": "7ba4c25b-ee2a-50d0-bb3b-29dd6487cee0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 460
+          },
+          "nodeIndex": "Macro Point-in-Time",
+          "nodeLineageTag": "50869660-3bd5-5c99-93ab-2f3ce06d339e",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 290,
+            "y": 460
+          },
+          "nodeIndex": "Macro Releases",
+          "nodeLineageTag": "225d853e-a7f7-5baa-9c8b-41734ee3202e",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 3
+        }
+      ],
+      "name": "Macro",
+      "zoomValue": 65.783664459161145,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 4,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "3e9394e0-64f3-5282-a393-daea202e2c7e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 290,
+            "y": 0
+          },
+          "nodeIndex": "Series",
+          "nodeLineageTag": "d026fa7a-c1f9-5278-8de1-32e333c11352",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 580,
+            "y": 0
+          },
+          "nodeIndex": "Forecast Model",
+          "nodeLineageTag": "736c047a-e0ad-5c36-b97b-a3fa2889baa8",
+          "size": {
+            "height": 182,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 870,
+            "y": 0
+          },
+          "nodeIndex": "Asset",
+          "nodeLineageTag": "1164111b-caa3-540a-aea2-70475c83b1ca",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1160,
+            "y": 0
+          },
+          "nodeIndex": "Frontier Portfolio",
+          "nodeLineageTag": "50588469-e46b-55a8-800b-f4837fb0a387",
+          "size": {
+            "height": 302,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 145,
+            "y": 460
+          },
+          "nodeIndex": "Volatility Forecasts",
+          "nodeLineageTag": "e9b5662b-f4fb-5302-8893-aa890fcd6bc0",
+          "size": {
+            "height": 278,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 435,
+            "y": 460
+          },
+          "nodeIndex": "VaR Backtest",
+          "nodeLineageTag": "d8cb9021-28f3-5690-b2b0-d89444fa9365",
+          "size": {
+            "height": 254,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 1015,
+            "y": 460
+          },
+          "nodeIndex": "Frontier Weights",
+          "nodeLineageTag": "40b225b3-9bb3-57f6-86d0-a8be6507279e",
+          "size": {
+            "height": 182,
+            "width": 234
+          },
+          "zIndex": 12
+        }
+      ],
+      "name": "Forecasts & frontier",
+      "zoomValue": 67.117117117117118,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 5,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "DQ Checks",
+          "nodeLineageTag": "66a18996-9a2c-52be-a12f-713eb7a985bf",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 290,
+            "y": 0
+          },
+          "nodeIndex": "DQ Missing Data",
+          "nodeLineageTag": "7e8ce9c8-c44a-57b3-979e-e258181bc2b2",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 580,
+            "y": 0
+          },
+          "nodeIndex": "Dividend Cross-Check",
+          "nodeLineageTag": "55810d1f-5ae3-5a65-8a8b-c5630e2c0dae",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 870,
+            "y": 0
+          },
+          "nodeIndex": "Data Corrections",
+          "nodeLineageTag": "e9e738ef-9852-5a24-af2c-37ed683f690d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1160,
+            "y": 0
+          },
+          "nodeIndex": "Source Snapshots",
+          "nodeLineageTag": "dc7d36d5-6807-58b7-99f0-b33f344c643e",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 4
+        }
+      ],
+      "name": "Data quality (standalone)",
+      "zoomValue": 92.357512953367873,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Forecasts & frontier",
+  "defaultDiagram": "All tables"
+}

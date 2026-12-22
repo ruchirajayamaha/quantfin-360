@@ -1,0 +1,223 @@
+/// Calendar dimension: one row per day 2012-01-01..2026-11-30 with NYSE trading-day attributes (marked as the date table in Stage 08).
+table Date
+	lineageTag: 3e9394e0-64f3-5282-a393-daea202e2c7e
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 5b53ad71-7006-589d-ad93-2bdaae58b8ce
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Date Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f5d0e69f-0767-5549-bba8-95d082c9dba0
+		summarizeBy: none
+		sourceColumn: Date Key
+
+		annotation SummarizationSetBy = User
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: dbae4dc6-30ae-56f3-a621-8ca51d7df602
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Quarter Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: fc1e7495-6472-59e3-9904-805db8814a4d
+		summarizeBy: none
+		sourceColumn: Quarter Number
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a5c8a34-dab4-509c-a90f-b1bf391a3ee8
+		summarizeBy: none
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: string
+		lineageTag: 83d9cac5-20b2-51a8-b0b0-7855f9c84f28
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = User
+
+	column Year-Month
+		dataType: string
+		lineageTag: 70d92d26-064f-566a-94bc-86f6c5969261
+		summarizeBy: none
+		sourceColumn: Year-Month
+
+		annotation SummarizationSetBy = User
+
+	column Year-Quarter
+		dataType: string
+		lineageTag: 35253367-9fc1-5041-bb1d-8aa10ffaac17
+		summarizeBy: none
+		sourceColumn: Year-Quarter
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Start'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: fb4afde0-d6cb-5eb3-9715-d2d7e8f15b67
+		summarizeBy: none
+		sourceColumn: Month Start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Month End'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ead0f753-527c-50ab-a3de-8559cd32fe54
+		summarizeBy: none
+		sourceColumn: Month End
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'ISO Week'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b793fe7-ea7c-5bfd-b3ae-2a37cfffcd09
+		summarizeBy: none
+		sourceColumn: ISO Week
+
+		annotation SummarizationSetBy = User
+
+	column 'Weekday Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: a0215abd-d165-5998-a0b9-bee27e4e02b7
+		summarizeBy: none
+		sourceColumn: Weekday Number
+
+		annotation SummarizationSetBy = User
+
+	column Weekday
+		dataType: string
+		lineageTag: 973ff496-2083-5864-b655-13a62f3d3f9b
+		summarizeBy: none
+		sourceColumn: Weekday
+		sortByColumn: 'Weekday Number'
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Trading Day'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7eb50202-4586-5454-aae9-e83de361cbae
+		summarizeBy: none
+		sourceColumn: Is Trading Day
+
+		annotation SummarizationSetBy = User
+
+	column 'Trading Day Index'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d703331-f8c5-517c-b1fe-168979398439
+		summarizeBy: none
+		sourceColumn: Trading Day Index
+
+		annotation SummarizationSetBy = User
+
+	column 'Previous Trading Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: b8a7b64d-8402-56f2-af3e-dacb8b181e47
+		summarizeBy: none
+		sourceColumn: Previous Trading Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Is Month-End Trading Day'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c04b8611-3c78-5395-bc37-a5c981faf32b
+		summarizeBy: none
+		sourceColumn: Is Month-End Trading Day
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Reporting Period'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: fcc24a3c-e89c-5ad0-81c7-b9af653a4328
+		summarizeBy: none
+		sourceColumn: Is Reporting Period
+
+		annotation SummarizationSetBy = User
+
+	column Period
+		dataType: string
+		lineageTag: d95f4c7b-f2c0-5980-ba02-425e7c309929
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = User
+
+	column Quarter
+		dataType: string
+		lineageTag: 4b637954-0059-5230-84a2-3e6d40262d4b
+		summarizeBy: none
+		sourceColumn: Quarter
+		sortByColumn: 'Quarter Number'
+
+		annotation SummarizationSetBy = User
+
+	partition Date = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+					// Calendar exported from the warehouse (one row per calendar day)
+					Source = fnLoadCsv("dim_date.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"date", type date}, {"date_key", Int64.Type}, {"year", Int64.Type}, {"quarter", Int64.Type},
+						{"month", Int64.Type}, {"month_name", type text}, {"year_month", type text}, {"year_quarter", type text},
+						{"month_start_date", type date}, {"month_end_date", type date}, {"iso_week", Int64.Type},
+						{"day_of_week", Int64.Type}, {"day_name", type text}, {"is_trading_day", type logical},
+						{"trading_day_index", Int64.Type}, {"previous_trading_date", type date},
+						{"is_month_end_trading_day", type logical}, {"is_reporting_period", type logical},
+						{"period_label", type text}}, "en-US"),
+					// Trading Day Index and Previous Trading Date stay null where not applicable (weekends, holidays, first day)
+					#"Renamed to business names" = Table.RenameColumns(#"Set data types", {
+						{"date", "Date"}, {"date_key", "Date Key"}, {"year", "Year"}, {"quarter", "Quarter Number"},
+						{"month", "Month Number"}, {"month_name", "Month"}, {"year_month", "Year-Month"},
+						{"year_quarter", "Year-Quarter"}, {"month_start_date", "Month Start"}, {"month_end_date", "Month End"},
+						{"iso_week", "ISO Week"}, {"day_of_week", "Weekday Number"}, {"day_name", "Weekday"},
+						{"is_trading_day", "Is Trading Day"}, {"trading_day_index", "Trading Day Index"},
+						{"previous_trading_date", "Previous Trading Date"}, {"is_month_end_trading_day", "Is Month-End Trading Day"},
+						{"is_reporting_period", "Is Reporting Period"}, {"period_label", "Period"}}),
+					// Short "Q1".."Q4" label for axes and slicers
+					#"Added quarter label" = Table.AddColumn(#"Renamed to business names", "Quarter", each "Q" & Text.From([Quarter Number]), type text)
+				in
+					#"Added quarter label"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,93 @@
+/// Stage 02 missing-data report (expected vs present, gaps, unpublished periods, treatment).
+table 'DQ Missing Data'
+	lineageTag: 7e8ce9c8-c44a-57b3-979e-e258181bc2b2
+
+	column Dataset
+		dataType: string
+		lineageTag: c11a3ba4-e018-58e7-8ade-a6f0b63163e4
+		summarizeBy: none
+		sourceColumn: Dataset
+
+		annotation SummarizationSetBy = User
+
+	column Item
+		dataType: string
+		lineageTag: 50b7554e-195d-5e2e-834c-0eb6951ea141
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = User
+
+	column 'Expected Rows'
+		dataType: double
+		formatString: #,0
+		lineageTag: 8865b7ef-42c1-58f8-9953-8181864a6e2a
+		summarizeBy: sum
+		sourceColumn: Expected Rows
+
+		annotation SummarizationSetBy = User
+
+	column 'Present Rows'
+		dataType: int64
+		formatString: 0
+		lineageTag: 41bfb056-e392-571d-9cfc-f216c67c41f6
+		summarizeBy: sum
+		sourceColumn: Present Rows
+
+		annotation SummarizationSetBy = User
+
+	column 'Missing in Coverage'
+		dataType: int64
+		formatString: 0
+		lineageTag: 47e7accd-292e-5701-a7b3-c35eae85e185
+		summarizeBy: sum
+		sourceColumn: Missing in Coverage
+
+		annotation SummarizationSetBy = User
+
+	column 'Not Yet Published'
+		dataType: double
+		formatString: #,0
+		lineageTag: a8f05f61-300b-5b2d-b2d2-f2cc327d6a05
+		summarizeBy: sum
+		sourceColumn: Not Yet Published
+
+		annotation SummarizationSetBy = User
+
+	column 'Null Values'
+		dataType: int64
+		formatString: 0
+		lineageTag: a58bacc2-6956-56b5-ad8a-1a7bdb709b68
+		summarizeBy: sum
+		sourceColumn: Null Values
+
+		annotation SummarizationSetBy = User
+
+	column Treatment
+		dataType: string
+		lineageTag: 71893792-799f-57ca-8a51-d4942c83e63d
+		summarizeBy: none
+		sourceColumn: Treatment
+
+		annotation SummarizationSetBy = User
+
+	partition 'DQ Missing Data' = m
+		mode: import
+		queryGroup: 'Data Quality'
+		source =
+				let
+					Source = fnLoadCsv("dq_missing.csv"),
+					// Expected / Not Yet Published are null where they do not apply (e.g. macro series): kept null
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"dataset", type text}, {"item", type text}, {"expected", type number}, {"present", Int64.Type},
+						{"missing_in_coverage", Int64.Type}, {"not_yet_published", type number}, {"null_values", Int64.Type},
+						{"treatment", type text}}, "en-US"),
+					#"Renamed to business names" = Table.RenameColumns(#"Set data types", {
+						{"dataset", "Dataset"}, {"item", "Item"}, {"expected", "Expected Rows"}, {"present", "Present Rows"},
+						{"missing_in_coverage", "Missing in Coverage"}, {"not_yet_published", "Not Yet Published"},
+						{"null_values", "Null Values"}, {"treatment", "Treatment"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

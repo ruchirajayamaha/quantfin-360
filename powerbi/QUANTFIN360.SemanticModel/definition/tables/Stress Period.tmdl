@@ -1,0 +1,121 @@
+/// Stress episodes found from the data (SPY / IEF drawdowns beyond -10% in the backtest window).
+table 'Stress Period'
+	lineageTag: 9c1ecf07-77bf-5d09-bd82-52add629b563
+
+	column 'Stress Code'
+		dataType: string
+		lineageTag: c3da4386-4d30-5be7-874c-0f62b88117f6
+		summarizeBy: none
+		sourceColumn: Stress Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Stress Type'
+		dataType: string
+		lineageTag: bc3bd5d3-87e4-5465-bfda-e5f4cc9dc1cc
+		summarizeBy: none
+		sourceColumn: Stress Type
+
+		annotation SummarizationSetBy = User
+
+	column 'Stress Description'
+		dataType: string
+		lineageTag: 77ee4f9a-9ede-524e-92db-f4f4a302d344
+		summarizeBy: none
+		sourceColumn: Stress Description
+
+		annotation SummarizationSetBy = User
+
+	column 'Trigger Series'
+		dataType: string
+		lineageTag: 51afaebc-fea2-5d8c-9ffc-ade71df6cf6e
+		summarizeBy: none
+		sourceColumn: Trigger Series
+
+		annotation SummarizationSetBy = User
+
+	column 'Peak Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a9eb885d-bd69-5a20-9c7c-e1969b0a0f81
+		summarizeBy: none
+		sourceColumn: Peak Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Trough Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 709b3190-25f5-556c-b7d3-1aaa62a24b2d
+		summarizeBy: none
+		sourceColumn: Trough Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Recovery Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: de2bb5ae-0c8f-534e-ac4b-46f8760c20d7
+		summarizeBy: none
+		sourceColumn: Recovery Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Depth
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: dbd8767d-cdfc-5a98-bf31-e99527ed3ea5
+		summarizeBy: none
+		sourceColumn: Depth
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Recovered'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b02e5860-50fe-5e63-b510-7d379d19d7fd
+		summarizeBy: none
+		sourceColumn: Is Recovered
+
+		annotation SummarizationSetBy = User
+
+	column Episode
+		dataType: string
+		lineageTag: a49f00a2-44a3-561e-8f3a-45f1e1f0737d
+		summarizeBy: none
+		sourceColumn: Episode
+		sortByColumn: 'Peak Date'
+
+		annotation SummarizationSetBy = User
+
+	partition 'Stress Period' = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+					Source = fnLoadCsv("dim_stress_period.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"stress_code", type text}, {"stress_type", type text}, {"label", type text}, {"series", type text},
+						{"peak_date", type date}, {"trough_date", type date}, {"recovery_date", type date},
+						{"depth", type number}}, "en-US"),
+					// A null recovery date means the drawdown had not recovered by 2026-11-30: keep null, add an explicit flag
+					#"Added recovered flag" = Table.AddColumn(#"Set data types", "Is Recovered", each [recovery_date] <> null, type logical),
+					#"Renamed to business names" = Table.RenameColumns(#"Added recovered flag", {
+						{"stress_code", "Stress Code"}, {"stress_type", "Stress Type"}, {"label", "Stress Description"},
+						{"series", "Trigger Series"}, {"peak_date", "Peak Date"}, {"trough_date", "Trough Date"},
+						{"recovery_date", "Recovery Date"}, {"depth", "Depth"}}),
+					// Short name of each stress period for the table header; the tooltip measure Stress Info gives the dates
+					#"Added episode name" = Table.AddColumn(#"Renamed to business names", "Episode", each
+						Record.FieldOrDefault([EQ1 = "2015-16", EQ2 = "Feb 2018", EQ3 = "Q4 2018", EQ4 = "COVID 2020",
+						EQ5 = "2022", EQ6 = "Early 2025", EQ7 = "Late 2026", RT1 = "Bonds 20-23"], [Stress Code], [Stress Code]), type text)
+				in
+					#"Added episode name"
+
+	annotation PBI_ResultType = Table
+

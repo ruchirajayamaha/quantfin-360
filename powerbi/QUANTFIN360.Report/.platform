@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "QUANTFIN360"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fa74f4e0-1f17-5625-b48e-b98fa8fa2575"
+  }
+}

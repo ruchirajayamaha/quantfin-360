@@ -1,0 +1,127 @@
+/// Fit statistics of the factor regressions (R-squared, annualised alpha, Newey-West lags).
+table 'Factor Regression Fit'
+	lineageTag: 6a436e12-796a-5280-be0e-fdd2fb6aa357
+
+	column 'Asset Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 74205b0d-ac11-5844-857e-80932ea72cf8
+		summarizeBy: none
+		sourceColumn: Asset Key
+
+		annotation SummarizationSetBy = User
+
+	column Frequency
+		dataType: string
+		lineageTag: f42aa808-eadb-58a6-babe-181f39af6f2e
+		summarizeBy: none
+		sourceColumn: Frequency
+
+		annotation SummarizationSetBy = User
+
+	column 'Window Code'
+		dataType: string
+		isHidden
+		lineageTag: b501b6f5-d071-5f04-8a6e-ecf0523d7d60
+		summarizeBy: none
+		sourceColumn: Window Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f36fcd5b-46c0-5c29-b635-578b0d95fb4a
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8453df37-660c-5670-9f27-03ae712af24f
+		summarizeBy: none
+		sourceColumn: End Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Observations
+		dataType: int64
+		formatString: 0
+		lineageTag: c337bbf6-4260-56f5-a44d-519f896531ee
+		summarizeBy: none
+		sourceColumn: Observations
+
+		annotation SummarizationSetBy = User
+
+	column R-Squared
+		dataType: double
+		formatString: 0.000
+		lineageTag: 857e0cf1-ebd8-598f-9d00-7356e484a633
+		summarizeBy: none
+		sourceColumn: R-Squared
+
+		annotation SummarizationSetBy = User
+
+	column 'Adjusted R-Squared'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 28bc2721-1ad7-5569-8c90-b7397a5c1f43
+		summarizeBy: none
+		sourceColumn: Adjusted R-Squared
+
+		annotation SummarizationSetBy = User
+
+	column 'Alpha (Annualised)'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 70617b31-07b8-51b7-95ab-b53e8ed1e15d
+		summarizeBy: none
+		sourceColumn: Alpha (Annualised)
+
+		annotation SummarizationSetBy = User
+
+	column 'Alpha t-Statistic'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 44dd71e4-e33a-5602-883d-b1b9f6902fbf
+		summarizeBy: none
+		sourceColumn: Alpha t-Statistic
+
+		annotation SummarizationSetBy = User
+
+	column 'Newey-West Lags'
+		dataType: int64
+		formatString: 0
+		lineageTag: b604b002-1e1c-53e6-95e2-734dcd982cbd
+		summarizeBy: none
+		sourceColumn: Newey-West Lags
+
+		annotation SummarizationSetBy = User
+
+	partition 'Factor Regression Fit' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnLoadCsv("fact_factor_regression_fit.csv"),
+					#"Set data types" = Table.TransformColumnTypes(Source, {
+						{"asset_key", Int64.Type}, {"frequency", type text}, {"window_code", type text}, {"start_date", type date},
+						{"end_date", type date}, {"n_obs", Int64.Type}, {"r_squared", type number}, {"adj_r_squared", type number},
+						{"alpha_annualized", type number}, {"alpha_t_stat", type number}, {"nw_lags", Int64.Type}}, "en-US"),
+					#"Renamed to business names" = Table.RenameColumns(#"Set data types", {
+						{"asset_key", "Asset Key"}, {"frequency", "Frequency"}, {"window_code", "Window Code"},
+						{"start_date", "Start Date"}, {"end_date", "End Date"}, {"n_obs", "Observations"},
+						{"r_squared", "R-Squared"}, {"adj_r_squared", "Adjusted R-Squared"}, {"alpha_annualized", "Alpha (Annualised)"},
+						{"alpha_t_stat", "Alpha t-Statistic"}, {"nw_lags", "Newey-West Lags"}})
+				in
+					#"Renamed to business names"
+
+	annotation PBI_ResultType = Table
+

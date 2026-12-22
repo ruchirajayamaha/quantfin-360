@@ -1,0 +1,107 @@
+/// MERGE: pairwise correlations per window with the row and column tickers merged in (a correlation grid needs both labels on one row).
+table 'Correlation Matrix'
+	lineageTag: 0b72a790-ba63-5d9f-8057-5783bb57a9e9
+
+	column 'Window Code'
+		dataType: string
+		isHidden
+		lineageTag: 72fbf5af-897e-5f93-a91f-85f7f1227ab1
+		summarizeBy: none
+		sourceColumn: Window Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Row Asset Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ab7056e7-c46c-5493-84d1-c5553a9616b2
+		summarizeBy: none
+		sourceColumn: Row Asset Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Column Asset Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0d0219ee-574d-5bd3-99dd-53b49803ae86
+		summarizeBy: none
+		sourceColumn: Column Asset Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column Correlation
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4acbd5a1-48bb-5520-978c-b1df3b8ed0d5
+		summarizeBy: none
+		sourceColumn: Correlation
+
+		annotation SummarizationSetBy = User
+
+	column 'Row Ticker'
+		dataType: string
+		lineageTag: 9c445f83-55f4-5feb-82b2-7c85182b4185
+		summarizeBy: none
+		sourceColumn: Row Ticker
+		sortByColumn: 'Row Sort Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Row Sort Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 02bac8a0-c965-5f8c-a385-d46fab8ec709
+		summarizeBy: none
+		sourceColumn: Row Sort Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Column Ticker'
+		dataType: string
+		lineageTag: 5848a078-7d85-5599-b494-c7020e4e5029
+		summarizeBy: none
+		sourceColumn: Column Ticker
+		sortByColumn: 'Column Sort Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Column Sort Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 02d1506b-912d-5fee-a0bb-34cf478d443c
+		summarizeBy: none
+		sourceColumn: Column Sort Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Correlation Matrix' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = src_fact_correlation_matrix,
+					#"Asset labels" = Table.SelectColumns(src_dim_asset, {"asset_key", "ticker", "sort_order"}),
+					// Merge 1: label of the row asset
+					#"Merged row asset" = Table.NestedJoin(Source, {"asset_key_1"}, #"Asset labels", {"asset_key"}, "Row Asset", JoinKind.LeftOuter),
+					#"Added row ticker and order" = Table.ExpandTableColumn(#"Merged row asset", "Row Asset", {"ticker", "sort_order"}, {"Row Ticker", "Row Sort Order"}),
+					// Merge 2: label of the column asset (the same Asset table, joined on the second key)
+					#"Merged column asset" = Table.NestedJoin(#"Added row ticker and order", {"asset_key_2"}, #"Asset labels", {"asset_key"}, "Column Asset", JoinKind.LeftOuter),
+					#"Added column ticker and order" = Table.ExpandTableColumn(#"Merged column asset", "Column Asset", {"ticker", "sort_order"}, {"Column Ticker", "Column Sort Order"}),
+					#"Renamed to business names" = Table.RenameColumns(#"Added column ticker and order", {
+						{"window_code", "Window Code"}, {"asset_key_1", "Row Asset Key"}, {"asset_key_2", "Column Asset Key"},
+						{"correlation", "Correlation"}}),
+					#"Set merged types" = Table.TransformColumnTypes(#"Renamed to business names", {
+						{"Row Ticker", type text}, {"Row Sort Order", Int64.Type}, {"Column Ticker", type text}, {"Column Sort Order", Int64.Type}})
+				in
+					#"Set merged types"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
