@@ -4,15 +4,15 @@
 
 <br/>
 
-[![Power BI](https://img.shields.io/badge/Power%20BI-PBIP%20%2F%20TMDL-F2C811?style=flat-square&logo=powerbi&logoColor=0B1220)](powerbi/README.md)
+[![Power BI](https://img.shields.io/badge/Power%20BI-PBIP%20%2F%20TMDL-F2C811?style=flat-square&logo=powerbi&logoColor=F2C811)](powerbi/README.md)
 [![DAX](https://img.shields.io/badge/DAX-106%20Measures-0E7490?style=flat-square)](#power-bi-implementation)
 [![Power Query](https://img.shields.io/badge/Power%20Query-47%20Queries-14B8A6?style=flat-square)](#power-bi-implementation)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](src/quantfin/)
 [![SQL](https://img.shields.io/badge/SQL-46%20Data%20Tests-1E3A5F?style=flat-square)](sql/)
-[![DuckDB](https://img.shields.io/badge/DuckDB-Star%20Schema-FFF000?style=flat-square&logo=duckdb&logoColor=0B1220)](docs/architecture/WAREHOUSE.md)
+[![DuckDB](https://img.shields.io/badge/DuckDB-Star%20Schema-FFF000?style=flat-square&logo=duckdb&logoColor=FFF000)](docs/architecture/WAREHOUSE.md)
 [![Pandas](https://img.shields.io/badge/Pandas-Data%20Engineering-150458?style=flat-square&logo=pandas&logoColor=white)](src/quantfin/)
 [![NumPy](https://img.shields.io/badge/NumPy-Numerical%20Core-013243?style=flat-square&logo=numpy&logoColor=white)](src/quantfin/)
-[![SciPy](https://img.shields.io/badge/SciPy-SLSQP%20Optimization-8CAAE6?style=flat-square&logo=scipy&logoColor=0B1220)](src/quantfin/backtest/)
+[![SciPy](https://img.shields.io/badge/SciPy-SLSQP%20Optimization-8CAAE6?style=flat-square&logo=scipy&logoColor=8CAAE6)](src/quantfin/backtest/)
 [![Statsmodels](https://img.shields.io/badge/Statsmodels-Newey--West%20HAC-0F766E?style=flat-square)](src/quantfin/analytics/)
 
 **End-to-end quantitative finance, risk analytics, walk-forward portfolio optimization, and interactive Power BI intelligence — built on reproducible Python, a DuckDB/SQL star-schema warehouse, and a validated 106-measure DAX semantic layer.**
@@ -330,23 +330,53 @@ Complete measure catalogue (all 106 formulas): [`docs/powerbi/DAX_MEASURES.md`](
 Every calculation follows a single canonical specification in [`docs/methodology/METRIC_DEFINITIONS.md`](docs/methodology/METRIC_DEFINITIONS.md) shared identically across Python, DuckDB SQL, and DAX.
 
 - **Total return (CRSP-style multiplicative adjustment):**
-  $$r_t = \frac{\text{Close}_t}{\text{Close}_{t-1} - D_t} - 1$$
-  Reproduces Yahoo's adjusted-close return to within `1.9e-6` while retaining full control over issuer-verified dividend corrections.
-- **Performance & Risk Ratios (A = 252 sessions/yr, sample divisor N − 1, excess return $x_t = r_t - r_{f,t}$):**
-  $$\text{CAGR} = \left(\prod_{t=1}^{N}(1+r_t)\right)^{252/N} - 1, \qquad \sigma_{\text{ann}} = s(r_t)\sqrt{252}$$
-  $$\text{Sharpe} = \frac{\bar{x}}{s(x_t)}\sqrt{252}, \qquad \text{Sortino} = \frac{\bar{x}\cdot 252}{\sqrt{\frac{1}{N}\sum_{t=1}^{N}\min(x_t, 0)^2}\cdot\sqrt{252}}$$
-- **Drawdown, Value at Risk & Expected Shortfall (losses reported as negative returns):**
-  $$\text{MDD} = \min_{t}\left(\frac{W_t}{\max_{s \le t} W_s} - 1\right), \qquad \text{VaR}_c = Q_{\text{inc}}(r_t, 1-c), \qquad \text{ES}_c = \mathbb{E}[r_t \mid r_t \le \text{VaR}_c]$$
+
+```math
+r_t = \frac{\text{Close}_t}{\text{Close}_{t-1} - D_t} - 1
+```
+
+Reproduces Yahoo's adjusted-close return to within `1.9e-6` while retaining full control over issuer-verified dividend corrections.
+
+- **Performance & Risk Ratios** (annualisation factor A = 252 sessions/yr, sample divisor N − 1, excess return $`x_t = r_t - r_{f,t}`$):
+
+```math
+\text{CAGR} = \left(\prod_{t=1}^{N}(1+r_t)\right)^{252/N} - 1, \qquad \sigma_{\text{ann}} = s(r_t)\sqrt{252}
+```
+
+```math
+\text{Sharpe} = \frac{\bar{x}}{s(x_t)}\sqrt{252}, \qquad \text{Sortino} = \frac{\bar{x}\cdot 252}{\sqrt{\frac{1}{N}\sum_{t=1}^{N}\min(x_t, 0)^2}\cdot\sqrt{252}}
+```
+
+- **Drawdown, Value at Risk & Expected Shortfall** (losses reported as negative returns):
+
+```math
+\text{MDD} = \min_{t}\left(\frac{W_t}{\max_{s \le t} W_s} - 1\right), \qquad \text{VaR}_c = Q_{\text{inc}}(r_t, 1-c), \qquad \text{ES}_c = \mathbb{E}[r_t \mid r_t \le \text{VaR}_c]
+```
+
 - **Factor Regressions (Fama-French 5 + Momentum, Newey-West HAC):**
-  $$r_t - r_{f,t} = \alpha + \beta_{\text{mkt}}\text{MktRF}_t + \beta_{\text{smb}}\text{SMB}_t + \beta_{\text{hml}}\text{HML}_t + \beta_{\text{rmw}}\text{RMW}_t + \beta_{\text{cma}}\text{CMA}_t + \beta_{\text{mom}}\text{MOM}_t + \varepsilon_t$$
-  Estimated with Bartlett kernel HAC standard errors ($L = \lfloor 4(T/100)^{2/9} \rfloor$) in `statsmodels`.
+
+```math
+r_t - r_{f,t} = \alpha + \beta_{\text{mkt}}\text{MktRF}_t + \beta_{\text{smb}}\text{SMB}_t + \beta_{\text{hml}}\text{HML}_t + \beta_{\text{rmw}}\text{RMW}_t + \beta_{\text{cma}}\text{CMA}_t + \beta_{\text{mom}}\text{MOM}_t + \varepsilon_t
+```
+
+Estimated with Bartlett kernel HAC standard errors ($`L = \lfloor 4(T/100)^{2/9} \rfloor`$) in `statsmodels`.
+
 - **Euler Risk Contribution (reference portfolios):**
-  $$\text{RC}_i = w_i \frac{(\Sigma w)_i}{\sqrt{w^\top \Sigma w}} \sqrt{252}, \qquad \sum_i \text{RC}_i = \sigma_p$$
+
+```math
+\text{RC}_i = w_i \frac{(\Sigma w)_i}{\sqrt{w^\top \Sigma w}} \sqrt{252}, \qquad \sum_i \text{RC}_i = \sigma_p
+```
+
 - **EWMA Volatility Forecasting & Kupiec VaR Backtest:**
-  $$\hat{\sigma}_t^2 = \lambda \hat{\sigma}_{t-1}^2 + (1-\lambda) r_t^2 \quad (\lambda = 0.94, \text{ RiskMetrics default — untuned})$$
-  Evaluated over 142 non-overlapping 21-session windows using MAE, RMSE, bias, and paired t-tests; daily 252-day historical VaR tested via the Kupiec unconditional coverage likelihood-ratio test.
+
+```math
+\hat{\sigma}_t^2 = \lambda \hat{\sigma}_{t-1}^2 + (1-\lambda) r_t^2 \qquad (\lambda = 0.94,\text{ RiskMetrics default — untuned})
+```
+
+Evaluated over 142 non-overlapping 21-session windows using MAE, RMSE, bias, and paired t-tests; daily 252-day historical VaR tested via the Kupiec unconditional coverage likelihood-ratio test.
+
 - **Portfolio Optimisation & Walk-Forward Backtesting:**
-  Long-only ($0 \le w_i \le 0.40$ for estimation-based strategies, $\sum w_i = 1$), Ledoit-Wolf shrinkage covariance ($\Sigma$), Bayes-Stein (Jorion 1986) expected-return shrinkage ($\mu_{\text{BS}}$), SciPy `SLSQP` (`ftol = 1e-12`, KKT-verified on all 143 minimum-variance solutions), 36-month rolling daily estimation window, monthly rebalancing, 1-session execution lag, and 10 bp one-way turnover cost including initial formation.
+  Long-only ($`0 \le w_i \le 0.40`$ for estimation-based strategies, $`\sum w_i = 1`$), Ledoit-Wolf shrinkage covariance ($`\Sigma`$), Bayes-Stein (Jorion 1986) expected-return shrinkage ($`\mu_{\text{BS}}`$), SciPy `SLSQP` (`ftol = 1e-12`, KKT-verified on all 143 minimum-variance solutions), 36-month rolling daily estimation window, monthly rebalancing, 1-session execution lag, and 10 bp one-way turnover cost including initial formation.
 
 Detailed specifications: [`METHODOLOGY.md`](docs/methodology/METHODOLOGY.md) · [`ANALYTICS.md`](docs/methodology/ANALYTICS.md) · [`BACKTEST_SPEC.md`](docs/methodology/BACKTEST_SPEC.md) · [`BACKTEST_RESULTS.md`](docs/methodology/BACKTEST_RESULTS.md) · [`PREDICTIVE_METHODS.md`](docs/methodology/PREDICTIVE_METHODS.md)
 
