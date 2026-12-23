@@ -1,0 +1,3 @@
+correction_id,ticker,date,field,vendor_value,corrected_value,evidence_source,evidence_url,evidence_snapshot,verified_on
+C-001,TLT,2012-11-01,dividend,0.0,0.269553,"iShares (BlackRock) product page, distribution history",https://www.ishares.com/us/products/239454/ishares-20-year-treasury-bond-etf,issuer_ishares/20261215T065519Z,2026-12-15
+C-002,QQQ,2020-09-21,dividend,0.0,0.38824,Nasdaq (QQQ's listing exchange) dividend history; Invesco's site did not expose a history,https://www.nasdaq.com/market-activity/etf/qqq/dividend-history,reference_nasdaq/20261215T065908Z,2026-12-15

@@ -1,0 +1,34 @@
+dataset,item,expected,present,missing_in_coverage,not_yet_published,null_values,treatment
+prices_daily,EEM,3749.0,3749,0,0.0,0,none required
+prices_daily,EFA,3749.0,3749,0,0.0,0,none required
+prices_daily,GLD,3749.0,3749,0,0.0,0,none required
+prices_daily,IEF,3749.0,3749,0,0.0,0,none required
+prices_daily,IWM,3749.0,3749,0,0.0,0,none required
+prices_daily,QQQ,3749.0,3749,0,0.0,0,none required
+prices_daily,SPY,3749.0,3749,0,0.0,0,none required
+prices_daily,TLT,3749.0,3749,0,0.0,0,none required
+prices_daily,VNQ,3749.0,3749,0,0.0,0,none required
+factors_daily,all factors,3749.0,3729,0,20.0,0,20 sessions after 2026-10-30 not yet published by the library; not filled
+factors_monthly,all factors,179.0,178,0,1.0,0,months after the last library update not filled
+macro_observations,DGS3MO,,3728,183,,0,"FRED '.' values (no observation, e.g. holidays) dropped, not filled"
+macro_observations,DGS2,,3728,183,,0,"FRED '.' values (no observation, e.g. holidays) dropped, not filled"
+macro_observations,DGS10,,3728,183,,0,"FRED '.' values (no observation, e.g. holidays) dropped, not filled"
+macro_observations,DGS30,,3728,183,,0,"FRED '.' values (no observation, e.g. holidays) dropped, not filled"
+macro_observations,DTB3,,3728,183,,0,"FRED '.' values (no observation, e.g. holidays) dropped, not filled"
+macro_observations,DFF,,5448,0,,0,none required
+macro_observations,T10Y2Y,,3728,183,,0,"FRED '.' values (no observation, e.g. holidays) dropped, not filled"
+macro_observations,T10Y3M,,3728,183,,0,"FRED '.' values (no observation, e.g. holidays) dropped, not filled"
+macro_observations,T10YIE,,3728,183,,0,"FRED '.' values (no observation, e.g. holidays) dropped, not filled"
+macro_observations,VIXCLS,,3783,125,,0,"FRED '.' values (no observation, e.g. holidays) dropped, not filled"
+macro_observations,BAA10Y,,3723,188,,0,"FRED '.' values (no observation, e.g. holidays) dropped, not filled"
+macro_observations,DTWEXBGS,,3713,202,,0,"FRED '.' values (no observation, e.g. holidays) dropped, not filled"
+macro_observations,DCOILWTICO,,3724,224,,0,"FRED '.' values (no observation, e.g. holidays) dropped, not filled"
+macro_observations,NFCI,,778,0,,0,none required
+macro_observations,ICSA,,778,0,,0,none required
+macro_observations,CPIAUCSL,,178,1,,0,"FRED '.' values (no observation, e.g. holidays) dropped, not filled"
+macro_observations,CPILFESL,,178,1,,0,"FRED '.' values (no observation, e.g. holidays) dropped, not filled"
+macro_observations,UNRATE,,178,1,,0,"FRED '.' values (no observation, e.g. holidays) dropped, not filled"
+macro_observations,PAYEMS,,179,0,,0,none required
+macro_observations,INDPRO,,178,0,,0,none required
+macro_observations,GDPC1,,59,0,,0,none required
+macro_observations,USREC,,179,0,,0,none required

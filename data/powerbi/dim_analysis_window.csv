@@ -1,0 +1,7 @@
+window_code,start_date,end_date,label,n_sessions
+COVID,2020-02-20,2020-03-23,COVID crash,23
+FULL,2012-01-03,2026-11-30,Full history (incl. warm-up),3749
+LAST3Y,2023-12-01,2026-11-30,Last 3 years,751
+REPORTING,2015-01-02,2026-11-30,Reporting period,2995
+Y2020,2020-01-02,2020-12-31,Calendar 2020,253
+Y2022,2022-01-03,2022-12-30,Calendar 2022,251

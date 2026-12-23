@@ -1,0 +1,3 @@
+model_code,model_name,sort_order
+EWMA94,EWMA (lambda 0.94),1
+HIST63,Historical (63 days),2

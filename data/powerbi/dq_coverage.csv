@@ -1,0 +1,34 @@
+dataset,item,frequency,first_date,last_date,row_count
+factors_daily,FF5 + MOM + RF,daily,2012-01-03,2026-10-30,3729
+factors_monthly,FF5 + MOM + RF,monthly,2012-01-31,2026-10-31,178
+macro_observations,BAA10Y,D,2012-01-03,2026-11-30,3723
+macro_observations,CPIAUCSL,M,2012-01-01,2026-11-01,178
+macro_observations,CPILFESL,M,2012-01-01,2026-11-01,178
+macro_observations,DCOILWTICO,D,2012-01-03,2026-11-30,3724
+macro_observations,DFF,D,2012-01-01,2026-11-30,5448
+macro_observations,DGS10,D,2012-01-03,2026-11-30,3728
+macro_observations,DGS2,D,2012-01-03,2026-11-30,3728
+macro_observations,DGS30,D,2012-01-03,2026-11-30,3728
+macro_observations,DGS3MO,D,2012-01-03,2026-11-30,3728
+macro_observations,DTB3,D,2012-01-03,2026-11-30,3728
+macro_observations,DTWEXBGS,D,2012-01-03,2026-11-30,3713
+macro_observations,GDPC1,Q,2012-01-01,2026-07-01,59
+macro_observations,ICSA,W,2012-01-07,2026-11-28,778
+macro_observations,INDPRO,M,2012-01-01,2026-10-01,178
+macro_observations,NFCI,W,2012-01-06,2026-11-27,778
+macro_observations,PAYEMS,M,2012-01-01,2026-11-01,179
+macro_observations,T10Y2Y,D,2012-01-03,2026-11-30,3728
+macro_observations,T10Y3M,D,2012-01-03,2026-11-30,3728
+macro_observations,T10YIE,D,2012-01-03,2026-11-30,3728
+macro_observations,UNRATE,M,2012-01-01,2026-11-01,178
+macro_observations,USREC,M,2012-01-01,2026-11-01,179
+macro_observations,VIXCLS,D,2012-01-03,2026-11-30,3783
+prices_daily,EEM,daily,2012-01-03,2026-11-30,3749
+prices_daily,EFA,daily,2012-01-03,2026-11-30,3749
+prices_daily,GLD,daily,2012-01-03,2026-11-30,3749
+prices_daily,IEF,daily,2012-01-03,2026-11-30,3749
+prices_daily,IWM,daily,2012-01-03,2026-11-30,3749
+prices_daily,QQQ,daily,2012-01-03,2026-11-30,3749
+prices_daily,SPY,daily,2012-01-03,2026-11-30,3749
+prices_daily,TLT,daily,2012-01-03,2026-11-30,3749
+prices_daily,VNQ,daily,2012-01-03,2026-11-30,3749

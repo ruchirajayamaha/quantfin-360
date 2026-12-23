@@ -17,7 +17,7 @@
 
 **End-to-end quantitative finance, risk analytics, walk-forward portfolio optimization, and interactive Power BI intelligence — built on reproducible Python, a DuckDB/SQL star-schema warehouse, and a validated 106-measure DAX semantic layer.**
 
-[Dashboard Gallery](#dashboard-gallery) · [Key Findings](#key-analytical-findings) · [Architecture](#technical-architecture) · [Power BI Layer](#power-bi-implementation) · [Methodology](#quantitative-methodology) · [Reproduce Locally](#reproducing-the-project)
+[Dashboard Gallery](#dashboard-gallery) · [Key Findings](#key-analytical-findings) · [Architecture](#technical-architecture) · [Datasets](#datasets--data-transparency) · [Power BI Layer](#power-bi-implementation) · [Methodology](#quantitative-methodology) · [Reproduce Locally](#reproducing-the-project)
 
 </div>
 
@@ -31,7 +31,7 @@
   <sub><i>Page 1 of 6 — Market Intelligence: multi-asset growth, return rankings, correlation structure, and point-in-time FRED macro backdrop (2015-01-02 to 2026-11-30).</i></sub>
 </div>
 
-> **Data licensing note:** This public repository publishes the complete source code, SQL warehouse scripts, quantitative engines, automated tests, documentation, screenshots, and portable **Power BI Project (`PBIP`)** source. Raw vendor data, the DuckDB file, `cache.abf`, and populated `.pbix` binaries are excluded to respect Yahoo Finance and third-party data terms. See [`data/README.md`](data/README.md) and [`DATA_SOURCES_AND_LICENSING.md`](docs/data-dictionary/DATA_SOURCES_AND_LICENSING.md).
+> **Data and licensing:** This repository publishes the **actual project datasets** wherever provider terms allow it: 22 of the 38 Power BI input CSV files in full, plus the analytical outputs, all identical to the originals. Raw provider data, files that could be turned back into it, the DuckDB file, `cache.abf`, and populated `.pbix` files are not included. See [Datasets & Data Transparency](#datasets--data-transparency) and the [Data Catalogue](docs/data-dictionary/DATA_CATALOGUE.md).
 
 ---
 
@@ -209,8 +209,8 @@ High-resolution vector diagrams: [`assets/diagrams/architecture.svg`](assets/dia
 | Source | Contents | Frequency | Coverage | Access & Redistribution |
 |---|---|---|---|---|
 | **Yahoo Finance** (`yfinance`) | Daily OHLCV, split-adjusted close, dividends, splits for 9 ETFs | Daily (NYSE) | `2011-12-01 → 2026-11-30` (3,749 analysis sessions from `2012-01-03`) | Personal/research use only; **not redistributed** |
-| **FRED / ALFRED** | 22 indicators across rates, curve, inflation, labour, growth, credit, FX, oil, VIX, and NBER recessions (`USREC`) | Daily / Weekly / Monthly / Quarterly | `2010-01 → 2026-11-30` (`INDPRO` to `2026-10`, `GDPC1` to `2026 Q3`) | Official API (free `FRED_API_KEY`); raw data not redistributed (`VIXCLS`: CBOE) |
-| **Kenneth French Data Library** | Fama-French 3 & 5 factors, Momentum, and 1-month T-bill RF | Daily & Monthly | Daily `2012-01-03 → 2026-10-30` (3,729 sessions); monthly to `2026-10` | Research/education with attribution; derived from CRSP |
+| **FRED / ALFRED** | 22 indicators across rates, curve, inflation, labour, growth, credit, FX, oil, VIX, and NBER recessions (`USREC`) | Daily / Weekly / Monthly / Quarterly | `2010-01 → 2026-11-30` (`INDPRO` to `2026-10`, `GDPC1` to `2026 Q3`) | Official API (free `FRED_API_KEY`); **not redistributed** (`VIXCLS`: CBOE copyright) |
+| **Kenneth French Data Library** | Fama-French 3 & 5 factors, Momentum, and 1-month T-bill RF | Daily & Monthly | Daily `2012-01-03 → 2026-10-30` (3,729 sessions); monthly to `2026-10` | Summary statistics allowed; data **not redistributed** (derived from CRSP) |
 | **iShares & Nasdaq** | Distribution histories (`TLT, IEF, IWM, EFA, EEM, QQQ`) | Per ex-date | `2011-12 → 2026-11` (validation reference) | Validation cross-check only; **not redistributed** |
 
 ### ETF Universe
@@ -228,6 +228,113 @@ High-resolution vector diagrams: [`assets/diagrams/architecture.svg`](assets/dia
 | `VNQ` | Vanguard Real Estate ETF | Real Estate | US REITs | Universe |
 
 Full column-level metadata: [`DATA_DICTIONARY.md`](docs/data-dictionary/DATA_DICTIONARY.md) · [`WAREHOUSE_DICTIONARY.md`](docs/data-dictionary/WAREHOUSE_DICTIONARY.md) · [`DATA_SOURCES_AND_LICENSING.md`](docs/data-dictionary/DATA_SOURCES_AND_LICENSING.md)
+
+---
+
+## Datasets & Data Transparency
+
+The files below are the **actual datasets of this project**, complete and byte-identical to the originals. No file is synthetic, sampled or shortened.
+
+| | Published | Not published | Why not |
+|---|--:|--:|---|
+| **Power BI input CSV files** | **22 of 38** | 16 | Provider values, or files that can be turned back into them |
+| **Analytical outputs** (Parquet) | 21 of 26 | 5 | Same reason |
+| **CSV conversions** of Parquet-only outputs | 6 | – | Format change only, every value checked |
+| **Cleaned tables** (CSV and Parquet) | 10 of 28 | 18 | Prices, dividends, returns, factors and macro values belong to the providers |
+| **Raw downloads** | 0 of 323 | 323 | Every provider restricts redistribution |
+
+The published Power BI files hold 18,727 of 305,262 rows. The largest files are daily price, return and macro tables, and those stay local.
+
+| Topic | Where to look |
+|---|---|
+| **Browse Actual Datasets** | [`data/`](data/) |
+| **Power BI Input CSV Files** | [`data/powerbi/`](data/powerbi/) and the [full list of 38](docs/data-dictionary/DATA_CATALOGUE.md#1-power-bi-input-tables) |
+| **Raw Data Sources** | [Snapshots and official links](docs/data-dictionary/DATA_CATALOGUE.md#2-original-raw-data) · [SHA-256 manifests](data/manifests/) |
+| **Cleaned Datasets** | [`data/curated/`](data/curated/) · [list](docs/data-dictionary/DATA_CATALOGUE.md#3-cleaned-and-transformed-data) |
+| **Analytical Outputs** | [`analytics/csv`](data/analytics/csv/) · [`backtest/csv`](data/backtest/csv/) · [`predictive/csv`](data/predictive/csv/) · [list](docs/data-dictionary/DATA_CATALOGUE.md#4-calculated-analytical-outputs) |
+| **Data Dictionary** | [Meaning of the columns](docs/data-dictionary/DATA_DICTIONARY.md) · [column types](docs/data-dictionary/DATASET_SCHEMAS.md) |
+| **Data Catalogue** | [Every dataset with source, size, dates and status](docs/data-dictionary/DATA_CATALOGUE.md) |
+| **Data Cleaning and Validation** | [Data-quality report](docs/validation/DATA_QUALITY_REPORT.md) · [results of all 80 checks](data/powerbi/dq_check.csv) |
+| **Data Lineage** | [From source to visual](#data-lineage) |
+| **Data Sources and Licensing** | [Provider terms and the decision for each data type](docs/data-dictionary/DATA_SOURCES_AND_LICENSING.md) |
+| **Reproduction Instructions** | [Rebuild the local files](docs/data-dictionary/DATA_CATALOGUE.md#7-how-to-rebuild-the-local-files) · [full setup](#reproducing-the-project) |
+
+<details>
+<summary><b>The 22 published Power BI CSV files (direct links)</b></summary>
+
+| File | Rows | Columns | Content |
+|---|--:|--:|---|
+| [`fact_strategy_target_weight.csv`](data/powerbi/fact_strategy_target_weight.csv) | 7,722 | 5 | Target weights chosen at each rebalance |
+| [`dim_date.csv`](data/powerbi/dim_date.csv) | 5,448 | 19 | Calendar with NYSE trading-day flags |
+| [`fact_volatility_forecast.csv`](data/powerbi/fact_volatility_forecast.csv) | 3,124 | 7 | 21-day volatility forecasts and outcomes |
+| [`fact_strategy_rebalance.csv`](data/powerbi/fact_strategy_rebalance.csv) | 858 | 15 | Every rebalance: dates, turnover, cost, optimizer status |
+| [`fact_correlation_matrix.csv`](data/powerbi/fact_correlation_matrix.csv) | 486 | 4 | Pairwise ETF correlations for six periods |
+| [`fact_frontier_weight.csv`](data/powerbi/fact_frontier_weight.csv) | 486 | 3 | ETF weights of every frontier portfolio |
+| [`fact_factor_regression_coef.csv`](data/powerbi/fact_factor_regression_coef.csv) | 252 | 8 | Factor regression coefficients with Newey-West errors |
+| [`dim_frontier_portfolio.csv`](data/powerbi/dim_frontier_portfolio.csv) | 84 | 10 | Efficient-frontier points: return, volatility, Sharpe ratio |
+| [`dq_check.csv`](data/powerbi/dq_check.csv) | 80 | 7 | Results of all 80 data-quality checks |
+| [`fact_factor_regression_fit.csv`](data/powerbi/fact_factor_regression_fit.csv) | 36 | 11 | Factor regression fit: R-squared, alpha, observations |
+| [`dq_coverage.csv`](data/powerbi/dq_coverage.csv) | 33 | 6 | Date coverage per series |
+| [`dq_missing.csv`](data/powerbi/dq_missing.csv) | 33 | 8 | Missing-value counts per series |
+| [`fact_risk_contribution.csv`](data/powerbi/fact_risk_contribution.csv) | 33 | 8 | Share of portfolio risk per ETF |
+| [`fact_portfolio_weight.csv`](data/powerbi/fact_portfolio_weight.csv) | 11 | 3 | Fixed weights of the two reference portfolios |
+| [`dim_asset.csv`](data/powerbi/dim_asset.csv) | 9 | 10 | The nine ETFs: name, asset class, benchmark flag |
+| [`dim_stress_period.csv`](data/powerbi/dim_stress_period.csv) | 8 | 8 | Eight stress episodes with dates and depth |
+| [`audit_source_snapshot.csv`](data/powerbi/audit_source_snapshot.csv) | 6 | 7 | Which raw snapshots were used, with file counts and sizes |
+| [`dim_analysis_window.csv`](data/powerbi/dim_analysis_window.csv) | 6 | 5 | Six fixed analysis periods |
+| [`dim_strategy.csv`](data/powerbi/dim_strategy.csv) | 6 | 12 | The six rule-based strategies and their settings |
+| [`audit_data_correction.csv`](data/powerbi/audit_data_correction.csv) | 2 | 10 | Log of the two verified dividend corrections |
+| [`dim_forecast_model.csv`](data/powerbi/dim_forecast_model.csv) | 2 | 3 | The two volatility models |
+| [`dim_portfolio.csv`](data/powerbi/dim_portfolio.csv) | 2 | 5 | The two reference portfolios |
+
+</details>
+
+<details>
+<summary><b>The 16 Power BI CSV files that are not published</b></summary>
+
+| File | Rows | Columns | Reason |
+|---|--:|--:|---|
+| `fact_macro_daily_pit.csv` | 78,729 | 10 | FRED values, including Cboe VIX (VIXCLS) and Moody's-based BAA10Y, which are under third-party copyright. FRED's terms do not allow stored content to be passed to third parties. |
+| `fact_macro_observation.csv` | 59,966 | 8 | FRED values, including Cboe VIX (VIXCLS) and Moody's-based BAA10Y, which are under third-party copyright. FRED's terms do not allow stored content to be passed to third parties. |
+| `fact_price_daily.csv` | 33,741 | 14 | Yahoo Finance prices. Yahoo does not allow redistribution. |
+| `fact_return_daily.csv` | 33,741 | 6 | Equivalent to Yahoo's prices: compounding the returns restores the price path. It also holds Yahoo's own adjusted-close return. |
+| `fact_var_backtest.csv` | 32,934 | 6 | Each limit is an interpolation between two actual ETF daily returns, so the file largely repeats provider-derived returns (see reconstruction tests). |
+| `fact_strategy_return_daily.csv` | 17,964 | 6 | Reversible: with the published rules and turnover it gives back SPY and IEF returns exactly (see reconstruction tests). |
+| `fact_strategy_weight_month_end.csv` | 7,722 | 4 | Reversible: the drift of the equal-weight strategy gives back the relative return of every ETF exactly (see reconstruction tests). |
+| `fact_portfolio_return_daily.csv` | 7,498 | 3 | Reversible: together with the published 60/40 rule or turnover it gives back SPY and IEF returns (see reconstruction tests). |
+| `fact_macro_monthly_pit.csv` | 3,759 | 10 | FRED values, including Cboe VIX (VIXCLS) and Moody's-based BAA10Y, which are under third-party copyright. FRED's terms do not allow stored content to be passed to third parties. |
+| `fact_risk_free_daily.csv` | 3,749 | 5 | FRED values (DTB3) next to the Kenneth French risk-free rate; neither may be redistributed under the current terms. |
+| `fact_factor_daily.csv` | 3,729 | 10 | Kenneth French data in cleaned form. The library does not allow redistribution in any form. |
+| `fact_return_monthly.csv` | 1,611 | 6 | Equivalent to Yahoo's month-end prices: compounding the returns restores the price path. |
+| `fact_dividend.csv` | 655 | 6 | Yahoo Finance dividend and price values. Yahoo does not allow redistribution. |
+| `dq_dividend_crosscheck.csv` | 537 | 8 | Contains the distribution amounts of Yahoo, iShares and Nasdaq side by side. Yahoo and Nasdaq do not allow redistribution; permission from iShares (BlackRock) is not confirmed. |
+| `fact_factor_monthly.csv` | 178 | 11 | Kenneth French data in cleaned form. The library does not allow redistribution in any form. |
+| `dim_macro_series.csv` | 22 | 17 | Contains FRED's series notes word for word, including notes for series under third-party copyright (VIXCLS, BAA10Y). FRED's terms do not allow stored FRED content to be passed to third parties. |
+
+The reconstruction tests are in [Data Sources and Licensing](docs/data-dictionary/DATA_SOURCES_AND_LICENSING.md#reconstruction-tests).
+
+</details>
+
+### Data Lineage
+
+| Step | What happens | Where |
+|--:|---|---|
+| 1. Acquisition | Python downloads prices, factors and macro data and records a SHA-256 for every file | [`src/quantfin/data/`](src/quantfin/data/) |
+| 2. Python cleaning | Types, trading calendar, returns, two documented dividend corrections, 80 quality checks | [`build.py`](src/quantfin/data/build.py) · [`validate.py`](src/quantfin/data/validate.py) |
+| 3. SQL | Staging, core and point-in-time macro tables, 46 SQL tests | [`sql/`](sql/) |
+| 4. DuckDB | One warehouse file; Python adds analytics, backtests and forecasts; 38 export views | [`WAREHOUSE.md`](docs/architecture/WAREHOUSE.md) |
+| 5. Power Query | Reads the CSV exports, sets types, combines the return tables (35 of 38 files are loaded) | [`POWER_QUERY.md`](docs/powerbi/POWER_QUERY.md) |
+| 6. Data modelling | Star schema with 32 tables and 40 relationships | [`DATA_MODEL.md`](docs/powerbi/DATA_MODEL.md) |
+| 7. DAX | 106 measures, checked against Python | [`DAX_MEASURES.md`](docs/powerbi/DAX_MEASURES.md) |
+| 8. Visuals | Six report pages | [`VISUAL_DATA_MAPPING.md`](docs/powerbi/VISUAL_DATA_MAPPING.md) |
+
+Check the published files yourself (no packages needed):
+
+```bash
+python scripts/verify_published_data.py
+```
+
+> The published files alone cannot refresh the Power BI report, because it also needs the 16 local files. Rebuild those with the steps in [Reproducing the Project](#reproducing-the-project).
 
 ---
 
@@ -475,10 +582,10 @@ quantfin-360/
 │   ├── diagrams/            # Vector architecture and semantic-model diagrams
 │   └── screenshots/         # 6 final dashboard pages, tooltip, drill-through, PQ, Model View, DAX
 ├── config/                  # Universe, dates, backtest, predictive, corrections & export contracts
-├── data/                    # .gitkeep placeholders, 5 pinned SHA-256 manifests, licensing README
+├── data/                    # 33 published CSV files, Parquet originals, SHA-256 manifests, data README
 ├── docs/
 │   ├── architecture/        # Architecture overview, DuckDB warehouse docs, Mermaid ER diagram
-│   ├── data-dictionary/     # Dataset & warehouse column dictionaries, sources & licensing
+│   ├── data-dictionary/     # Data catalogue, schemas, column dictionaries, sources & licensing
 │   ├── methodology/         # Canonical metric formulas, analytics, backtest & predictive specs
 │   ├── powerbi/             # Power Query, Data Model, DAX catalogue, validation & design docs
 │   └── validation/          # Data-quality report, refinement summary, regression counts JSON

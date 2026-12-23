@@ -1,0 +1,81 @@
+dataset,check_id,description,status,metric,detail,run_at_utc
+raw_yahoo,snapshot_integrity,Raw files match manifest SHA-256 hashes,PASS,18.0,snapshot 20261215T064255Z,2026-12-15T10:48:42+00:00
+raw_ken_french,snapshot_integrity,Raw files match manifest SHA-256 hashes,PASS,6.0,snapshot 20261215T064325Z,2026-12-15T10:48:42+00:00
+raw_fred,snapshot_integrity,Raw files match manifest SHA-256 hashes,PASS,241.0,snapshot 20261215T094625Z,2026-12-15T10:48:42+00:00
+prices_daily,unique_key,"No duplicate rows on ['date', 'ticker']",PASS,0.0,,2026-12-15T10:48:42+00:00
+prices_daily,no_nulls,"No missing values in ['open', 'high', 'low', 'close', 'adj_close', 'volume', 'dividend']",PASS,0.0,,2026-12-15T10:48:42+00:00
+prices_daily,calendar_complete,"Dates equal the 3749 expected exchange sessions (no gaps, no extras)",PASS,0.0,,2026-12-15T10:48:42+00:00
+prices_daily,ohlc_consistent,Prices positive and low <= open/close <= high,PASS,0.0,,2026-12-15T10:48:42+00:00
+prices_daily,positive_volume,Volume > 0 on every session,PASS,0.0,,2026-12-15T10:48:42+00:00
+prices_daily,adj_factor_steps_only_on_events,Adjustment factor <= 1 and changes only on dividend/split dates,PASS,0.0,,2026-12-15T10:48:42+00:00
+prices_daily,no_stale_bars,No session repeats the previous session's full bar (OHLC and volume),PASS,0.0,"160 sessions repeat only the close (genuine: highs, lows and volumes differ)",2026-12-15T10:48:42+00:00
+prices_daily,lineage_rowcount,Clean rows equal raw rows in window (Yahoo rows 2012-01-01..2026-11-30); nothing added or dropped,PASS,0.0,"raw=33741, clean=33741",2026-12-15T10:48:42+00:00
+prices_daily,corporate_actions,Splits and capital-gain distributions in window,INFO,0.0,"splits=0, capital_gain_rows=0",2026-12-15T10:48:42+00:00
+prices_daily,coverage_EEM,Covers 2012-01-03 to 2026-11-30,PASS,0.0,actual 2012-01-03 to 2026-11-30,2026-12-15T10:48:42+00:00
+prices_daily,coverage_EFA,Covers 2012-01-03 to 2026-11-30,PASS,0.0,actual 2012-01-03 to 2026-11-30,2026-12-15T10:48:42+00:00
+prices_daily,coverage_GLD,Covers 2012-01-03 to 2026-11-30,PASS,0.0,actual 2012-01-03 to 2026-11-30,2026-12-15T10:48:42+00:00
+prices_daily,coverage_IEF,Covers 2012-01-03 to 2026-11-30,PASS,0.0,actual 2012-01-03 to 2026-11-30,2026-12-15T10:48:42+00:00
+prices_daily,coverage_IWM,Covers 2012-01-03 to 2026-11-30,PASS,0.0,actual 2012-01-03 to 2026-11-30,2026-12-15T10:48:42+00:00
+prices_daily,coverage_QQQ,Covers 2012-01-03 to 2026-11-30,PASS,0.0,actual 2012-01-03 to 2026-11-30,2026-12-15T10:48:42+00:00
+prices_daily,coverage_SPY,Covers 2012-01-03 to 2026-11-30,PASS,0.0,actual 2012-01-03 to 2026-11-30,2026-12-15T10:48:42+00:00
+prices_daily,coverage_TLT,Covers 2012-01-03 to 2026-11-30,PASS,0.0,actual 2012-01-03 to 2026-11-30,2026-12-15T10:48:42+00:00
+prices_daily,coverage_VNQ,Covers 2012-01-03 to 2026-11-30,PASS,0.0,actual 2012-01-03 to 2026-11-30,2026-12-15T10:48:42+00:00
+prices_daily,adj_level_download_dependence,Adjusted-close levels include distributions after the window end,INFO,2.0,"last adj_factor < 1 for: IEF 0.9967, TLT 0.9960 (returns unaffected; use returns, not adjusted levels)",2026-12-15T10:48:42+00:00
+returns_daily,unique_key,"No duplicate rows on ['date', 'ticker']",PASS,0.0,,2026-12-15T10:48:42+00:00
+returns_daily,no_nulls,"No missing values in ['price_return', 'total_return', 'total_return_vendor']",PASS,0.0,,2026-12-15T10:48:42+00:00
+returns_daily,total_return_reconciles,Close+dividend return equals vendor adjusted-close return (tol 1e-05),PASS,1.9035388788557484e-06,"max abs difference 1.90e-06 over 33,739 uncorrected rows",2026-12-15T10:48:42+00:00
+returns_daily,documented_corrections,Documented corrections applied and effective,INFO,2.0,QQQ 2020-09-21: +0.1460% vs vendor; TLT 2012-11-01: +0.2172% vs vendor,2026-12-15T10:48:42+00:00
+returns_daily,extreme_moves_reviewed,Daily moves beyond +/-10% listed for review,WARN,13.0,EEM 2020-03-12 -10.0%; EEM 2020-03-16 -12.5%; EFA 2020-03-12 -11.0%; EFA 2020-03-16 -10.3%; GLD 2026-01-30 -10.3%; IWM 2020-03-12 -11.1%; IWM 2020-03-16 -13.3%; QQQ 2020-03-16 -12.0%; QQQ 2025-04-09 +12.0%; SPY 2020-03-16 -10.9%; SPY 2025-04-09 +10.5%; VNQ 2020-03-12 -10.1%; VNQ 2020-03-16 -17.7%,2026-12-15T10:48:42+00:00
+returns_monthly,unique_key,"No duplicate rows on ['ticker', 'year_month']",PASS,0.0,,2026-12-15T10:48:42+00:00
+returns_monthly,month_count,179 complete months (2012-01..2026-11) per ticker,PASS,179.0,"{'EEM': 179, 'EFA': 179, 'GLD': 179, 'IEF': 179, 'IWM': 179, 'QQQ': 179, 'SPY': 179, 'TLT': 179, 'VNQ': 179}",2026-12-15T10:48:42+00:00
+returns_monthly,trading_days_sum,Monthly trading days sum to the daily sessions,PASS,3749.0,,2026-12-15T10:48:42+00:00
+returns_monthly,compounding_consistent,Monthly return equals compounded daily returns,PASS,0.0,max abs difference 0.0e+00,2026-12-15T10:48:42+00:00
+returns_monthly,vendor_monthly_agreement,Monthly returns match vendor month-end adjusted closes (uncorrected months),PASS,1.243431695718833e-06,max abs difference 1.2e-06; 2 corrected ticker-months excluded,2026-12-15T10:48:42+00:00
+dividends,unique_key,"No duplicate rows on ['ticker', 'ex_date']",PASS,0.0,,2026-12-15T10:48:42+00:00
+dividends,dividend_yield_plausible,Each distribution is 0-5% of the prior close,PASS,0.0,[],2026-12-15T10:48:42+00:00
+dividends,distribution_frequency,Distributions per full year match each fund's schedule (2012-2025),INFO,3.0,"deviations (ticker: {year: count}): {'QQQ': {2014: 5, 2023: 5}, 'EFA': {2021: 3}, 'EEM': {2012: 3, 2021: 3}}. Each verified against issuer/exchange records: late-December supplemental payments (EFA/EEM 2021, EEM 2012, QQQ 2023) and QQQ's extra 2014-02-27 payment are real",2026-12-15T10:48:42+00:00
+dividends,crosscheck_issuer_ishares,"Yahoo distributions agree with iShares (issuer) records (EEM, EFA, IEF, IWM, TLT)",PASS,0.0,"475 match, 1 missing in Yahoo (1 corrected), 0 amount mismatches, 0 absent from reference; max amount difference 0.0005",2026-12-15T10:48:42+00:00
+dividends,crosscheck_reference_nasdaq,Yahoo distributions agree with Nasdaq (listing exchange) records (QQQ),PASS,0.0,"57 match, 1 missing in Yahoo (1 corrected), 0 amount mismatches, 3 absent from reference (reference incomplete; tolerated); max amount difference 0.0005",2026-12-15T10:48:42+00:00
+dividends,crosscheck_coverage,Funds without an independent distribution reference,INFO,2.0,"SPY, VNQ (GLD pays no distributions)",2026-12-15T10:48:42+00:00
+factors_daily,unique_key,No duplicate rows on ['date'],PASS,0.0,,2026-12-15T10:48:42+00:00
+factors_daily,no_nulls,"No missing values in ['mkt_rf', 'smb', 'hml', 'rmw', 'cma', 'mom', 'rf', 'smb_ff3', 'hml_ff3']",PASS,0.0,,2026-12-15T10:48:42+00:00
+factors_daily,calendar_complete,"Dates equal the 3729 expected exchange sessions (no gaps, no extras)",PASS,0.0,,2026-12-15T10:48:42+00:00
+factors_daily,coverage,Covers 2012-01-03 to 2026-11-30,WARN,31.0,actual 2012-01-03 to 2026-10-30,2026-12-15T10:48:42+00:00
+factors_daily,cross_source_market,"SPY excess return (Yahoo) vs Fama-French Mkt-RF (CRSP), daily",PASS,0.994531,"n=3729, correlation=0.9945, minimum=0.98",2026-12-15T10:48:42+00:00
+factors_monthly,unique_key,No duplicate rows on ['year_month'],PASS,0.0,,2026-12-15T10:48:42+00:00
+factors_monthly,no_nulls,"No missing values in ['mkt_rf', 'smb', 'hml', 'rmw', 'cma', 'mom', 'rf']",PASS,0.0,,2026-12-15T10:48:42+00:00
+factors_monthly,coverage,Covers 2012-01-31 to 2026-11-30,WARN,30.0,actual 2012-01-31 to 2026-10-31,2026-12-15T10:48:42+00:00
+factors_monthly,cross_source_market,"SPY excess return vs Mkt-RF, monthly",PASS,0.994208,"n=178, correlation=0.9942, minimum=0.98",2026-12-15T10:48:42+00:00
+macro_observations,unique_key,"No duplicate rows on ['series_id', 'observation_date']",PASS,0.0,,2026-12-15T10:48:42+00:00
+macro_observations,no_nulls,No missing values in ['value_latest'],PASS,0.0,,2026-12-15T10:48:42+00:00
+macro_observations,no_lookahead_available_date,available_date is after the observed period ends (daily: on/after the date),PASS,0.0,,2026-12-15T10:48:42+00:00
+macro_observations,lineage_rowcount,Clean rows equal raw rows in window (FRED non-missing observations to 2026-11-30); nothing added or dropped,PASS,0.0,"raw=59966, clean=59966",2026-12-15T10:48:42+00:00
+macro_observations,availability_assigned,Every non-ex-post observation in the window has an available_date,PASS,0.0,,2026-12-15T10:48:42+00:00
+macro_observations,availability_basis,Share of observations whose available_date is estimated (no genuine first release),INFO,13.0,"estimated share by series: {'BAA10Y': '16.3%', 'DCOILWTICO': '0.6%', 'DGS10': '0.0%', 'DGS2': '0.1%', 'DGS30': '0.1%', 'DGS3MO': '0.1%', 'DTB3': '0.1%', 'DTWEXBGS': '47.4%', 'ICSA': '0.3%', 'T10Y2Y': '13.8%', 'T10Y3M': '13.8%', 'T10YIE': '13.8%', 'VIXCLS': '0.9%'}",2026-12-15T10:48:42+00:00
+macro_observations,ex_post_flagged,Ex-post series (NBER recessions) carry no available_date,PASS,0.0,USREC,2026-12-15T10:48:42+00:00
+macro_observations,publication_lag_days,Median days from period end to first publication (genuine releases),INFO,2.0,"{'DGS3MO': 1.0, 'DGS2': 1.0, 'DGS10': 1.0, 'DGS30': 1.0, 'DTB3': 1.0, 'DFF': 2.0, 'T10Y2Y': 0.0, 'T10Y3M': 0.0, 'T10YIE': 0.0, 'VIXCLS': 0.0, 'BAA10Y': 1.0, 'DTWEXBGS': 5.0, 'DCOILWTICO': 6.0, 'NFCI': 5.0, 'ICSA': 5.0, 'CPIAUCSL': 14.0, 'CPILFESL': 14.0, 'UNRATE': 5.0, 'PAYEMS': 5.0, 'INDPRO': 16.0, 'GDPC1': 29.0}",2026-12-15T10:48:42+00:00
+macro_observations,revision_magnitude,"Absolute revision, latest vintage vs first release (series units)",INFO,18.0,"{'BAA10Y': 'median 0, max 0.21 (Percent)', 'CPIAUCSL': 'median 0.156, max 0.72 (Index 1982-1984=100)', 'CPILFESL': 'median 0.0935, max 0.494 (Index 1982-1984=100)', 'DCOILWTICO': 'median 0, max 6.48 (Dollars per Barrel)', 'DFF': 'median 0, max 0.08 (Percent)', 'DGS10': 'median 0, max 0.11 (Percent)', 'DGS30': 'median 0, max 0.01 (Percent)', 'DTWEXBGS': 'median 0.2771, max 2.176 (Index Jan 2006=100)', 'GDPC1': 'median 2074, max 3912 (Billions of Chained 2017 Dollars)', 'ICSA': 'median 4000, max 7.02e+05 (Number)', 'INDPRO': 'median 3.864, max 10.06 (Index 2022=100)', 'NFCI': 'median 0.156, max 0.537 (Index)', 'PAYEMS': 'median 297, max 1246 (Thousands of Persons)', 'T10Y2Y': 'median 0, max 0.01 (Percent)', 'T10Y3M': 'median 0, max 0.01 (Percent)', 'T10YIE': 'median 0, max 0.01 (Percent)', 'UNRATE': 'median 0, max 0.1 (Percent)', 'VIXCLS': 'median 0, max 0.11 (Index)'}. GDPC1 levels also change with chained-dollar rebasing: compare growth rates, not levels, across vintages.",2026-12-15T10:48:42+00:00
+macro_observations,coverage_DGS3MO,DGS3MO (D) last observation within 7 days of 2026-11-30,PASS,0.0,actual 2010-01-04 to 2026-11-30,2026-12-15T10:48:42+00:00
+macro_observations,coverage_DGS2,DGS2 (D) last observation within 7 days of 2026-11-30,PASS,0.0,actual 2010-01-04 to 2026-11-30,2026-12-15T10:48:42+00:00
+macro_observations,coverage_DGS10,DGS10 (D) last observation within 7 days of 2026-11-30,PASS,0.0,actual 2010-01-04 to 2026-11-30,2026-12-15T10:48:42+00:00
+macro_observations,coverage_DGS30,DGS30 (D) last observation within 7 days of 2026-11-30,PASS,0.0,actual 2010-01-04 to 2026-11-30,2026-12-15T10:48:42+00:00
+macro_observations,coverage_DTB3,DTB3 (D) last observation within 7 days of 2026-11-30,PASS,0.0,actual 2010-01-04 to 2026-11-30,2026-12-15T10:48:42+00:00
+macro_observations,coverage_DFF,DFF (D) last observation within 7 days of 2026-11-30,PASS,0.0,actual 2010-01-01 to 2026-11-30,2026-12-15T10:48:42+00:00
+macro_observations,coverage_T10Y2Y,T10Y2Y (D) last observation within 7 days of 2026-11-30,PASS,0.0,actual 2010-01-04 to 2026-11-30,2026-12-15T10:48:42+00:00
+macro_observations,coverage_T10Y3M,T10Y3M (D) last observation within 7 days of 2026-11-30,PASS,0.0,actual 2010-01-04 to 2026-11-30,2026-12-15T10:48:42+00:00
+macro_observations,coverage_T10YIE,T10YIE (D) last observation within 7 days of 2026-11-30,PASS,0.0,actual 2010-01-04 to 2026-11-30,2026-12-15T10:48:42+00:00
+macro_observations,coverage_VIXCLS,VIXCLS (D) last observation within 7 days of 2026-11-30,PASS,0.0,actual 2010-01-04 to 2026-11-30,2026-12-15T10:48:42+00:00
+macro_observations,coverage_BAA10Y,BAA10Y (D) last observation within 7 days of 2026-11-30,PASS,0.0,actual 2010-01-04 to 2026-11-30,2026-12-15T10:48:42+00:00
+macro_observations,coverage_DTWEXBGS,DTWEXBGS (D) last observation within 7 days of 2026-11-30,PASS,0.0,actual 2010-01-04 to 2026-11-30,2026-12-15T10:48:42+00:00
+macro_observations,coverage_DCOILWTICO,DCOILWTICO (D) last observation within 7 days of 2026-11-30,PASS,0.0,actual 2010-01-04 to 2026-11-30,2026-12-15T10:48:42+00:00
+macro_observations,coverage_NFCI,NFCI (W) last observation within 21 days of 2026-11-30,PASS,3.0,actual 2010-01-01 to 2026-11-27,2026-12-15T10:48:42+00:00
+macro_observations,coverage_ICSA,ICSA (W) last observation within 21 days of 2026-11-30,PASS,2.0,actual 2010-01-02 to 2026-11-28,2026-12-15T10:48:42+00:00
+macro_observations,coverage_CPIAUCSL,CPIAUCSL (M) last observation within 75 days of 2026-11-30,PASS,29.0,actual 2010-01-01 to 2026-11-01,2026-12-15T10:48:42+00:00
+macro_observations,coverage_CPILFESL,CPILFESL (M) last observation within 75 days of 2026-11-30,PASS,29.0,actual 2010-01-01 to 2026-11-01,2026-12-15T10:48:42+00:00
+macro_observations,coverage_UNRATE,UNRATE (M) last observation within 75 days of 2026-11-30,PASS,29.0,actual 2010-01-01 to 2026-11-01,2026-12-15T10:48:42+00:00
+macro_observations,coverage_PAYEMS,PAYEMS (M) last observation within 75 days of 2026-11-30,PASS,29.0,actual 2010-01-01 to 2026-11-01,2026-12-15T10:48:42+00:00
+macro_observations,coverage_INDPRO,INDPRO (M) last observation within 75 days of 2026-11-30,PASS,60.0,actual 2010-01-01 to 2026-10-01,2026-12-15T10:48:42+00:00
+macro_observations,coverage_GDPC1,GDPC1 (Q) last observation within 190 days of 2026-11-30,PASS,152.0,actual 2010-01-01 to 2026-07-01,2026-12-15T10:48:42+00:00
+macro_observations,coverage_USREC,USREC (M) last observation within 75 days of 2026-11-30,PASS,29.0,actual 2010-01-01 to 2026-11-01,2026-12-15T10:48:42+00:00
+dim_date,continuous,"Calendar has one row per day, no gaps",PASS,0.0,"5448 days, 3749 trading days",2026-12-15T10:48:42+00:00
+dim_asset,inception_before_window,Every ETF was trading before the data window starts (no inception gaps),PASS,0.0,SPY 1993-01-29; QQQ 1999-03-10; IWM 2000-05-26; EFA 2001-08-27; EEM 2003-04-14; TLT 2002-07-30; IEF 2002-07-30; GLD 2004-11-18; VNQ 2004-09-29,2026-12-15T10:48:42+00:00

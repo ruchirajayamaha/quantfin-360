@@ -1,0 +1,135 @@
+{
+  "computed_at_utc": "2026-12-19T18:14:28+00:00",
+  "git_commit": "d8429b5",
+  "config": "config/predictive.yaml",
+  "assumptions": {
+    "evaluation": {
+      "first_origin": "2015-01-02",
+      "end": "2026-11-30"
+    },
+    "volatility_forecast": {
+      "horizon": 21,
+      "origin_step": 21,
+      "models": [
+        {
+          "code": "EWMA94",
+          "name": "EWMA (lambda 0.94)",
+          "lambda": 0.94,
+          "seed_sessions": 63
+        },
+        {
+          "code": "HIST63",
+          "name": "Historical (63 days)",
+          "window": 63
+        }
+      ]
+    },
+    "var_backtest": {
+      "window": 252,
+      "confidence_levels": [
+        0.95,
+        0.99
+      ]
+    },
+    "frontier": {
+      "points": 25,
+      "windows": [
+        "REPORTING",
+        "LAST3Y"
+      ],
+      "expected_returns": "sample_mean",
+      "covariance": "ledoit_wolf"
+    }
+  },
+  "weight_cap": 0.4,
+  "inputs": {
+    "warehouse_built_at_utc": "2026-12-16T12:24:50+00:00",
+    "warehouse_git_commit": "dc4c3cd"
+  },
+  "files": {
+    "dim_forecast_model.parquet": {
+      "rows": 2,
+      "columns": [
+        "model_code",
+        "model_name",
+        "sort_order"
+      ],
+      "sha256": "16473cbc6a90ffaaff6508b0f098d938e0a3a67c1ceb51eaf288f4dca127dac3"
+    },
+    "volatility_forecast.parquet": {
+      "rows": 3124,
+      "columns": [
+        "series_key",
+        "model_code",
+        "origin_date",
+        "target_start",
+        "target_end",
+        "forecast_volatility",
+        "realised_volatility"
+      ],
+      "sha256": "85e09e6a379fb9af84a129b3f8f196615844c41e2229e047463c9fb4dffeea79"
+    },
+    "forecast_summary.parquet": {
+      "rows": 22,
+      "columns": [
+        "series_key",
+        "model_code",
+        "n_forecasts",
+        "mae",
+        "rmse",
+        "bias"
+      ],
+      "sha256": "bac3f6163abcb2ab3b3142d28ef1077a9dfb7b068795cf0afdc641d7b95a0464"
+    },
+    "var_backtest.parquet": {
+      "rows": 32934,
+      "columns": [
+        "date",
+        "series_key",
+        "var_95",
+        "breach_95",
+        "var_99",
+        "breach_99"
+      ],
+      "sha256": "7c8095668720f0b9cea7ee076e32e1f52fbc8ad8cbed863f5d82e1d2da7872e3"
+    },
+    "var_summary.parquet": {
+      "rows": 22,
+      "columns": [
+        "series_key",
+        "confidence",
+        "n_days",
+        "breaches",
+        "breach_rate",
+        "kupiec_lr",
+        "kupiec_p_value"
+      ],
+      "sha256": "f1a230075e45112bba4e26eaf99098a8ca03158a25023913d01984aae4a62286"
+    },
+    "frontier_portfolio.parquet": {
+      "rows": 84,
+      "columns": [
+        "point_key",
+        "window_code",
+        "window_label",
+        "basis",
+        "point_type",
+        "point_name",
+        "point_order",
+        "expected_return",
+        "volatility",
+        "sharpe_ratio"
+      ],
+      "sha256": "74a692eb404b9bc09919e713cebca8cf5701ee3ea10260670d73ff79b4b88438"
+    },
+    "frontier_weight.parquet": {
+      "rows": 486,
+      "columns": [
+        "point_key",
+        "asset_key",
+        "weight"
+      ],
+      "sha256": "87005693e778f2f37e561ea7e3fdedefff30134a86d2512bf7dbb18b90eac5f2"
+    }
+  }
+}

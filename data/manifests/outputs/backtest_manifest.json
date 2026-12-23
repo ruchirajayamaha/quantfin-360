@@ -1,0 +1,144 @@
+{
+  "computed_at_utc": "2026-12-16T12:24:46+00:00",
+  "git_commit": "dc4c3cd",
+  "config": [
+    "config/project.yaml#backtest",
+    "config/backtest.yaml"
+  ],
+  "assumptions": {
+    "rebalance_frequency": "monthly",
+    "estimation_window_months": 36,
+    "execution_lag_periods": 1,
+    "transaction_cost_bps": 10,
+    "long_only": true,
+    "max_weight": 0.4,
+    "min_weight": 0.0
+  },
+  "inception_date": "2015-01-02",
+  "backtest_window": [
+    "2015-01-05",
+    "2026-11-30"
+  ],
+  "benchmark_cost_treatment": "SPY buy-and-hold market-index benchmark, no transaction costs",
+  "inputs": {
+    "warehouse_built_at_utc": "2026-12-16T12:21:34+00:00",
+    "warehouse_git_commit": "dc4c3cd",
+    "warehouse_layers": "staging,core,marts,analytics,backtest",
+    "pinned_snapshots": {
+      "fred": "20261215T094625Z",
+      "issuer_ishares": "20261215T065519Z",
+      "ken_french": "20261215T064325Z",
+      "reference_nasdaq": "20261215T065908Z",
+      "yahoo": "20261215T064255Z"
+    }
+  },
+  "files": {
+    "dim_strategy.parquet": {
+      "rows": 6,
+      "columns": [
+        "strategy_key",
+        "strategy_code",
+        "strategy_name",
+        "family",
+        "method",
+        "rebalancing",
+        "estimation_window_months",
+        "execution_lag_sessions",
+        "transaction_cost_bps",
+        "max_weight",
+        "covariance",
+        "expected_returns"
+      ],
+      "sha256": "269ddf03248afa2e09bed71782201f707fa2f6331356a8c657c64240997449c5"
+    },
+    "strategy_rebalance.parquet": {
+      "rows": 858,
+      "columns": [
+        "strategy_key",
+        "signal_date",
+        "execution_date",
+        "est_window_start",
+        "est_window_end",
+        "n_obs",
+        "turnover",
+        "cost",
+        "optimizer_success",
+        "optimizer_message",
+        "fallback_used",
+        "cap_binding",
+        "lw_shrinkage",
+        "bayes_stein_phi",
+        "ex_ante_volatility"
+      ],
+      "sha256": "9fece6cc582b1e4b83d1c93ee58a91519c4077ad185ac3481f85d5d36799d8df"
+    },
+    "strategy_target_weight.parquet": {
+      "rows": 7722,
+      "columns": [
+        "strategy_key",
+        "signal_date",
+        "asset_key",
+        "target_weight",
+        "ex_ante_risk_contribution"
+      ],
+      "sha256": "b611d40777d0d8b566f885ec594c79a95b367c473ed8d68e358de82580bbcb6f"
+    },
+    "strategy_return_daily.parquet": {
+      "rows": 17964,
+      "columns": [
+        "date",
+        "strategy_key",
+        "gross_return",
+        "turnover",
+        "cost",
+        "net_return"
+      ],
+      "sha256": "a93869b25323bbeeb0553036467991bc0ae42174d9f52fb05c35132f52568389"
+    },
+    "strategy_weight_month_end.parquet": {
+      "rows": 7722,
+      "columns": [
+        "date",
+        "strategy_key",
+        "asset_key",
+        "weight"
+      ],
+      "sha256": "f919f89cf388ffa7d51ea2d7b25999e899d1e1dcadf5d28f9cbbc720d45c0107"
+    },
+    "strategy_metric.parquet": {
+      "rows": 136,
+      "columns": [
+        "window_code",
+        "series_code",
+        "metric",
+        "value"
+      ],
+      "sha256": "11e24cd53a3b78242e9e10309fab4c66ee7b04147f97df767aa24d99332f1505"
+    },
+    "stress_period.parquet": {
+      "rows": 8,
+      "columns": [
+        "stress_code",
+        "stress_type",
+        "label",
+        "series",
+        "peak_date",
+        "trough_date",
+        "recovery_date",
+        "depth"
+      ],
+      "sha256": "661eeae93149b17c9980c680c8b5efe99964ab36d9a3b2856e71882ba426171a"
+    },
+    "strategy_stress_result.parquet": {
+      "rows": 56,
+      "columns": [
+        "stress_code",
+        "series_code",
+        "total_return",
+        "max_drawdown",
+        "n_sessions"
+      ],
+      "sha256": "80aa16d3cd1ef55b402b652731513440e79fca71d6d5a02ea904658e7f704dde"
+    }
+  }
+}

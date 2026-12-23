@@ -1,0 +1,7 @@
+strategy_key,strategy_code,strategy_name,family,method,rebalancing,estimation_window_months,execution_lag_sessions,transaction_cost_bps,max_weight,covariance,expected_returns
+1,S6040,60/40 (SPY / IEF),Static,fixed,monthly,36,1,10.0,,,
+2,SEW,Equal weight,Static,fixed,monthly,36,1,10.0,,,
+3,SIV,Inverse volatility,Heuristic,inverse_volatility,monthly,36,1,10.0,0.4,ledoit_wolf,
+4,SMV,Minimum variance,Optimised,minimum_variance,monthly,36,1,10.0,0.4,ledoit_wolf,
+5,SMS,Maximum Sharpe (shrinkage),Optimised,maximum_sharpe,monthly,36,1,10.0,0.4,ledoit_wolf,bayes_stein
+6,SRP,Risk parity (equal risk contribution),Optimised,risk_parity,monthly,36,1,10.0,0.4,ledoit_wolf,

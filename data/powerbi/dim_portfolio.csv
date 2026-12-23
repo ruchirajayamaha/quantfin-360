@@ -1,0 +1,3 @@
+portfolio_key,portfolio_code,portfolio_name,portfolio_type,rebalancing
+1,EW9,Equal weight (9 ETFs),Reference,daily
+2,B6040,60/40 (SPY / IEF),Reference,daily

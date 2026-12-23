@@ -4,3 +4,8 @@
 *.abf binary
 *.parquet binary
 *.png binary
+
+# Published data must stay byte-identical to the originals (SHA-256 in data/PUBLICATION_MANIFEST.json)
+data/**/*.csv -text
+data/**/*.parquet binary
+data/manifests/outputs/*.json -text

@@ -1,0 +1,153 @@
+{
+  "computed_at_utc": "2026-12-15T11:11:57+00:00",
+  "git_commit": "31e47ad",
+  "config": "config/analytics.yaml",
+  "inputs": {
+    "warehouse_built_at_utc": "2026-12-15T11:10:31+00:00",
+    "warehouse_git_commit": "31e47ad",
+    "pinned_snapshots": {
+      "fred": "20261215T094625Z",
+      "issuer_ishares": "20261215T065519Z",
+      "ken_french": "20261215T064325Z",
+      "reference_nasdaq": "20261215T065908Z",
+      "yahoo": "20261215T064255Z"
+    }
+  },
+  "files": {
+    "dim_portfolio.parquet": {
+      "rows": 2,
+      "columns": [
+        "portfolio_key",
+        "portfolio_code",
+        "portfolio_name",
+        "portfolio_type",
+        "rebalancing"
+      ],
+      "sha256": "04766785e710859a1d5e54b58b8b14f0563e8ac487a19ae1b794bf45a2cf9f7c"
+    },
+    "portfolio_weight.parquet": {
+      "rows": 11,
+      "columns": [
+        "portfolio_key",
+        "asset_key",
+        "weight"
+      ],
+      "sha256": "6f03423a618172e07719f7bbb3e791b7a0b4553b11f69b99dbe5dc5b597291ff"
+    },
+    "portfolio_return_daily.parquet": {
+      "rows": 7498,
+      "columns": [
+        "date",
+        "portfolio_key",
+        "portfolio_return"
+      ],
+      "sha256": "c5989e7b603601d6b3bc49e50b7efbac07aef5378f13273b6b110f18a712c547"
+    },
+    "validation_window.parquet": {
+      "rows": 6,
+      "columns": [
+        "window_code",
+        "start_date",
+        "end_date",
+        "label",
+        "n_sessions"
+      ],
+      "sha256": "46959abf9b8a3d8b9c9ddb836c6d6cb231651e065dd480ac241fa145344e952d"
+    },
+    "metric_reference.parquet": {
+      "rows": 1242,
+      "columns": [
+        "window_code",
+        "series_code",
+        "series_type",
+        "metric",
+        "value"
+      ],
+      "sha256": "97a77a1c42d055882eaf24d9077be233508ea78e386fd60fbc764a8e6ef158f2"
+    },
+    "drawdown_episode.parquet": {
+      "rows": 66,
+      "columns": [
+        "window_code",
+        "series_code",
+        "max_drawdown",
+        "peak_date",
+        "trough_date",
+        "recovery_date"
+      ],
+      "sha256": "fedecf9f670abd57ff37d4efa80c8497b662ace58e18381e1d0310d78b2a7d86"
+    },
+    "rolling_reference.parquet": {
+      "rows": 41239,
+      "columns": [
+        "date",
+        "series_code",
+        "series_type",
+        "rolling_vol_63",
+        "rolling_beta_63",
+        "rolling_corr_63",
+        "rolling_vol_252",
+        "rolling_beta_252",
+        "rolling_corr_252",
+        "cumulative_return",
+        "drawdown"
+      ],
+      "sha256": "24c1a2092049c1e71136f8722797029f4f42ae2c2c65484f2a9811aabdc1d371"
+    },
+    "factor_regression_coef.parquet": {
+      "rows": 252,
+      "columns": [
+        "asset_key",
+        "frequency",
+        "window_code",
+        "term",
+        "coefficient",
+        "std_error",
+        "t_stat",
+        "p_value"
+      ],
+      "sha256": "6e841726d8f6264c74e9204fb2f885c7ba88111b4fa85d915ad054624fb7e5de"
+    },
+    "factor_regression_fit.parquet": {
+      "rows": 36,
+      "columns": [
+        "asset_key",
+        "frequency",
+        "window_code",
+        "start_date",
+        "end_date",
+        "n_obs",
+        "r_squared",
+        "adj_r_squared",
+        "alpha_annualized",
+        "alpha_t_stat",
+        "nw_lags"
+      ],
+      "sha256": "51377bcdd4488cb1e9b89121c95f1083268ad521e647dfba253fda7a1d0f2120"
+    },
+    "correlation_matrix.parquet": {
+      "rows": 486,
+      "columns": [
+        "window_code",
+        "asset_key_1",
+        "asset_key_2",
+        "correlation"
+      ],
+      "sha256": "36935bfe423bb3e1e6c47be4bec7934f66dac181aaa7ddcc95186bfd1f6e35fc"
+    },
+    "risk_contribution.parquet": {
+      "rows": 33,
+      "columns": [
+        "portfolio_key",
+        "window_code",
+        "asset_key",
+        "weight",
+        "marginal_contribution",
+        "component_contribution",
+        "pct_contribution",
+        "portfolio_volatility"
+      ],
+      "sha256": "b1f80b4d4cb0dda6cf22a07a33418b82857bdd741d0b5c69fbd18b7d5cd89bc5"
+    }
+  }
+}

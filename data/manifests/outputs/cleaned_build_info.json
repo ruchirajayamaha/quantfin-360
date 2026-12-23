@@ -1,0 +1,26 @@
+{
+  "built_at_utc": "2026-12-15T09:55:23+00:00",
+  "git_commit": "d090bd6",
+  "snapshots": {
+    "yahoo": "20261215T064255Z",
+    "ken_french": "20261215T064325Z",
+    "fred": "20261215T094625Z"
+  },
+  "date_window": {
+    "data_start": "2012-01-01",
+    "reporting_start": "2015-01-01",
+    "end": "2026-11-30"
+  },
+  "tables": {
+    "prices_daily": 33741,
+    "returns_daily": 33741,
+    "returns_monthly": 1611,
+    "dividends": 655,
+    "dim_asset": 9,
+    "factors_daily": 3729,
+    "factors_monthly": 178,
+    "macro_series": 22,
+    "macro_observations": 59966,
+    "dim_date": 5448
+  }
+}

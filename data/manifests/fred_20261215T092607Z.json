@@ -1,0 +1,522 @@
+{
+  "source": "fred",
+  "snapshot_id": "20261215T092607Z",
+  "raw_dir": "data/raw/fred/20261215T092607Z",
+  "started_at_utc": "2026-12-15T09:26:07+00:00",
+  "completed_at_utc": "2026-12-15T09:27:05+00:00",
+  "request": {
+    "api": "https://api.stlouisfed.org/fred",
+    "observation_start": "2010-01-01",
+    "series": [
+      "DGS3MO",
+      "DGS2",
+      "DGS10",
+      "DGS30",
+      "DTB3",
+      "DFF",
+      "T10Y2Y",
+      "T10Y3M",
+      "T10YIE",
+      "VIXCLS",
+      "BAA10Y",
+      "DTWEXBGS",
+      "DCOILWTICO",
+      "NFCI",
+      "ICSA",
+      "CPIAUCSL",
+      "CPILFESL",
+      "UNRATE",
+      "PAYEMS",
+      "INDPRO",
+      "GDPC1",
+      "USREC"
+    ]
+  },
+  "software": {
+    "python": "3.12.14",
+    "requests": "2.34.2",
+    "pandas": "3.1.2"
+  },
+  "notes": [
+    "FRED/ALFRED, Federal Reserve Bank of St. Louis. API key not stored.",
+    "Missing values are reported by FRED as '.' and are kept as missing."
+  ],
+  "files": [
+    {
+      "path": "first_release/CPIAUCSL.json",
+      "bytes": 29979,
+      "sha256": "71c20dc6986aa3552d1f5f6fcfe8b9db04ca477b4a7ed81e0968fdef554ad233",
+      "series_id": "CPIAUCSL",
+      "kind": "first_release",
+      "rows": 203,
+      "first_date": "2010-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "path": "first_release/CPILFESL.json",
+      "bytes": 29977,
+      "sha256": "8a63f6c9ff55da64de44bb8b028541f1fa79861d8feb30ecbb9f3c9272b61616",
+      "series_id": "CPILFESL",
+      "kind": "first_release",
+      "rows": 203,
+      "first_date": "2010-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "path": "first_release/GDPC1.json",
+      "bytes": 10198,
+      "sha256": "86ec783b14e9e0f0ca52cf4474dd1de1919a13fdc2e92afc4e91d5aa56ece7dc",
+      "series_id": "GDPC1",
+      "kind": "first_release",
+      "rows": 67,
+      "first_date": "2010-01-01",
+      "last_date": "2026-07-01"
+    },
+    {
+      "path": "first_release/ICSA.json",
+      "bytes": 128551,
+      "sha256": "486b1e518857493ed817871780da2511c0afd3a6c0e4fb07d215a97a91ea319c",
+      "series_id": "ICSA",
+      "kind": "first_release",
+      "rows": 884,
+      "first_date": "2010-01-02",
+      "last_date": "2026-12-05"
+    },
+    {
+      "path": "first_release/INDPRO.json",
+      "bytes": 29993,
+      "sha256": "3a4b04f507870a5426209cdd7973df7ab61d39e03644ea32c4eba8dc3e344009",
+      "series_id": "INDPRO",
+      "kind": "first_release",
+      "rows": 202,
+      "first_date": "2010-01-01",
+      "last_date": "2026-10-01"
+    },
+    {
+      "path": "first_release/NFCI.json",
+      "bytes": 118102,
+      "sha256": "8d413aaec9f2933cb86349ca9f77156d32ca157d284e5650f70896964ee68005",
+      "series_id": "NFCI",
+      "kind": "first_release",
+      "rows": 811,
+      "first_date": "2011-05-27",
+      "last_date": "2026-12-04"
+    },
+    {
+      "path": "first_release/PAYEMS.json",
+      "bytes": 29782,
+      "sha256": "4d2b01349ebfe0f2d8abc0f858e74550d3ef9857e22fae15d5a21634b2c768dc",
+      "series_id": "PAYEMS",
+      "kind": "first_release",
+      "rows": 203,
+      "first_date": "2010-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "path": "first_release/UNRATE.json",
+      "bytes": 29173,
+      "sha256": "a69ca34450bfe80932b0cda32e309f49c764c5f94e5b546649215744460699f3",
+      "series_id": "UNRATE",
+      "kind": "first_release",
+      "rows": 203,
+      "first_date": "2010-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "path": "latest/BAA10Y.json",
+      "bytes": 631787,
+      "sha256": "3a2673898e3999d012a627994bc412cbc564c5fae9754d319763d3d353cdd081",
+      "series_id": "BAA10Y",
+      "kind": "latest",
+      "rows": 4421,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "latest/CPIAUCSL.json",
+      "bytes": 29979,
+      "sha256": "eb972cba1a4dccdf233986ba5084e3a2d9d959c14f9979726ee4ae07c9cf8ec6",
+      "series_id": "CPIAUCSL",
+      "kind": "latest",
+      "rows": 203,
+      "first_date": "2010-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "path": "latest/CPILFESL.json",
+      "bytes": 29977,
+      "sha256": "3ebda79401366aa1a3ad0271147655fdf924536f90cf5ab39aa3d6c053665271",
+      "series_id": "CPILFESL",
+      "kind": "latest",
+      "rows": 203,
+      "first_date": "2010-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "path": "latest/DCOILWTICO.json",
+      "bytes": 635863,
+      "sha256": "11de35ecf6bdb54650881304cac8500270fd6ababd7f8231761dd6687ec432cb",
+      "series_id": "DCOILWTICO",
+      "kind": "latest",
+      "rows": 4418,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-08"
+    },
+    {
+      "path": "latest/DFF.json",
+      "bytes": 885367,
+      "sha256": "aee35a4bb49374eac44b43e9f4b5b10a2a488ddceb4201f3f94f26ed4153fcfc",
+      "series_id": "DFF",
+      "kind": "latest",
+      "rows": 6189,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "latest/DGS10.json",
+      "bytes": 631924,
+      "sha256": "15a0053e5b8b2f21a3abb65cf71ff1af849e058c96a6016545eef132b1710980",
+      "series_id": "DGS10",
+      "kind": "latest",
+      "rows": 4421,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "latest/DGS2.json",
+      "bytes": 631941,
+      "sha256": "3929066cebe7800de58f646afd68e3a4f2b81fb0bc6fb095d969f5801fb54b51",
+      "series_id": "DGS2",
+      "kind": "latest",
+      "rows": 4421,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "latest/DGS30.json",
+      "bytes": 631937,
+      "sha256": "97a4b9a295033d4283c6ee3fa6d55f41d65c4c240aa83666d0448b6b6c128a92",
+      "series_id": "DGS30",
+      "kind": "latest",
+      "rows": 4421,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "latest/DGS3MO.json",
+      "bytes": 631945,
+      "sha256": "54ce37a7581fb9e8662455384ac3b0c44bddf7db3cac950812b273f05cfec33d",
+      "series_id": "DGS3MO",
+      "kind": "latest",
+      "rows": 4421,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "latest/DTB3.json",
+      "bytes": 631902,
+      "sha256": "d9c6f637d169ea2daed56fdd081fb0f44dc03a6c57e3c2ac9b08f2f64fefa6b0",
+      "series_id": "DTB3",
+      "kind": "latest",
+      "rows": 4421,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "latest/DTWEXBGS.json",
+      "bytes": 647124,
+      "sha256": "d7eef93100276e1b52bc04380d5809bb96544046bf1c3242143df723f68f868a",
+      "series_id": "DTWEXBGS",
+      "kind": "latest",
+      "rows": 4421,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "latest/GDPC1.json",
+      "bytes": 10252,
+      "sha256": "863c7ee19c75604ae5bb8ecd66bd20d21e6011c692f41a2cd2b04d9c681c8663",
+      "series_id": "GDPC1",
+      "kind": "latest",
+      "rows": 67,
+      "first_date": "2010-01-01",
+      "last_date": "2026-07-01"
+    },
+    {
+      "path": "latest/ICSA.json",
+      "bytes": 128549,
+      "sha256": "7e252aa44e8bb53d75f600c2f54cc1c48b56de381bc4dec1084b193140d19871",
+      "series_id": "ICSA",
+      "kind": "latest",
+      "rows": 884,
+      "first_date": "2010-01-02",
+      "last_date": "2026-12-05"
+    },
+    {
+      "path": "latest/INDPRO.json",
+      "bytes": 29900,
+      "sha256": "b2a825a0588c40b7461eabb90c8d0101862c2e42924a7f13e3c01ca064f5961d",
+      "series_id": "INDPRO",
+      "kind": "latest",
+      "rows": 202,
+      "first_date": "2010-01-01",
+      "last_date": "2026-10-01"
+    },
+    {
+      "path": "latest/NFCI.json",
+      "bytes": 128435,
+      "sha256": "2c2f7351e1cf10288b14ffbf50dcb6c283170792dd70347a22c01b55ff174110",
+      "series_id": "NFCI",
+      "kind": "latest",
+      "rows": 884,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-04"
+    },
+    {
+      "path": "latest/PAYEMS.json",
+      "bytes": 29782,
+      "sha256": "07e4f6a95123070b93314e285ad6975b1d32bc87728fceade5b67112d2250612",
+      "series_id": "PAYEMS",
+      "kind": "latest",
+      "rows": 203,
+      "first_date": "2010-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "path": "latest/T10Y2Y.json",
+      "bytes": 632494,
+      "sha256": "26c3df5e96b72b062c3543b6db4118ef661913a60b2194da7329b7171276d3b7",
+      "series_id": "T10Y2Y",
+      "kind": "latest",
+      "rows": 4422,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-14"
+    },
+    {
+      "path": "latest/T10Y3M.json",
+      "bytes": 632656,
+      "sha256": "159e16de89f352f6fbb889e4a8488250882becdfd59a8e17ebb4ac994a5ec713",
+      "series_id": "T10Y3M",
+      "kind": "latest",
+      "rows": 4422,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-14"
+    },
+    {
+      "path": "latest/T10YIE.json",
+      "bytes": 631940,
+      "sha256": "5c84502220320807d470fac4e72ab47783c23f5d2af7fbdd7a5067c186e0102e",
+      "series_id": "T10YIE",
+      "kind": "latest",
+      "rows": 4422,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-14"
+    },
+    {
+      "path": "latest/UNRATE.json",
+      "bytes": 29173,
+      "sha256": "abb65c2ebec5dbab24b02347c4ba39a0cae168eb7aa0096589f12a8a1ffad3fd",
+      "series_id": "UNRATE",
+      "kind": "latest",
+      "rows": 203,
+      "first_date": "2010-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "path": "latest/USREC.json",
+      "bytes": 28767,
+      "sha256": "e5c2f92c5a2c2b0db82b354ca1c9751ddcd687506ca2816e2c1edad133f4dea0",
+      "series_id": "USREC",
+      "kind": "latest",
+      "rows": 203,
+      "first_date": "2010-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "path": "latest/VIXCLS.json",
+      "bytes": 636165,
+      "sha256": "b4f3034b7e647c191692994b4e67cb66ce3896ece9bc50039a7e1e9065f2eeb5",
+      "series_id": "VIXCLS",
+      "kind": "latest",
+      "rows": 4421,
+      "first_date": "2010-01-01",
+      "last_date": "2026-12-11"
+    },
+    {
+      "path": "meta/BAA10Y.json",
+      "bytes": 1738,
+      "sha256": "d6fb89bf0c762ee515a4377c3dc06f9b996349cf8d2d7648402f9a9a87339fd4",
+      "series_id": "BAA10Y",
+      "kind": "meta",
+      "last_updated": "2026-12-14 16:02:57-06"
+    },
+    {
+      "path": "meta/CPIAUCSL.json",
+      "bytes": 3145,
+      "sha256": "f12d8af87e1e4b9bbf600a36f52d0ad3dc07115ac3a9d65a41eb3b9b94c6afa1",
+      "series_id": "CPIAUCSL",
+      "kind": "meta",
+      "last_updated": "2026-12-10 08:03:39-06"
+    },
+    {
+      "path": "meta/CPILFESL.json",
+      "bytes": 1122,
+      "sha256": "925ba92fa7fd3b5ed42be94f4ab16a231657e83b9893dbdf89fd2542fe10c693",
+      "series_id": "CPILFESL",
+      "kind": "meta",
+      "last_updated": "2026-12-10 08:04:16-06"
+    },
+    {
+      "path": "meta/DCOILWTICO.json",
+      "bytes": 653,
+      "sha256": "62e186dd7c9d0416715fe66d334c3983cf28c9ca9ee7351a6ea7021406b110df",
+      "series_id": "DCOILWTICO",
+      "kind": "meta",
+      "last_updated": "2026-12-09 12:17:26-06"
+    },
+    {
+      "path": "meta/DFF.json",
+      "bytes": 4407,
+      "sha256": "cd8bccf4b118791e51577740b93bc4acf5b4753cb0d077b0319e89d2df51e56d",
+      "series_id": "DFF",
+      "kind": "meta",
+      "last_updated": "2026-12-14 15:16:51-06"
+    },
+    {
+      "path": "meta/DGS10.json",
+      "bytes": 1033,
+      "sha256": "b7ab1cceb84bfa035d31fa1f47873d439f1ee2b71c7ad2b319251e2fd4814f93",
+      "series_id": "DGS10",
+      "kind": "meta",
+      "last_updated": "2026-12-14 15:16:58-06"
+    },
+    {
+      "path": "meta/DGS2.json",
+      "bytes": 1057,
+      "sha256": "aedf3eba60229bd91e33825f55d2325f6ef36b0e429f954e909292b0adcc348c",
+      "series_id": "DGS2",
+      "kind": "meta",
+      "last_updated": "2026-12-14 15:17:02-06"
+    },
+    {
+      "path": "meta/DGS30.json",
+      "bytes": 1059,
+      "sha256": "4f961fe07dfc0d7b9119751b1f2ebd5690e3c508a85f86b00ab5585cfeeac043",
+      "series_id": "DGS30",
+      "kind": "meta",
+      "last_updated": "2026-12-14 15:17:11-06"
+    },
+    {
+      "path": "meta/DGS3MO.json",
+      "bytes": 1060,
+      "sha256": "c8cf7cd7c3870466fa6dee9c950d1e3964da2b5ed2e5d824f7350a8de138c459",
+      "series_id": "DGS3MO",
+      "kind": "meta",
+      "last_updated": "2026-12-14 15:16:48-06"
+    },
+    {
+      "path": "meta/DTB3.json",
+      "bytes": 712,
+      "sha256": "e3cf3644f9fe3686cfc2560b915fd42f39876d2fc502e8b96542b3d9c7822846",
+      "series_id": "DTB3",
+      "kind": "meta",
+      "last_updated": "2026-12-14 15:17:10-06"
+    },
+    {
+      "path": "meta/DTWEXBGS.json",
+      "bytes": 716,
+      "sha256": "33863e0508b0d4a8c401b490a45e953c971095a6e884b7c3ea2c9dd39f33af63",
+      "series_id": "DTWEXBGS",
+      "kind": "meta",
+      "last_updated": "2026-12-14 15:17:05-06"
+    },
+    {
+      "path": "meta/GDPC1.json",
+      "bytes": 930,
+      "sha256": "738c483581da4afd258e0d548bf7aaccf5bed25f0ee397ac9cfe17b4653e313d",
+      "series_id": "GDPC1",
+      "kind": "meta",
+      "last_updated": "2026-11-25 07:57:22-06"
+    },
+    {
+      "path": "meta/ICSA.json",
+      "bytes": 675,
+      "sha256": "79ef3808fb979ae772825fd51efcb22d44281029c71c1d54cd56ed57ab323ce2",
+      "series_id": "ICSA",
+      "kind": "meta",
+      "last_updated": "2026-12-10 07:34:33-06"
+    },
+    {
+      "path": "meta/INDPRO.json",
+      "bytes": 739,
+      "sha256": "1f224ae0a4ec90693427e5d899df99641e1be1b6cd7375f87e0c9c3e2e291f6b",
+      "series_id": "INDPRO",
+      "kind": "meta",
+      "last_updated": "2026-11-24 11:07:25-06"
+    },
+    {
+      "path": "meta/NFCI.json",
+      "bytes": 1051,
+      "sha256": "b6c1f0603a5cb81b3161c9017f06a39b29af7e27986b5ea0604a8fdb5e2174aa",
+      "series_id": "NFCI",
+      "kind": "meta",
+      "last_updated": "2026-12-09 09:58:28-06"
+    },
+    {
+      "path": "meta/PAYEMS.json",
+      "bytes": 2184,
+      "sha256": "0e7e12d206f62b1a0cf3589606ef7f0bd61a8d116245060fe780fc2de8e04136",
+      "series_id": "PAYEMS",
+      "kind": "meta",
+      "last_updated": "2026-12-04 07:50:38-06"
+    },
+    {
+      "path": "meta/T10Y2Y.json",
+      "bytes": 1116,
+      "sha256": "ec597cf85b29b0813d4d39221590e9154857ba730167cae2335a6279150a6f38",
+      "series_id": "T10Y2Y",
+      "kind": "meta",
+      "last_updated": "2026-12-14 16:02:59-06"
+    },
+    {
+      "path": "meta/T10Y3M.json",
+      "bytes": 940,
+      "sha256": "19900489666e7f8bae61be313f79375bce15a765d1b93b3f6f747d13bbcc15a8",
+      "series_id": "T10Y3M",
+      "kind": "meta",
+      "last_updated": "2026-12-14 16:02:57-06"
+    },
+    {
+      "path": "meta/T10YIE.json",
+      "bytes": 1168,
+      "sha256": "b0da9b33c74c18a757b126085b4dbaf7a0b0e0220e8ceffa0500d8c5699c4282",
+      "series_id": "T10YIE",
+      "kind": "meta",
+      "last_updated": "2026-12-14 16:03:00-06"
+    },
+    {
+      "path": "meta/UNRATE.json",
+      "bytes": 1041,
+      "sha256": "8feb6046c0be0281f0d66a9954415072dda11a3b94ff50a917cd44380db08853",
+      "series_id": "UNRATE",
+      "kind": "meta",
+      "last_updated": "2026-12-04 07:50:37-06"
+    },
+    {
+      "path": "meta/USREC.json",
+      "bytes": 3986,
+      "sha256": "cf62607a329614cf5afe12e929c5c89f6de1e1433a57f8d513c91fe0c7d9d7cd",
+      "series_id": "USREC",
+      "kind": "meta",
+      "last_updated": "2026-12-01 18:02:58-06"
+    },
+    {
+      "path": "meta/VIXCLS.json",
+      "bytes": 662,
+      "sha256": "95dc0270297061e03092bea93c8da240a019c2130949022ffc9c8bf2ba75379b",
+      "series_id": "VIXCLS",
+      "kind": "meta",
+      "last_updated": "2026-12-14 08:38:35-06"
+    }
+  ]
+}

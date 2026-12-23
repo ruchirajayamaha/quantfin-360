@@ -1,0 +1,10 @@
+asset_key,ticker,name,asset_class,sub_class,is_benchmark,exchange,currency,first_trade_date
+1,SPY,SPDR S&P 500 ETF Trust,US Equity,Large Cap,True,NYSEArca,USD,1993-01-29
+2,QQQ,Invesco QQQ Trust,US Equity,Large Cap Growth,False,NasdaqGM,USD,1999-03-10
+3,IWM,iShares Russell 2000 ETF,US Equity,Small Cap,False,NYSEArca,USD,2000-05-26
+4,EFA,iShares MSCI EAFE ETF,International Equity,Developed ex-US,False,NYSEArca,USD,2001-08-27
+5,EEM,iShares MSCI Emerging Markets ETF,International Equity,Emerging Markets,False,NYSEArca,USD,2003-04-14
+6,TLT,iShares 20+ Year Treasury Bond ETF,Fixed Income,Long Treasury,False,NasdaqGM,USD,2002-07-30
+7,IEF,iShares 7-10 Year Treasury Bond ETF,Fixed Income,Intermediate Treasury,False,NasdaqGM,USD,2002-07-30
+8,GLD,SPDR Gold Shares,Commodities,Gold,False,NYSEArca,USD,2004-11-18
+9,VNQ,Vanguard Real Estate ETF,Real Estate,US REITs,False,NYSEArca,USD,2004-09-29

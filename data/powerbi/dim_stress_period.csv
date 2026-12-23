@@ -1,0 +1,9 @@
+stress_code,stress_type,label,series,peak_date,trough_date,recovery_date,depth
+EQ1,EQ,"Equity drawdown (SPY peak to trough, beyond -10%)",SPY,2015-07-20,2016-02-11,2016-04-18,-0.13022903941797337
+EQ2,EQ,"Equity drawdown (SPY peak to trough, beyond -10%)",SPY,2018-01-26,2018-02-08,2018-08-06,-0.10101885356149287
+EQ3,EQ,"Equity drawdown (SPY peak to trough, beyond -10%)",SPY,2018-09-20,2018-12-24,2019-04-12,-0.19348907098768386
+EQ4,EQ,"Equity drawdown (SPY peak to trough, beyond -10%)",SPY,2020-02-19,2020-03-23,2020-08-10,-0.33717263930412655
+EQ5,EQ,"Equity drawdown (SPY peak to trough, beyond -10%)",SPY,2022-01-03,2022-10-12,2023-12-13,-0.2449638674493796
+EQ6,EQ,"Equity drawdown (SPY peak to trough, beyond -10%)",SPY,2025-02-19,2025-04-08,2025-06-26,-0.18755237363920807
+EQ7,EQ,"Equity drawdown (SPY peak to trough, beyond -10%)",SPY,2026-10-06,2026-11-20,,-0.11459526655121755
+RT1,RT,"Rate shock (IEF peak to trough, beyond -10%)",IEF,2020-08-04,2023-10-19,,-0.23924766053126922

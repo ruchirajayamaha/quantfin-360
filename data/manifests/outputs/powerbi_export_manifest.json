@@ -1,0 +1,312 @@
+{
+  "exported_at_utc": "2026-12-19T18:15:36+00:00",
+  "warehouse_built_at_utc": "2026-12-19T18:15:26+00:00",
+  "warehouse_git_commit": "d8429b5",
+  "format": "CSV, UTF-8, comma, header, ISO dates (YYYY-MM-DD), '.' decimal, empty = NULL",
+  "files": {
+    "audit_data_correction.csv": {
+      "rows": 2,
+      "columns": 10,
+      "bytes": 581,
+      "sha256": "a635fb8c6bcfc31dfac013bdf4330c342d0ad3ddb2cca97636ceb371ccc04cdf",
+      "source_view": "mart.pbi_audit_data_correction",
+      "sort": "ORDER BY ALL (first column correction_id)"
+    },
+    "audit_source_snapshot.csv": {
+      "rows": 6,
+      "columns": 7,
+      "bytes": 695,
+      "sha256": "7b2587698a1b050506e8a540c7286fd528844eb05c5c7e8bf094a2ece9041688",
+      "source_view": "mart.pbi_audit_source_snapshot",
+      "sort": "ORDER BY ALL (first column source)"
+    },
+    "dim_analysis_window.csv": {
+      "rows": 6,
+      "columns": 5,
+      "bytes": 345,
+      "sha256": "a734a7154cdaa25a39fe92a0206269d549ca8efb1a83a81c16d78de5f8edcb13",
+      "source_view": "mart.pbi_dim_analysis_window",
+      "sort": "ORDER BY ALL (first column window_code)"
+    },
+    "dim_asset.csv": {
+      "rows": 9,
+      "columns": 10,
+      "bytes": 927,
+      "sha256": "dcb02b6defbebf7266be2757efde02f674db5533becd876afaee8d4be81a2bea",
+      "source_view": "mart.pbi_dim_asset",
+      "sort": "ORDER BY ALL (first column asset_key)"
+    },
+    "dim_date.csv": {
+      "rows": 5448,
+      "columns": 19,
+      "bytes": 669850,
+      "sha256": "ba7cbdebcf5c74cc6c291fc946f4138c897b41e6fb0d78133c6bb570d140c7a4",
+      "source_view": "mart.pbi_dim_date",
+      "sort": "ORDER BY ALL (first column date)"
+    },
+    "dim_forecast_model.csv": {
+      "rows": 2,
+      "columns": 3,
+      "bytes": 91,
+      "sha256": "77f52a6a53ae77bb100b67340c0881dfca3d9a65e7e754c4f6d21dc2ee6acc97",
+      "source_view": "mart.pbi_dim_forecast_model",
+      "sort": "ORDER BY ALL (first column model_code)"
+    },
+    "dim_frontier_portfolio.csv": {
+      "rows": 84,
+      "columns": 10,
+      "bytes": 12168,
+      "sha256": "3e3f2faa2d8f9a3d8348c3afd6af0de5bb94a9f86f6883ab9013043151eb581e",
+      "source_view": "mart.pbi_dim_frontier_portfolio",
+      "sort": "ORDER BY ALL (first column point_key)"
+    },
+    "dim_macro_series.csv": {
+      "rows": 22,
+      "columns": 17,
+      "bytes": 21968,
+      "sha256": "7b3a4e28f70abf3cded4f49002a287e4597b00c38889c0b259e06a9c648bb0ae",
+      "source_view": "mart.pbi_dim_macro_series",
+      "sort": "ORDER BY ALL (first column macro_series_key)"
+    },
+    "dim_portfolio.csv": {
+      "rows": 2,
+      "columns": 5,
+      "bytes": 157,
+      "sha256": "85545f467dbd479d4606b755bab894cd9e4e10afc5fd6c4f27e9fa3309601641",
+      "source_view": "mart.pbi_dim_portfolio",
+      "sort": "ORDER BY ALL (first column portfolio_key)"
+    },
+    "dim_strategy.csv": {
+      "rows": 6,
+      "columns": 12,
+      "bytes": 667,
+      "sha256": "4cfd5be92bc760632fe634c705ba85a48807a84c20ccfb453bbc5ef7168d97dd",
+      "source_view": "mart.pbi_dim_strategy",
+      "sort": "ORDER BY ALL (first column strategy_key)"
+    },
+    "dim_stress_period.csv": {
+      "rows": 8,
+      "columns": 8,
+      "bytes": 989,
+      "sha256": "47da3c91961e89e35cbc67694eb92c206c1dece3b2f8da3539292064c61e56d9",
+      "source_view": "mart.pbi_dim_stress_period",
+      "sort": "ORDER BY ALL (first column stress_code)"
+    },
+    "dq_check.csv": {
+      "rows": 80,
+      "columns": 7,
+      "bytes": 14397,
+      "sha256": "9973761183b155b62e4594eb9a3ac3b070b3d3d7831846c8495ee015ee44c119",
+      "source_view": "mart.pbi_dq_check",
+      "sort": "ORDER BY ALL (first column dataset)"
+    },
+    "dq_coverage.csv": {
+      "rows": 33,
+      "columns": 6,
+      "bytes": 1826,
+      "sha256": "7d1723d12e03f3398c679774b57686ce6c0a86526abfb40ee1498df285a628a3",
+      "source_view": "mart.pbi_dq_coverage",
+      "sort": "ORDER BY ALL (first column dataset)"
+    },
+    "dq_dividend_crosscheck.csv": {
+      "rows": 537,
+      "columns": 8,
+      "bytes": 44107,
+      "sha256": "8e782e245ab2246d9e3a8beb9d0adc1b226e66dcc0c504ed0d9da0e9c15dd6df",
+      "source_view": "mart.pbi_dq_dividend_crosscheck",
+      "sort": "ORDER BY ALL (first column reference)"
+    },
+    "dq_missing.csv": {
+      "rows": 33,
+      "columns": 8,
+      "bytes": 2735,
+      "sha256": "544194eb4947b63198025b6dba431778a93b390d511f09258d084ad29d80f23a",
+      "source_view": "mart.pbi_dq_missing",
+      "sort": "ORDER BY ALL (first column dataset)"
+    },
+    "fact_correlation_matrix.csv": {
+      "rows": 486,
+      "columns": 4,
+      "bytes": 13888,
+      "sha256": "128aa6d9a8a64017e535018a9a105c3b7ac2e5a39fd29904403dc7b908c523cf",
+      "source_view": "mart.pbi_fact_correlation_matrix",
+      "sort": "ORDER BY ALL (first column window_code)"
+    },
+    "fact_dividend.csv": {
+      "rows": 655,
+      "columns": 6,
+      "bytes": 38176,
+      "sha256": "4ea472a18c10cde954e4b9cc233ec334871b308292dbc7710bbcbf021934898d",
+      "source_view": "mart.pbi_fact_dividend",
+      "sort": "ORDER BY ALL (first column ex_date)"
+    },
+    "fact_factor_daily.csv": {
+      "rows": 3729,
+      "columns": 10,
+      "bytes": 377231,
+      "sha256": "658029653274fb5a9ec47eb851450e040bd17d5b92aad25390c3f71e45812bb3",
+      "source_view": "mart.pbi_fact_factor_daily",
+      "sort": "ORDER BY ALL (first column date)"
+    },
+    "fact_factor_monthly.csv": {
+      "rows": 178,
+      "columns": 11,
+      "bytes": 20369,
+      "sha256": "5572af25b951ca45141986249db067efc71d2d1e7b3cfe7d6dbc87d5a094640d",
+      "source_view": "mart.pbi_fact_factor_monthly",
+      "sort": "ORDER BY ALL (first column month_end_date)"
+    },
+    "fact_factor_regression_coef.csv": {
+      "rows": 252,
+      "columns": 8,
+      "bytes": 25535,
+      "sha256": "71a406e2c889680c7abfdd65c0e14da7325f51f8e126966b7fafd765c6f6bf3b",
+      "source_view": "mart.pbi_fact_factor_regression_coef",
+      "sort": "ORDER BY ALL (first column asset_key)"
+    },
+    "fact_factor_regression_fit.csv": {
+      "rows": 36,
+      "columns": 11,
+      "bytes": 4610,
+      "sha256": "bd4273e9e4c44018fde30b66aedb2e7154cd441f9c2a87a2ee6f4f8010e64e16",
+      "source_view": "mart.pbi_fact_factor_regression_fit",
+      "sort": "ORDER BY ALL (first column asset_key)"
+    },
+    "fact_frontier_weight.csv": {
+      "rows": 486,
+      "columns": 3,
+      "bytes": 7919,
+      "sha256": "a17b4fc3488da3ac9b705bc4a90a7199812807595abb6216ab9baae3a5a7ff81",
+      "source_view": "mart.pbi_fact_frontier_weight",
+      "sort": "ORDER BY ALL (first column point_key)"
+    },
+    "fact_macro_daily_pit.csv": {
+      "rows": 78729,
+      "columns": 10,
+      "bytes": 7086192,
+      "sha256": "13fe8f7cb758e6e1e4672b39300e058d766270cec2b147a0a60ff8e2b197fef1",
+      "source_view": "mart.pbi_fact_macro_daily_pit",
+      "sort": "ORDER BY ALL (first column date)"
+    },
+    "fact_macro_monthly_pit.csv": {
+      "rows": 3759,
+      "columns": 10,
+      "bytes": 338365,
+      "sha256": "ea465cba35f92e16a9d4c7db6a1ca884f244037ed19d0c4e6468026ff196fd19",
+      "source_view": "mart.pbi_fact_macro_monthly_pit",
+      "sort": "ORDER BY ALL (first column date)"
+    },
+    "fact_macro_observation.csv": {
+      "rows": 59966,
+      "columns": 8,
+      "bytes": 4213384,
+      "sha256": "302fe609eb3624a4805327aa1139d43a41fe7a9b4eba5254d11c5e2fdd8f1be4",
+      "source_view": "mart.pbi_fact_macro_observation",
+      "sort": "ORDER BY ALL (first column macro_series_key)"
+    },
+    "fact_portfolio_return_daily.csv": {
+      "rows": 7498,
+      "columns": 3,
+      "bytes": 261452,
+      "sha256": "3fee2877e78a4403e32341571512f298becccfa8e2f8e4648d2717cef4eb8759",
+      "source_view": "mart.pbi_fact_portfolio_return_daily",
+      "sort": "ORDER BY ALL (first column date)"
+    },
+    "fact_portfolio_weight.csv": {
+      "rows": 11,
+      "columns": 3,
+      "bytes": 254,
+      "sha256": "5962a0ac1fd28e9f1f7429397f402aa4f8a37a8f83c381a15570f5322eca3142",
+      "source_view": "mart.pbi_fact_portfolio_weight",
+      "sort": "ORDER BY ALL (first column portfolio_key)"
+    },
+    "fact_price_daily.csv": {
+      "rows": 33741,
+      "columns": 14,
+      "bytes": 4034951,
+      "sha256": "e39a86b8f7fa436189777251047030f3cdac417ae307af6c2546e08a0599a26e",
+      "source_view": "mart.pbi_fact_price_daily",
+      "sort": "ORDER BY ALL (first column date)"
+    },
+    "fact_return_daily.csv": {
+      "rows": 33741,
+      "columns": 6,
+      "bytes": 2827041,
+      "sha256": "eb293495ad09c66f2a2d710bc989f1531ea3c5866eff2b1926b63b0b7dabeab6",
+      "source_view": "mart.pbi_fact_return_daily",
+      "sort": "ORDER BY ALL (first column date)"
+    },
+    "fact_return_monthly.csv": {
+      "rows": 1611,
+      "columns": 6,
+      "bytes": 106320,
+      "sha256": "7c58959f42a9faeb2455643df05f25b6a64b383473d15da13ac024c30f1a61d4",
+      "source_view": "mart.pbi_fact_return_monthly",
+      "sort": "ORDER BY ALL (first column month_end_date)"
+    },
+    "fact_risk_contribution.csv": {
+      "rows": 33,
+      "columns": 8,
+      "bytes": 3691,
+      "sha256": "59c72bfb63df0e3310a90312930dd5e0adee3775e10585e02039d2c59435d113",
+      "source_view": "mart.pbi_fact_risk_contribution",
+      "sort": "ORDER BY ALL (first column portfolio_key)"
+    },
+    "fact_risk_free_daily.csv": {
+      "rows": 3749,
+      "columns": 5,
+      "bytes": 204438,
+      "sha256": "7654044c3e08494c77f4e982b7942e83f4d8e792a5937d46e29ce1f64f033106",
+      "source_view": "mart.pbi_fact_risk_free_daily",
+      "sort": "ORDER BY ALL (first column date)"
+    },
+    "fact_strategy_rebalance.csv": {
+      "rows": 858,
+      "columns": 15,
+      "bytes": 146920,
+      "sha256": "914bf289082a7eb8a4d15b40fd53b306c9830584757530c18350a70f054289c5",
+      "source_view": "mart.pbi_fact_strategy_rebalance",
+      "sort": "ORDER BY ALL (first column strategy_key)"
+    },
+    "fact_strategy_return_daily.csv": {
+      "rows": 17964,
+      "columns": 6,
+      "bytes": 1193536,
+      "sha256": "d8d5ea2ce53793f8fd08b9b1f130b77a4e639e8fba74963f20f4ad05f8f497b6",
+      "source_view": "mart.pbi_fact_strategy_return_daily",
+      "sort": "ORDER BY ALL (first column date)"
+    },
+    "fact_strategy_target_weight.csv": {
+      "rows": 7722,
+      "columns": 5,
+      "bytes": 345139,
+      "sha256": "14d60fda6033cfb231f05f9f1df68f66086175b235ae3511cabbe13719094795",
+      "source_view": "mart.pbi_fact_strategy_target_weight",
+      "sort": "ORDER BY ALL (first column strategy_key)"
+    },
+    "fact_strategy_weight_month_end.csv": {
+      "rows": 7722,
+      "columns": 4,
+      "bytes": 234203,
+      "sha256": "a91e866e1bcc6418a971caab995fbadd5e3d5179e23789f97aa7993b2e0dbc8e",
+      "source_view": "mart.pbi_fact_strategy_weight_month_end",
+      "sort": "ORDER BY ALL (first column date)"
+    },
+    "fact_var_backtest.csv": {
+      "rows": 32934,
+      "columns": 6,
+      "bytes": 2261155,
+      "sha256": "d37827dac9b8a207b9b53c101a3dbc44ff7b5e2f20bf4e6943e896bd41d4407d",
+      "source_view": "mart.pbi_fact_var_backtest",
+      "sort": "ORDER BY ALL (first column date)"
+    },
+    "fact_volatility_forecast.csv": {
+      "rows": 3124,
+      "columns": 7,
+      "bytes": 255859,
+      "sha256": "456775df59e2bf7442bbd931e7513924e06edea15dcaa3a64dd94d1f8f32ba56",
+      "source_view": "mart.pbi_fact_volatility_forecast",
+      "sort": "ORDER BY ALL (first column series_key)"
+    }
+  }
+}
